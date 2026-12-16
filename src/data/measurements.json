@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-12-15T16:57:04.456Z",
+ "measuredAt": "2026-12-16T08:21:40.997Z",
  "base": "http://127.0.0.1:4321/my_portfolio/",
  "method": "headless Chromium (no GPU), mobile viewport 390x844 @2x, fresh cache; text assets gzip-estimated",
  "pages": {
@@ -36,13 +36,13 @@
    ]
   },
   "explorer": {
-   "requests": 29,
-   "transferKB": 302.7,
-   "jsGzipKB": 2.54,
-   "imagesKB": 258.2,
-   "fullKB": 560.2,
-   "gCO2eInitial": 0.0459,
-   "gCO2eFull": 0.085,
+   "requests": 34,
+   "transferKB": 349.5,
+   "jsGzipKB": 4.85,
+   "imagesKB": 300.7,
+   "fullKB": 619.1,
+   "gCO2eInitial": 0.053,
+   "gCO2eFull": 0.094,
    "biggest": [
     "/art/bot-faces.avif 27.9 KB",
     "/_astro/patrick-hand-subset.DkgxU0RA.woff2 27.5 KB",
@@ -67,16 +67,16 @@
   },
   "design-notes": {
    "requests": 5,
-   "transferKB": 61.8,
+   "transferKB": 62.5,
    "jsGzipKB": 0.87,
    "imagesKB": 25.9,
-   "fullKB": 61.8,
-   "gCO2eInitial": 0.0094,
-   "gCO2eFull": 0.0094,
+   "fullKB": 62.5,
+   "gCO2eInitial": 0.0095,
+   "gCO2eFull": 0.0095,
    "biggest": [
     "/_astro/patrick-hand-subset.DkgxU0RA.woff2 27.5 KB",
     "/_astro/grain.HNqrBodw.png 21.1 KB",
-    "/design-notes/ 6.1 KB",
+    "/design-notes/ 6.8 KB",
     "/favicon.png 4.8 KB",
     "/_astro/design-notes.C8S_l22w.css 2.3 KB"
    ]
@@ -87,16 +87,21 @@
    "opacity",
    "transform"
   ],
-  "peakAnimatedElements": 10,
-  "peakIllustrationElementsInView": 7,
-  "timeBasedRunningAfter12s": 0,
-  "scrollLinkedAnimations": 3
+  "peakAnimatedElements": 12,
+  "peakIllustrationElementsInView": 9,
+  "timeBasedRunningAfterSettle": 0,
+  "settleSeconds": 14,
+  "scrollLinkedAnimations": 3,
+  "skyline": {
+   "peakAnimatedElements": 4,
+   "timeBasedRunningAfter7s": 0
+  }
  },
  "settleCpuPercent": {
-  "explorer first 8 s (motion on)": 1.68
+  "explorer first 8 s (motion on)": 3.03
  },
  "idleCpuPercent": {
-  "reviewer": 0,
+  "reviewer": 0.01,
   "low-carbon": 0,
   "explorer (motion on)": 0,
   "explorer (motion paused)": 0
@@ -114,6 +119,23 @@
    "p95": 16.700000000000728,
    "over33": 0
   }
+ },
+ "sound": {
+  "moods": {
+   "sun": {
+    "peakDbfs": -21.7,
+    "rmsDbfs": -35
+   },
+   "rain": {
+    "peakDbfs": -17.3,
+    "rmsDbfs": -30.9
+   },
+   "dry": {
+    "peakDbfs": -21.5,
+    "rmsDbfs": -32.9
+   }
+  },
+  "buttonLabelWhenOn": "Sound on"
  },
  "contrast": [
   {

@@ -7,6 +7,7 @@ Run: python3 -I scripts/optimize-art.py [art-src-dir]
 - writes WebP (and AVIF when smaller by >15%); prints a size report for BUILD_LOG
 Source files are never modified or deployed.
 """
+import hashlib
 import json
 import os
 import sys
@@ -107,6 +108,7 @@ def save(im, name, q=80, flat=False):
     sa = os.path.getsize(pa)
     if sa < size * 0.85:
         report[name] = {"webp": size, "avif": sa, "use": "avif", "w": im.width, "h": im.height}
+        os.remove(p)  # only the smaller format is deployed
     else:
         os.remove(pa)
         report[name] = {"webp": size, "use": "webp", "w": im.width, "h": im.height}
@@ -132,6 +134,36 @@ def cell_files(im, name, n, box, q=80, expect=None):
     cs = cells(im, expect=expect or n)
     for i, c in enumerate(cs[:n]):
         save(fit(trim(c), box=box), f"{name}-{i + 1}", q)
+
+
+# The pinwheel on the skyline turns (4-fold symmetric head, rotated in 22.5 degree steps). It is cut out of the delivered D10
+# so no new art is needed: the head becomes a 4-frame strip, the stem stays in the base skyline. Guarded by the file hash,
+# because the hub position below is measured on this exact D10; a re-drawn skyline skips the step (and keeps its static pinwheel).
+PIN = {"sha": "642722fad948", "hub": (1372.5, 421.9), "half": 54, "canvas": 72, "stem_from": 22, "stem_half": 5, "stem_half_low": 9, "stem_low_from": 30, "stem_dx": 1}
+
+
+def split_pinwheel(im):
+    digest = hashlib.sha1(open(os.path.join(SRC, "D10.png"), "rb").read()).hexdigest()[:12]
+    if digest != PIN["sha"]:
+        print("  NOTE D10 differs from the measured one: the pinwheel stays static", file=sys.stderr)
+        return None
+    hx, hy = PIN["hub"]
+    ix, iy, r = round(hx), round(hy), PIN["half"]
+    a = np.array(im)
+    yy, xx = np.mgrid[0 : im.height, 0 : im.width]
+    box = (abs(xx - ix) <= r) & (abs(yy - iy) <= r)
+    half = np.where(yy - iy < PIN["stem_low_from"], PIN["stem_half"], PIN["stem_half_low"])  # the stem is wider apart from the petals lower down
+    stem = (abs(xx - (ix + PIN["stem_dx"])) <= half) & (yy >= iy + PIN["stem_from"])
+    head_mask = box & ~stem
+    head = np.where(head_mask[..., None], a, 0).astype(np.uint8)
+    base = a.copy()
+    base[head_mask, 3] = 0
+    cv = PIN["canvas"]  # petals swing out to about 1.4x their resting reach when turned by 45 degrees, so the frames get a larger canvas
+    head_im = Image.new("RGBA", (2 * cv, 2 * cv), (0, 0, 0, 0))
+    head_im.paste(Image.fromarray(head).crop((ix - r, iy - r, ix + r, iy + r)), (cv - r, cv - r))
+    hub = (cv + hx - ix, cv + hy - iy)
+    frames = [head_im.rotate(-22.5 * k, resample=Image.BICUBIC, center=hub) if k else head_im for k in range(4)]
+    return Image.fromarray(base), frames
 
 
 def main():
@@ -164,8 +196,30 @@ def main():
     cell_files(load("D08.png"), "leaf", 3, (96, 96))
     save(fit(trim(load("D05.png")), box=(300, 300)), "sun", 80)
     cell_files(load("D07.png"), "storm", 2, (720, 360))
-    save(fit(trim(load("D10.png")), w=1800), "skyline", 80)
-    save(fit(trim(load("D10.png")), w=800), "skyline-s", 78)
+    d10 = load("D10.png")
+    bb = bbox(d10)
+    cut = split_pinwheel(d10)
+    base = cut[0] if cut else d10
+    sky = base.crop(bb)
+    save(fit(sky, w=1800), "skyline", 80)
+    save(fit(sky, w=800), "skyline-s", 78)
+    if cut:
+        k = 1800 / sky.width
+        fw = round(cut[1][0].width * k)
+        sprite(cut[1], "fx-pinwheel", (fw, fw))
+        if "fx-pinwheel" in report:  # where the head sits, as fractions of the skyline, so the page never hand-types it
+            report["fx-pinwheel"].update({"cx": round((PIN["hub"][0] - bb[0]) / sky.width, 4), "cy": round((PIN["hub"][1] - bb[1]) / sky.height, 4), "wpct": round(fw / 1800 * 100, 2)})
+    # optional extras the owner may add later (docs/ART_REQUEST_V2.md); each is skipped when its file is missing
+    for fn, nm in (("J01.png", "skyline-rain"), ("J02.png", "skyline-dry")):
+        if os.path.exists(os.path.join(SRC, fn)):
+            v = trim(load(fn))
+            save(fit(v, w=1800), nm, 80)
+            save(fit(v, w=800), nm + "-s", 78)
+    for fn, nm, n, box in (("J03.png", "fx-birds", 4, (160, 80)), ("J04.png", "fx-ripple", 4, (120, 60)), ("J05.png", "fx-dust", 4, (140, 100)), ("J06.png", "fx-butterflies", 4, (120, 90))):
+        if os.path.exists(os.path.join(SRC, fn)):
+            im = load(fn)
+            w = im.width // n  # equal slices: these strips are delivered as n same-size frames, so nothing is trimmed or re-centred
+            sprite([im.crop((i * w, 0, (i + 1) * w, im.height)) for i in range(n)], nm, box)
     # trunk and ground
     save(fit(trim(load("E01.png")), w=540), "trunk", 78)
     save(fit(trim(load("E01.png")), w=180), "trunk-s", 78)  # mobile column is ~56 css px wide

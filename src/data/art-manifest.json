@@ -1,5 +1,5 @@
 {
- "_total_bytes": 1416466,
+ "_total_bytes": 1424444,
  "avatar-1": {
   "avif": 15248,
   "h": 294,
@@ -181,6 +181,19 @@
   "use": "avif",
   "w": 800,
   "webp": 53320
+ },
+ "fx-pinwheel": {
+  "avif": 11241,
+  "cx": 0.6343,
+  "cy": 0.5592,
+  "frame_h": 122,
+  "frame_w": 122,
+  "frames": 4,
+  "h": 122,
+  "use": "avif",
+  "w": 488,
+  "webp": 19538,
+  "wpct": 6.78
  },
  "gate-1": {
   "avif": 12755,
@@ -490,18 +503,18 @@
   "webp": 54076
  },
  "skyline": {
-  "avif": 71332,
+  "avif": 68978,
   "h": 541,
   "use": "avif",
   "w": 1800,
-  "webp": 147080
+  "webp": 142230
  },
  "skyline-s": {
-  "avif": 23807,
+  "avif": 22898,
   "h": 240,
   "use": "avif",
   "w": 800,
-  "webp": 40962
+  "webp": 39500
  },
  "sparkles": {
   "avif": 2891,

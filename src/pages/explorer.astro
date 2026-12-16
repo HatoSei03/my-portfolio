@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Sprite from '../components/Sprite.astro';
 import Icon from '../components/Icon.astro';
-import { art } from '../lib/art';
+import { art, hasArt } from '../lib/art';
+import '../styles/explorer-extra.css';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
 
@@ -35,6 +36,27 @@ const edges = profile.network.edges.map(([a, b]: string[]) => ({ a: byId[a], b: 
 const c = { d01: img('d01'), d02: img('d02'), d03: img('d03'), d09: img('d09'), sun: img('sun'), c1: img('cloud-1'), c2: img('cloud-2'), s1: img('storm-1'), s2: img('storm-2'), sky: img('skyline'), rain: img('rain'), spark: img('sparkles') };
 const trunk = img('trunk'), ground = img('ground'), rootMain = img('root-main'), vault = img('vault'), worm = img('worm');
 const bot = profile.bot;
+const cloud3 = img('cloud-3'), av1 = img('avatar-1'), av2 = img('avatar-2'), av3 = img('avatar-3'), wIcon = { rain: img('weather-1'), dry: img('weather-2') }, letter = img('letter'), cvLeaf = img('cv-leaf'), sleepBot = img('bot-sleep');
+// Optional weather variants of the skyline: used automatically once the owner adds them (see docs/ART_REQUEST_V2.md)
+const cityAlt = (['rain', 'dry'] as const).filter((w) => hasArt(`skyline-${w}`)).map((w) => ({ w, a: img(`skyline-${w}`) }));
+// Overlays on the skyline. Each one exists only when its art exists, so nothing here is a placeholder.
+// The pinwheel is cut out of the delivered skyline by the art pipeline (its position comes from the manifest); the rest wait for docs/ART_REQUEST_V2.md.
+type Fx = { cls: string; a: ReturnType<typeof art>; style: string };
+const fx: Fx[] = [];
+const halfH = (wpct: number) => (wpct / 2) * (c.sky.w / c.sky.h); // half the height of a square frame, in % of the skyline height
+if (hasArt('fx-pinwheel')) {
+  const a = img('fx-pinwheel');
+  fx.push({ cls: 'spin w-sun w-rain w-dry', a, style: `--x:${(a.cx! * 100 - a.wpct! / 2).toFixed(2)}%;--y:${(a.cy! * 100 - halfH(a.wpct!)).toFixed(2)}%;--fxw:${a.wpct}%` });
+}
+const fxExtra: Array<[string, string, string]> = [
+  // [art name, classes, position]: x/y/width in % of the skyline, travel = how far it flies (in its own widths)
+  ['fx-birds', 'fly w-sun', '--x:-10%;--y:9%;--fxw:9%;--travel:1300%;--dur:5s;--wait:1.8s'],
+  ['fx-butterflies', 'fly w-sun slow', '--x:8%;--y:60%;--fxw:5%;--travel:700%;--dur:5s;--wait:3s'],
+  ['fx-ripple', 'ripple w-rain', '--x:27%;--y:86%;--fxw:7%;--wait:0s'],
+  ['fx-ripple', 'ripple w-rain', '--x:69%;--y:88%;--fxw:7%;--wait:.5s'],
+  ['fx-dust', 'fly w-dry', '--x:-10%;--y:78%;--fxw:9%;--travel:1250%;--dur:5s;--wait:.6s'],
+];
+for (const [name, cls, style] of fxExtra) if (hasArt(name)) fx.push({ cls, a: img(name), style });
 // sparkles over the canopy: x/y in % of the 16:9 canopy art, size in px
 const sparks = [[8, 16, 20], [41, 12, 18], [79, 14, 24], [24, 7, 14], [62, 6, 14], [92, 26, 16]];
 // seeds on the vault shelves: x/y in % of the vault image (y = the plank a seed stands on)
@@ -56,17 +78,20 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
     <section class="canopy" id="canopy" data-line={bot.canopy} data-face="0" data-weather="sun" aria-labelledby="h-name">
       <div class="layers" aria-hidden="true">
         <div class="sky enter sunrise" style="--i:3">
-          <img class="sun" src={c.sun.src} width={c.sun.w} height={c.sun.h} alt="" loading="lazy" decoding="async" />
+          <span class="sunwrap"><span class="glow"></span><img class="sun" src={c.sun.src} width={c.sun.w} height={c.sun.h} alt="" loading="lazy" decoding="async" /></span>
           <img class="cloud c1" src={c.c1.src} width={c.c1.w} height={c.c1.h} alt="" loading="lazy" decoding="async" />
           <img class="cloud c2" src={c.c2.src} width={c.c2.w} height={c.c2.h} alt="" loading="lazy" decoding="async" />
+          <img class="cloud c3" src={cloud3.src} width={cloud3.w} height={cloud3.h} alt="" loading="lazy" decoding="async" />
         </div>
-        <img class="storm s1" src={c.s1.src} width={c.s1.w} height={c.s1.h} alt="" loading="lazy" decoding="async" />
-        <img class="storm s2" src={c.s2.src} width={c.s2.w} height={c.s2.h} alt="" loading="lazy" decoding="async" />
         <div class="sw back"><img class="L" src={c.d01.src} srcset={c.d01.srcset} sizes="100vw" width={c.d01.w} height={c.d01.h} alt="" fetchpriority="high" /></div>
         <div class="sw mid"><img class="L fade" src={c.d02.src} srcset={c.d02.srcset} sizes="100vw" width={c.d02.w} height={c.d02.h} alt="" loading="lazy" decoding="async" /></div>
         <div class="sw front">
           <img class="L wet fade" src={c.d03.src} srcset={c.d03.srcset} sizes="100vw" width={c.d03.w} height={c.d03.h} alt="" loading="lazy" decoding="async" />
           <img class="L dry fade" src={c.d09.src} srcset={c.d09.srcset} sizes="100vw" width={c.d09.w} height={c.d09.h} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="storms">
+          <img class="storm s1" src={c.s1.src} width={c.s1.w} height={c.s1.h} alt="" loading="lazy" decoding="async" />
+          <img class="storm s2" src={c.s2.src} width={c.s2.w} height={c.s2.h} alt="" loading="lazy" decoding="async" />
         </div>
         <div class="sparks">
           {sparks.map(([x, y, s], i) => (
@@ -87,16 +112,33 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
           <p class="interests"><strong>Research interests.</strong> {profile.site.research_interests}</p>
           <p><span class="draft">Draft: {profile.site.statement_todo}</span></p>
           <div class="weather" role="group" aria-label="Weather over the canopy" hidden>
-            <button class="btn alt" type="button" data-weather-set="sun" aria-pressed="true">Sunny</button>
-            <button class="btn alt" type="button" data-weather-set="rain" aria-pressed="false">Rain</button>
-            <button class="btn alt" type="button" data-weather-set="dry" aria-pressed="false">Dry spell</button>
-            <button class="btn alt" type="button" id="breeze">Breeze</button>
+            <button class="btn alt" type="button" data-weather-set="sun" aria-pressed="true"><img class="wico" src={c.sun.src} width="22" height="22" alt="" loading="lazy" decoding="async" />Sunny</button>
+            <button class="btn alt" type="button" data-weather-set="rain" aria-pressed="false"><img class="wico" src={wIcon.rain.src} width="22" height="22" alt="" loading="lazy" decoding="async" />Rain</button>
+            <button class="btn alt" type="button" data-weather-set="dry" aria-pressed="false"><img class="wico" src={wIcon.dry.src} width="22" height="22" alt="" loading="lazy" decoding="async" />Dry spell</button>
+            <button class="btn alt" type="button" id="breeze">Rustle leaves</button>
           </div>
-          <p class="hint"><Sprite name="hint" w={48} class="hintspr" /> <span>Scroll down. The tree goes a long way.</span></p>
+          <div class="hint">
+            <img class="avatar" src={av1.src} width={av1.w} height={av1.h} alt="Illustration of Thao looking up at a leaf" loading="lazy" decoding="async" />
+            <p><Sprite name="hint" w={36} class="hintspr" /> <span>Brush the leaves to find the sun, then scroll down. The tree goes a long way.</span></p>
+          </div>
         </div>
       </div>
-      <figure class="city rv">
-        <img src={c.sky.src} srcset={c.sky.srcset} sizes="(min-width: 1200px) 1200px, 100vw" width={c.sky.w} height={c.sky.h} alt="Illustration of a future green city skyline with a ring-shaped XR symbol above it" loading="lazy" decoding="async" />
+      <figure class="city rv" data-weather-follow>
+        <div class={`cityimg${cityAlt.map((x) => " has-" + x.w).join("")}`} style={`--m-s:url(${c.sky.small ?? c.sky.src});--m-l:url(${c.sky.src})`}>
+          <img class="base" src={c.sky.src} srcset={c.sky.srcset} sizes="(min-width: 1200px) 1200px, 100vw" width={c.sky.w} height={c.sky.h} alt="Illustration of a future green city skyline with a ring-shaped XR symbol above it" loading="lazy" decoding="async" />
+          {cityAlt.map(({ w, a }) => <img class={`alt ${w}`} src={a.src} srcset={a.srcset} sizes="(min-width: 1200px) 1200px, 100vw" width={a.w} height={a.h} alt="" loading="lazy" decoding="async" />)}
+          <span class="tint tint-rain"></span><span class="tint tint-dry"></span>
+          <span class="glint" style="--x:21%;--y:70%;--d:.2s"><img src={sparkImg.src} width={sparkImg.w} height={sparkImg.h} alt="" loading="lazy" decoding="async" /></span>
+          <span class="glint" style="--x:51%;--y:14%;--d:.9s"><img src={sparkImg.src} width={sparkImg.w} height={sparkImg.h} alt="" loading="lazy" decoding="async" /></span>
+          <span class="glint" style="--x:66%;--y:71%;--d:1.6s"><img src={sparkImg.src} width={sparkImg.w} height={sparkImg.h} alt="" loading="lazy" decoding="async" /></span>
+          <span class="glint" style="--x:74%;--y:40%;--d:2.3s"><img src={sparkImg.src} width={sparkImg.w} height={sparkImg.h} alt="" loading="lazy" decoding="async" /></span>
+          {fx.map((f) => (
+            <span class={`fx ${f.cls}`} style={f.style} aria-hidden="true">
+              <span class="fxr"><span class="sprite" style={`--fw:${f.a.fw};--fh:${f.a.fh};--n:${f.a.n}`}><img src={f.a.src} width={f.a.fw * f.a.n} height={f.a.fh} alt="" loading="lazy" decoding="async" /></span></span>
+            </span>
+          ))}
+          <div class="cityrain" style={`--rain:url(${c.rain.src})`}></div>
+        </div>
         <figcaption class="wrap">{profile.site.xr_note}</figcaption>
       </figure>
     </section>
@@ -125,8 +167,9 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
       </div>
     </section>
 
-    <div class="ground" id="ground" data-line={bot.ground} data-face="1" aria-hidden="true">
-      <img class="fade" src={ground.src} srcset={ground.srcset} sizes="100vw" width={ground.w} height={ground.h} alt="" loading="lazy" decoding="async" />
+    <div class="ground" id="ground" data-line={bot.ground} data-face="1">
+      <img class="fade" src={ground.src} srcset={ground.srcset} sizes="100vw" width={ground.w} height={ground.h} alt="" loading="lazy" decoding="async" aria-hidden="true" />
+      <img class="walker rv" src={av2.src} width={av2.w} height={av2.h} alt="Illustration of Thao walking along the ground with a backpack" loading="lazy" decoding="async" />
     </div>
 
     <!-- 3. ROOTS -->
@@ -220,8 +263,13 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
         </ul>
       </div>
       <div class="wide">
-        <h2 id="h-vault" class="rv">The seed vault</h2>
-        <p class="rv"><span class="draft">Draft: {profile.seedbank_todo}</span></p>
+        <div class="vhead rv">
+          <img class="avatar3" src={av3.src} width={av3.w} height={av3.h} alt="Illustration of Thao sitting by a shelf of seed jars" loading="lazy" decoding="async" />
+          <div>
+            <h2 id="h-vault">The seed vault</h2>
+            <p><span class="draft">Draft: {profile.seedbank_todo}</span></p>
+          </div>
+        </div>
         <div class="seedstage" hidden>
           <Sprite name="seed-open" w={120} class="opening" />
           <p id="seed-msg" role="status">Tap a seed on the shelves. Nothing is inside yet.</p>
@@ -234,13 +282,15 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
       <div class="wide endgrid">
         <div>
           <h2 id="h-end" class="rv">Back up, or say hello</h2>
-          <p class="actions rv" style="--i:1">
+          <div class="gifts rv" style="--i:1">
+            <a class="gift" href={`mailto:${profile.person.email}`}><img src={letter.src} width={letter.w} height={letter.h} alt="" loading="lazy" decoding="async" /><span>Email me</span></a>
+            <a class="gift" href={u(profile.site.cv_href)}><img src={cvLeaf.src} width={cvLeaf.w} height={cvLeaf.h} alt="" loading="lazy" decoding="async" /><span>CV (PDF)</span></a>
+          </div>
+          <p class="actions rv" style="--i:2">
             <a class="btn" href="#top"><Icon i={4} /> Climb back up</a>
-            <a class="btn alt" href={`mailto:${profile.person.email}`}>Email me</a>
-            <a class="btn alt" href={u(profile.site.cv_href)}>CV (PDF)</a>
             <a class="btn alt" href={u('design-notes/')}>Design notes</a>
           </p>
-          <p class="rv" style="--i:2"><a href={profile.person.linkedin}>LinkedIn</a> · <a href={profile.person.github}>GitHub</a></p>
+          <p class="rv" style="--i:3"><a href={profile.person.linkedin}>LinkedIn</a> · <a href={profile.person.github}>GitHub</a></p>
         </div>
         <img class="vine rv" style="--i:2" src={img('vine').src} width={img('vine').w} height={img('vine').h} alt="" loading="lazy" decoding="async" />
       </div>
@@ -252,12 +302,14 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
         <Sprite name="bot-faces" w={72} class="face" />
         <Sprite name="bot-walk" w={72} class="walk" />
       </span>
+      <img class="sleep" src={sleepBot.src} width={sleepBot.w} height={sleepBot.h} alt="" loading="lazy" decoding="async" />
       <p class="bubble" id="bot-line" data-show="1">{bot.canopy}</p>
     </aside>
   </div>
 </Base>
 
 <script>
+  import { createSoundscape, type Mood } from '../scripts/soundscape';
   const html = document.documentElement;
   const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
   const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -332,25 +384,65 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   window.addEventListener('load', measure);
   measure();
 
-  // Canopy: sparkles twinkle once, a breeze sways the leaves once, weather answers a click
+  // Canopy: sparkles twinkle once, a breeze sways the leaves once, brushing the leaves parts them to show the sun, weather answers a click
   const canopy = $<HTMLElement>('#canopy')!;
-  let windTimer = 0, rainTimer = 0;
+  const ex = $<HTMLElement>('.ex')!;
+  const city = $<HTMLElement>('.city')!;
+  let windTimer = 0, rainTimer = 0, peekTimer = 0;
   function breeze() {
     canopy.classList.remove('windy'); void canopy.offsetWidth;
     if (!motionOn()) return;
     canopy.classList.add('windy'); clearTimeout(windTimer); windTimer = window.setTimeout(() => canopy.classList.remove('windy'), 8000);
   }
-  function twinkle() { canopy.classList.toggle('tw2'); }
-  window.setTimeout(breeze, 3400);
-  $('#breeze')!.addEventListener('click', () => { breeze(); twinkle(); });
+  function twinkle() { canopy.classList.toggle('tw2'); city.classList.toggle('tw2'); }
+  function peek(on: boolean, ms = 0) {
+    if (on && !motionOn()) return;
+    canopy.classList.toggle('peek', on);
+    clearTimeout(peekTimer);
+    if (on && ms) peekTimer = window.setTimeout(() => canopy.classList.remove('peek'), ms);
+  }
+  const artH = () => canopy.clientWidth * 9 / 16;
+  canopy.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const top = canopy.getBoundingClientRect().top;
+    peek(e.clientY - top < artH() * 0.8);
+  });
+  canopy.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') peek(false); });
+  canopy.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse' || canopy.dataset.weather === 'rain') return;
+    if (e.clientY - canopy.getBoundingClientRect().top < artH() * 0.8) peek(true, 4500);
+  });
+  window.setTimeout(() => { if (!read('peeked')) { peek(true, 2800); store('peeked', '1'); } }, 2400); // one gentle nudge on the first visit
+  window.setTimeout(breeze, 5600);
+  $('#breeze')!.addEventListener('click', () => { breeze(); twinkle(); peek(true, 3500); });
+
+  const weatherLine: Record<string, string> = { sun: 'Sunshine. Everything grows a little faster.', rain: 'Rain! The roots drink first.', dry: 'Dry spell. The roots go deeper, and so do I.' };
+  const sound = createSoundscape();
   $$<HTMLButtonElement>('[data-weather-set]').forEach((b) => b.addEventListener('click', () => {
-    const w = b.dataset.weatherSet!;
-    canopy.dataset.weather = w;
+    const w = b.dataset.weatherSet! as Mood;
+    canopy.dataset.weather = w; ex.dataset.weather = w;
     $$<HTMLButtonElement>('[data-weather-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
     canopy.classList.remove('raining'); clearTimeout(rainTimer);
     if (w === 'rain' && motionOn()) { void canopy.offsetWidth; canopy.classList.add('raining'); rainTimer = window.setTimeout(() => canopy.classList.remove('raining'), 5000); }
-    if (w === 'sun') twinkle();
+    if (w === 'sun') { twinkle(); peek(true, 2600); }
+    if (w !== 'rain' ) breeze();
+    sound.setMood(w);
+    if (!bot.hidden) say(weatherLine[w], w === 'rain' ? '1' : w === 'dry' ? '4' : '0');
   }));
+
+  // Sound: off by default, generated in the browser (no audio files), one mood per weather
+  const ts = $<HTMLButtonElement>('#toggle-sound')!;
+  const tsLbl = $<HTMLElement>('.lbl', ts)!;
+  ts.addEventListener('click', async () => {
+    if (sound.enabled) { await sound.stop(); ts.setAttribute('aria-pressed', 'false'); tsLbl.textContent = 'Sound off'; return; }
+    try {
+      await sound.start((canopy.dataset.weather as Mood) || 'sun');
+      ts.setAttribute('aria-pressed', 'true'); tsLbl.textContent = 'Sound on';
+      if (!bot.hidden) say('Sound on. Each weather has its own music. Change the weather to hear it.', '0');
+    } catch (e) { tsLbl.textContent = 'Sound unavailable'; }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sound.pause(); else sound.resume(); });
+  if (location.search.includes('soundtest')) (window as any).__sound = sound;
 
   // Mycelium: the network condenses toward the centre when a lens is picked
   const mycel = $<HTMLElement>('#mycelium')!;
@@ -387,35 +479,46 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   .motion-note[hidden] { display: none; }
 
   /* depth rail */
-  .depth { position: fixed; right: .3rem; top: 6.4rem; bottom: 9.5rem; width: 1.6rem; z-index: 30; pointer-events: none; }
+  .depth { position: fixed; right: .3rem; top: 5.2rem; bottom: 10.6rem; width: 1.6rem; z-index: 30; pointer-events: none; }
   .depth .track { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--earth); opacity: .35; border-radius: 2px; }
   .depth .ticks i { position: absolute; left: 50%; width: 9px; height: 9px; margin: -4px 0 0 -4.5px; border-radius: 50%; background: var(--mustard); border: 2px solid var(--earth-deep); }
   .depth .wormcur { position: absolute; left: 0; top: 0; width: 1.6rem; }
   .depth .wormcur img { display: block; width: 100%; height: auto; }
 
   /* canopy */
-  .canopy { background: linear-gradient(#fdf6e0, #e4ecc4 60%, #cddba6); overflow: clip; padding-top: clamp(9.5rem, 28vw, 16rem); }
+  .canopy { background: linear-gradient(#fdf6e0, #e4ecc4 60%, #cddba6); overflow: clip; padding-top: clamp(9.5rem, 29vw, 21rem); transition: background-color .8s; }
   .layers { position: absolute; inset: 0 0 auto 0; height: 100%; pointer-events: none; }
-  .sw { position: absolute; inset: 0 0 auto 0; transform-origin: 50% 0; transform: scale(1.03); }
+  /* three foliage layers; they scale about the sun so brushing the leaves parts them */
+  .sw { --s: 1.06; position: absolute; inset: 0 0 auto 0; transform-origin: 70% 37%; transform: scale(var(--s)); transition: transform 1.1s var(--ease); }
+  .canopy.peek .sw.back { --s: 1.1; } .canopy.peek .sw.mid { --s: 1.15; } .canopy.peek .sw.front { --s: 1.23; }
   .L { display: block; width: 100%; height: auto; }
   .L.dry { display: none; }
-  .sky { position: absolute; inset: 0; }
-  .sun { position: absolute; top: 4%; right: 6%; width: clamp(5rem, 16vw, 9rem); height: auto; }
+  /* sky (sun, clouds) sits behind the foliage in an art-sized box so % positions match the art */
+  .sky { position: absolute; inset: 0 0 auto 0; aspect-ratio: 16 / 9; }
+  .sunwrap { position: absolute; left: 70%; top: 37%; width: max(10%, 3.6rem); aspect-ratio: 1; transform: translate(-50%, -50%); transition: width .6s var(--ease); }
+  .sunwrap .glow { position: absolute; inset: -55%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 214, 120, .85), rgba(255, 214, 120, 0)); opacity: .45; transform: scale(.85); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .sun { position: relative; display: block; width: 100%; height: auto; transition: transform .9s var(--spring); }
+  .canopy.peek .sunwrap .glow { opacity: 1; transform: scale(1.25); }
+  .canopy.peek .sun { transform: scale(1.14) rotate(9deg); }
   .cloud { position: absolute; height: auto; }
-  .c1 { top: 1.2rem; left: 26%; width: clamp(5rem, 18vw, 11rem); }
-  .c2 { top: 2.8rem; right: 30%; width: clamp(4rem, 14vw, 9rem); }
-  .storm { display: none; position: absolute; height: auto; }
-  .s1 { top: 1rem; left: 12%; width: clamp(7rem, 22vw, 13rem); }
-  .s2 { top: 1.5rem; right: 12%; width: clamp(7rem, 22vw, 13rem); }
+  .c1 { left: 24%; top: 25%; width: 13%; } .c2 { left: 52%; top: 30%; width: 10%; } .c3 { left: 84%; top: 44%; width: 9%; }
+  .storms { display: none; position: absolute; inset: 0 0 auto 0; aspect-ratio: 16 / 9; }
+  .storm { position: absolute; height: auto; }
+  .s1 { --fx: -14vw; left: 3%; top: -3%; width: 36%; } .s2 { --fx: 14vw; right: 2%; top: 1%; width: 34%; }
+  @keyframes cloud-in { from { opacity: 0; transform: translateX(var(--fx)); } }
+  [data-weather="rain"] .storms { display: block; }
+  [data-weather="rain"] .storm { animation: cloud-in 1.6s var(--ease) 1 backwards; }
+  [data-weather="rain"] .s2 { animation-delay: .25s; }
   .rain { display: none; position: absolute; left: 0; right: 0; top: 0; height: 100%; overflow: hidden; }
-  .rain::before { content: ""; position: absolute; left: 0; right: 0; top: -400px; bottom: 0; background: var(--rain) repeat; background-size: 140px 140px; opacity: .55; }
-  [data-weather="rain"] .storm, [data-weather="rain"] .rain { display: block; }
+  .rain::before { content: ""; position: absolute; left: 0; right: 0; top: -400px; bottom: 0; background: var(--rain) repeat; background-size: 140px 140px; opacity: .4; }
+  [data-weather="rain"] .rain { display: block; }
   [data-weather="rain"] .sky { display: none; }
-  [data-weather="rain"] { background: linear-gradient(#d9dfe0, #c9d4cf 60%, #b9c8b0); }
+  [data-weather="rain"] { background: linear-gradient(#cdd6d8, #c0cdc8 60%, #b0c1a8); }
   [data-weather="dry"] .L.wet { display: none; }
   [data-weather="dry"] .L.dry { display: block; }
   [data-weather="dry"] { background: linear-gradient(#fbeec4, #f0dca0 60%, #e3cf8a); }
-  [data-weather="dry"] .sun { width: clamp(7rem, 22vw, 12rem); }
+  [data-weather="dry"] .sunwrap { width: max(14%, 4.6rem); }
+  [data-weather="dry"] .cloud { display: none; }
   @keyframes rainfall { from { transform: translateY(0); } to { transform: translateY(140px); } }
   .canopy.raining .rain::before { animation: rainfall .5s steps(4) 10; }
 
@@ -428,8 +531,8 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   @keyframes twinkle2 { 0% { opacity: .1; transform: scale(.4) rotate(-20deg); } 45% { opacity: 1; transform: scale(1.35) rotate(10deg); } 100% { opacity: .85; transform: scale(1) rotate(0); } }
 
   /* breeze: leaves sway once, a few leaves drift across */
-  @keyframes sway { 0% { transform: scale(1.03) rotate(0); } 20% { transform: scale(1.03) rotate(var(--a)); } 45% { transform: scale(1.03) rotate(calc(var(--a) * -.8)); } 70% { transform: scale(1.03) rotate(calc(var(--a) * .5)); } 100% { transform: scale(1.03) rotate(0); } }
-  .sw.back { --a: .5deg; } .sw.mid { --a: .8deg; } .sw.front { --a: 1.2deg; }
+  @keyframes sway { 0% { transform: scale(var(--s)) rotate(0); } 20% { transform: scale(var(--s)) rotate(var(--a)); } 45% { transform: scale(var(--s)) rotate(calc(var(--a) * -.8)); } 70% { transform: scale(var(--s)) rotate(calc(var(--a) * .5)); } 100% { transform: scale(var(--s)) rotate(0); } }
+  .sw.back { --a: .4deg; } .sw.mid { --a: .6deg; } .sw.front { --a: .8deg; }
   .windy .sw.mid, .windy .sw.front { animation: sway 4.8s ease-in-out 1; }
   .windy .sw.front { animation-delay: .15s; }
   .wleaf { position: absolute; width: 2.4rem; height: auto; opacity: 0; }
@@ -439,16 +542,15 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   .windy .wl2 { animation-delay: 1.8s; } .windy .wl3 { animation-delay: 3.6s; }
 
   .content { padding-bottom: 1.5rem; text-align: center; }
-  .content h1 { font-size: clamp(2.8rem, 10vw, 5rem); margin-bottom: .05em; }
+  .content h1 { font-size: clamp(2.8rem, 10vw, 5rem); margin-bottom: .05em; -webkit-text-stroke: .2em #fbf6e8; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 .04em .18em rgba(251, 246, 232, .9); }
   .uline { width: min(12rem, 55%); height: auto; display: block; margin: 0 auto .6rem; transform-origin: center; }
-  .tagline { font-family: var(--font-hand); font-size: clamp(1.6rem, 5vw, 2.2rem); color: var(--earth); margin: 0 0 .75rem; }
+  .tagline { font-family: var(--font-hand); font-size: clamp(1.6rem, 5vw, 2.2rem); color: var(--earth); margin: 0 0 .75rem; -webkit-text-stroke: .28em #fbf6e8; paint-order: stroke fill; stroke-linejoin: round; }
   .interests { font-size: .98rem; }
   .weather { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin: 1rem 0; }
   .weather[hidden] { display: none; }
   .hint { display: flex; align-items: center; justify-content: center; gap: .5rem; color: var(--earth); }
   :global(.hintspr img) { animation: strip-loop .5s steps(3) 2; }
   .city { margin: 0; text-align: center; position: relative; z-index: 1; }
-  .city img { width: min(100%, 75rem); height: auto; display: block; margin: 0 auto; }
   .city figcaption { font-size: .95rem; background: var(--paper); border: 2px solid var(--earth-deep); border-radius: 18px 14px 20px 12px; padding: .75rem 1rem; margin-top: .75rem; text-align: left; }
 
   /* parallax: scroll-linked where supported (compositor, transform only), static elsewhere */

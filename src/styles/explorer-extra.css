@@ -1,0 +1,81 @@
+/* Explorer additions: hero avatar, skyline weather, walker, vault head, gifts, sleeping bot, section blends. Loaded on the Explorer only. */
+
+/* hero hint with the author's illustration */
+.ex .content .hint { display: flex; align-items: flex-end; justify-content: center; gap: 1rem; text-align: left; margin: .75rem 0 0; }
+.ex .content .hint img.avatar { width: clamp(4.2rem, 11vw, 6rem); height: auto; flex: none; }
+.ex .hint p { margin: 0 0 .4rem; display: flex; gap: .5rem; align-items: center; max-width: 24rem; }
+.ex .btn .wico { width: 22px; height: 22px; object-fit: contain; flex: none; }
+
+/* skyline: follows the weather. Tints use the skyline itself as a mask so only the buildings change colour. */
+.ex .city .cityimg { position: relative; width: min(100%, 75rem); margin: 0 auto; }
+.ex .city .cityimg img.base { display: block; width: 100%; height: auto; margin: 0; }
+.ex .city .alt { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s var(--ease); }
+.ex [data-weather="rain"] .city .alt.rain, .ex [data-weather="dry"] .city .alt.dry { opacity: 1; }
+/* hidden (display: none) until its weather is chosen, so the mask image is not downloaded a second time on arrival */
+.ex .tint { display: none; position: absolute; inset: 0; -webkit-mask: var(--m-s) center / 100% 100% no-repeat; mask: var(--m-s) center / 100% 100% no-repeat; pointer-events: none; }
+@media (min-width: 40rem) { .ex .tint { -webkit-mask-image: var(--m-l); mask-image: var(--m-l); } }
+.ex .tint-rain { background: #3c4a78; } .ex .tint-dry { background: #d9a93b; }
+@keyframes tint-in { from { opacity: 0; } }
+.ex [data-weather="rain"] .city .tint-rain { display: block; opacity: .4; animation: tint-in .9s var(--ease) both; }
+.ex [data-weather="dry"] .city .tint-dry { display: block; opacity: .32; animation: tint-in .9s var(--ease) both; }
+.ex .city .has-rain .tint-rain, .ex .city .has-dry .tint-dry { display: none; }
+.ex .glint { position: absolute; left: var(--x); top: var(--y); width: clamp(12px, 1.7vw, 24px); aspect-ratio: 48 / 56; overflow: hidden; opacity: 0; pointer-events: none; }
+.ex .city .glint img { display: block; width: 300%; max-width: none; height: 100%; }
+@keyframes glint-a { 0% { opacity: .1; transform: scale(.4) rotate(-20deg); } 45% { opacity: 1; transform: scale(1.4) rotate(10deg); } 100% { opacity: .85; transform: scale(1) rotate(0); } }
+@keyframes glint-b { 0% { opacity: .1; transform: scale(.4) rotate(-20deg); } 45% { opacity: 1; transform: scale(1.4) rotate(10deg); } 100% { opacity: .85; transform: scale(1) rotate(0); } }
+.ex .city.in .glint { animation: glint-a 1.5s var(--ease) var(--d) 1 both; }
+.ex .city.in.tw2 .glint { animation-name: glint-b; }
+.ex [data-weather="rain"] .glint { display: none; }
+/* skyline overlays (see explorer.astro): shown for their weather only, finite loops, and only after the skyline has scrolled into view */
+.ex .city .cityimg { overflow: hidden; overflow: clip; }
+.ex .fx { position: absolute; left: var(--x); top: var(--y); width: var(--fxw); display: none; pointer-events: none; }
+.ex .fx .fxr { display: block; }
+.ex .fx .sprite { --w: 100%; }
+.ex [data-weather="sun"] .fx.w-sun, .ex [data-weather="rain"] .fx.w-rain, .ex [data-weather="dry"] .fx.w-dry { display: block; }
+.ex [data-weather="rain"] .has-rain .fx.spin, .ex [data-weather="dry"] .has-dry .fx.spin { display: none; } /* a drawn variant already carries its own pinwheel */
+@keyframes strip-loop-b { to { transform: translateX(-100%); } }
+@keyframes fly-across { to { transform: translateX(var(--travel)); } }
+@keyframes fly-across-b { to { transform: translateX(var(--travel)); } }
+.ex [data-weather="rain"] .fx.spin { --spd: 1.3s; } .ex [data-weather="dry"] .fx.spin { --spd: .45s; }
+.ex .city.in .fx.spin .sprite img { animation: strip-loop var(--spd, .8s) steps(4) 5; }
+.ex .city.in.tw2 .fx.spin .sprite img { animation-name: strip-loop-b; }
+.ex .city.in .fx.fly .fxr { animation: fly-across var(--dur, 5s) linear var(--wait, 0s) 1 both; }
+.ex .city.in.tw2 .fx.fly .fxr { animation-name: fly-across-b; }
+.ex .city.in .fx.fly .sprite img { animation: strip-loop .5s steps(4) var(--wait, 0s) 10; }
+.ex .city.in .fx.fly.slow .sprite img { animation-duration: .7s; animation-iteration-count: 7; }
+.ex .city.in .fx.ripple .sprite img { animation: strip-loop 1s steps(4) var(--wait, 0s) 5; }
+.ex .cityrain { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ex .cityrain::before { content: ""; position: absolute; left: 0; right: 0; top: -300px; bottom: 0; background: var(--rain) repeat; background-size: 120px 120px; opacity: .5; }
+.ex [data-weather="rain"] .cityrain { display: block; }
+.ex .canopy.raining .cityrain::before { animation: rainfall .5s steps(4) 10; }
+
+/* the author walks in along the ground */
+.ex .ground { position: relative; }
+.ex .ground img.walker.rv { position: absolute; left: 14%; bottom: 25%; width: clamp(3.6rem, 10vw, 6.5rem); height: auto; transition-duration: 1.8s, 1.8s; }
+html.js:not([data-motion="off"]) .ex .ground img.walker.rv:not(.in) { transform: translateX(-10vw); }
+
+/* seed vault heading with the author by the shelf */
+.ex .vhead { display: flex; gap: 1rem; align-items: flex-end; }
+.ex .vault .vhead img.avatar3 { width: clamp(7rem, 22vw, 11rem); height: auto; flex: none; }
+.ex .vhead h2 { margin-top: 0; }
+
+/* contact as two small gifts instead of pills */
+.ex .gifts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin: 1rem 0; max-width: 30rem; }
+.ex .end .gifts a.gift.gift { display: flex; align-items: center; gap: .7rem; min-height: var(--tap); padding: .6rem .9rem; background: var(--paper); color: var(--forest); border: 2px solid var(--earth-deep); border-radius: 18px 14px 20px 12px; text-decoration: none; font-family: var(--font-hand); font-size: 1.3rem; transition: translate .3s var(--spring), rotate .3s var(--spring); }
+.ex .end .gift img { width: 3.4rem; height: auto; flex: none; }
+.ex .end .gifts a.gift.gift:hover, .ex .end .gifts a.gift.gift:focus-visible { translate: 0 -4px; rotate: -1.2deg; color: var(--earth); }
+@media (max-width: 30rem) { .ex .end .gift img { width: 2.5rem; } .ex .end .gifts a.gift.gift { gap: .45rem; padding: .5rem .65rem; font-size: 1.15rem; white-space: nowrap; } }
+
+/* the bot sleeps while motion is paused */
+.ex .bot .sleep { display: none; width: 72px; height: auto; }
+html[data-motion="off"] .ex .bot .botbody { display: none; }
+html[data-motion="off"] .ex .bot .sleep { display: block; }
+
+/* blends between parts of the tree: the trunk sinks into the grass, soil colours meet, the vault fades in and out */
+.ex .trunk.trunk { padding-bottom: 15.5vw; }
+.ex .trunkcol { margin-bottom: -15.5vw; }
+.ex .ground.ground { z-index: 2; margin-top: -15.5vw; background: transparent; }
+.ex .roots.roots { background: linear-gradient(#563b2a, #4f3629 40%, #3f2a20); }
+.ex .vaultimg.vaultimg { -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent); mask-composite: intersect; }
+.ex .vault.vault { background: linear-gradient(#1b312d, var(--teal) 10rem, var(--teal) calc(100% - 9rem), #1b312d); }
+.ex .depth.depth { bottom: 10.6rem; }

@@ -1,5 +1,5 @@
 {
- "measuredAt": "2026-12-15T16:55:18.969809Z",
+ "measuredAt": "2026-12-16T08:25:52.779849Z",
  "preset": "Lighthouse default mobile emulation (simulated slow 4G, 4x CPU slowdown), headless Chromium",
  "pages": {
   "design-notes": {
@@ -15,7 +15,7 @@
    "accessibility": 100,
    "best-practices": 100,
    "LCP": "1.4\u00a0s",
-   "TBT": "30\u00a0ms",
+   "TBT": "0\u00a0ms",
    "CLS": "0"
   },
   "gate": {
@@ -39,7 +39,7 @@
    "accessibility": 100,
    "best-practices": 100,
    "LCP": "1.4\u00a0s",
-   "TBT": "20\u00a0ms",
+   "TBT": "50\u00a0ms",
    "CLS": "0"
   }
  },
