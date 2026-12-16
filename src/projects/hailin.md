@@ -33,36 +33,50 @@ figures:
     alt: "Hai-Lin, a friendly bird character with a woven farmer's hat, open white wings, a green woven vest, a skirt of leaves and shoes shaped like oyster shells."
     caption: "Hai-Lin, rendered from her 3D model."
     tilt: -1.4
+  moodboard:
+    photo: moodboard
+    wide: true
+    alt: "A moodboard titled Design Process. Hai-Lin stands in the middle, with arrows to close-ups of her woven conical hat, her bird face, her woven vest, her leaf skirt and her oyster-shell shoes. Around them are the references: tourists in conical hats on a mangrove canal, wetland birds including the Black-faced Spoonbill, a mangrove tunnel over a river, oyster beds, and a person in a bright green jacket whose face is covered by a heart."
+    caption: "The moodboard: details of Hai-Lin next to the references from Taijiang that inspired them."
+    tilt: -0.5
+  rigging:
+    photo: rigging
+    alt: "A laptop screen showing the AccuRIG tool, with a dark 3D model of Hai-Lin and coloured joint markers. A cup of tea stands beside the laptop."
+    caption: "Rigging her skeleton in AccuRIG."
+    tilt: 1
+  model:
+    video: hailin-model
+    poster: hailin-poster
+    alt: "A ten-second clip of Hai-Lin's animated 3D model moving on a plain grey floor, with a small cat sticker drifting across the frame."
+    caption: "A motion of Hai-Lin in the scenario."
+    note: "Ten seconds. It starts only when you press play."
+    tilt: -1
   presentation:
     photo: presentation
     alt: "Presenting the Hai-Lin project to the lab. A wall screen shows a slide titled Hai-Lin Project."
-    caption: "A weekly progress talk at the lab meeting."
+    caption: "Presenting my weekly progress at the lab meeting."
     tilt: 1
   lab:
     photo: lab
     alt: "A lab room with a patterned carpet, camera tripods and computer monitors where the VR study is set up."
-    caption: "The lab space where the study is set up."
+    caption: "The VR set-up area in the lab at NCKU."
     tilt: -1
   appa-roundtable:
     photo: appa-roundtable
     alt: "Five people sit around a table in front of a wall of sticky notes and smile for a selfie."
-    caption: "The roundtable workshop."
+    caption: "Roundtable workshop at the 2026 APPA Summit & Conference, NCKU."
     tilt: -1
   appa-group:
     photo: appa-group
     alt: "A group of students and staff pose together in front of a conference banner."
-    caption: "With other students at the summit."
+    caption: "With other students at the 2026 APPA Summit & Conference."
     tilt: 1.2
   appa-prof:
     photo: appa-prof
-    alt: "Two people stand side by side in front of the conference banner, both wearing name badges."
-    caption: "With Prof. Yang."
+    alt: "Distinguished Prof. Cheng-Ta Yang and I stand side by side in front of the APPA Summit & Conference slide, both wearing name badges."
+    caption: "With my supervisor, Distinguished Prof. Cheng-Ta Yang, at the 2026 APPA Summit & Conference."
+    size: lg
     tilt: -1.2
-  model:
-    video: hailin-model
-    poster: hailin-poster
-    alt: "A ten-second clip of the 3D model of Hai-Lin turning in front of a plain background."
-    caption: "The 3D model turning, ten seconds. It starts only when you press play."
 ---
 
 ## The problem
@@ -160,19 +174,13 @@ Compared with the dashboard, does Hai-Lin change (1) where people look, (2) how 
 
 ### Hai-Lin
 
-Her body is based on the Black-faced Spoonbill, with details from other rare birds of Taijiang. She wears a local Taiwanese farmer's hat. Her name means "sea and mountain", for the mixed landscape of Taijiang.
+Her body is based on the Black-faced Spoonbill, with details from other rare birds of Taijiang. She wears a local Taiwanese farmer's hat. Her name means "sea and mountain", for the mixed landscape of Taijiang. Her personality is modelled on the people of Taijiang: humorous and amiable.
 
-I drew her on paper first and wrote the prompts, then refined her one detail at a time with AI tools. Then I animated her in Unity with a state machine, so her movements follow each step of the scenario.
+I drew her on paper first and wrote the prompts, then refined her one detail at a time with AI tools: Nano Banana 2 for images and textures, Hyper3D for the 3D model and AccuRIG for the skeleton. Then I animated her in Unity with a state machine, so her movements follow each step of the scenario.
 
-:::steps
-1. **Sketch and moodboard.** On paper, with my own prompts.
-2. **Nano Banana 2.** Refining the drafts and the textures.
-3. **Hyper3D.** The high-fidelity 3D model.
-4. **AccuRIG.** The skeleton.
-5. **Unity.** Animation and a state machine.
-:::
+@fig moodboard
 
-@gallery hailin model
+@gallery hailin rigging model
 
 ### The VR scenario
 
@@ -227,7 +235,9 @@ These are notes from a small number of people, not study results.
 
 I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Exploring Human Wellbeing, Technology, and Social Resilience". I also joined its roundtable workshop, where students discussed current issues in psychology with professors.
 
-@gallery appa-roundtable appa-group appa-prof
+@gallery appa-roundtable appa-group
+
+@fig appa-prof
 
 ## Links to the themes of this portfolio
 
@@ -248,3 +258,5 @@ I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Explori
 **Credits.** Supervisor: Distinguished Prof. Cheng-Ta Yang, VCM Lab, NCKU. Lab mentor: Noki. Field trip: Noki, Azalea and Ted. Programme: TEEP 2026.
 
 **AI disclosure.** Hai-Lin was made with AI tools (Nano Banana 2, Hyper3D, AccuRIG) from my own sketches and prompts, then animated by me in Unity. All photos of other people are used with their approval.
+
+{{draft: Sources of the reference photos in the moodboard to be added by the author.}}

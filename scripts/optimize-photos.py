@@ -18,14 +18,16 @@ SLUG = "hailin"
 OUT = f"public/projects/{SLUG}"
 os.makedirs(OUT, exist_ok=True)
 
-# name, source file, output width (never upscaled), quality
+# name, source file, output width (never upscaled), quality, mode (RGBA keeps the transparent background)
 PHOTOS = [
-    ("hailin", "HaiLin.jpg", 620, 80),
-    ("presentation", "presentation.jfif", 960, 74),
-    ("lab", "in_lab.jfif", 720, 72),
-    ("appa-roundtable", "conference.jfif", 1100, 72),
-    ("appa-group", "lab.jfif", 900, 72),
-    ("appa-prof", "mentor.jfif", 520, 72),
+    ("hailin", "HaiLin.jpg", 620, 80, "RGB"),
+    ("moodboard", "moodboard.png", 1400, 82, "RGBA"),
+    ("presentation", "presentation.jfif", 960, 74, "RGB"),
+    ("lab", "in_lab.jfif", 720, 72, "RGB"),
+    ("rigging", "working.jpg", 720, 72, "RGB"),
+    ("appa-roundtable", "conference.jfif", 1100, 72, "RGB"),
+    ("appa-group", "lab.jfif", 900, 72, "RGB"),
+    ("appa-prof", "mentor.jpg", 720, 74, "RGB"),
 ]
 report = {}
 
@@ -42,8 +44,8 @@ def save(im, name, q):
 
 
 def main():
-    for name, f, w, q in PHOTOS:
-        im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, f))).convert("RGB")
+    for name, f, w, q, mode in PHOTOS:
+        im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, f))).convert(mode)
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         save(im, name, q)
@@ -53,7 +55,7 @@ def main():
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-c:v", "libx264", "-crf", "30", "-preset", "slow",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "40k", "-movflags", "+faststart", out], check=True)
         poster = os.path.join("/tmp", "hailin-poster.png")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "2.5", "-i", mp4, "-frames:v", "1", poster], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "3", "-i", mp4, "-frames:v", "1", poster], check=True)
         save(Image.open(poster).convert("RGB"), "hailin-poster", 74)
         report["hailin-model-video"] = {"use": "mp4", "bytes": os.path.getsize(out), "w": 576, "h": 1024}
     json.dump(report, open("src/data/photo-manifest.json", "w"), indent=1, sort_keys=True)

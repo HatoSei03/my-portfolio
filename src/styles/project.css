@@ -3,6 +3,8 @@
 
 /* ---------- the article ---------- */
 .project { color: var(--ink); font-size: 1.0625rem; line-height: 1.65; }
+.project p, .project li { text-wrap: pretty; }
+.project h1, .project h2, .project h3, .project h4, .project figcaption, .project blockquote p, .project .sub { text-wrap: balance; }
 .project p { max-width: 62ch; }
 .project a { color: var(--forest); }
 .project .kicker { margin: 0 0 .35rem; font-size: .92rem; letter-spacing: .04em; text-transform: uppercase; color: var(--earth); }
@@ -100,9 +102,13 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 .shot { --ar: 1; margin: 1.6rem auto; width: min(100%, calc(var(--ar) * 22rem)); padding: .45rem .45rem 0; background: var(--paper); border: 2px solid var(--earth-deep); border-radius: 8px; rotate: var(--tilt, 0deg); position: relative; }
 .shot img, .shot video { display: block; width: 100%; height: auto; border-radius: 4px; background: #e8dfc4; }
 .shot figcaption { padding: .45rem .3rem .55rem; font-family: var(--font-hand); font-size: 1.1rem; line-height: 1.25; text-align: center; color: var(--earth); }
-.shot figcaption .size { font-family: var(--font-body); font-size: .8rem; }
+.shot figcaption .size { display: block; margin-top: .2rem; font-family: var(--font-body); font-size: .8rem; line-height: 1.35; }
 .shot::before { content: ""; position: absolute; left: 50%; top: -.7rem; width: 4rem; height: 1.3rem; translate: -50% 0; rotate: -3deg; background: rgba(217, 169, 59, .6); border-radius: 2px; }
 .shot.hero { margin: 0 auto; width: min(100%, 15rem); }
+.shot.wide { width: min(100%, 44rem); }
+.shot.wide img { background: transparent; }
+.shot.lg { width: min(100%, calc(var(--ar) * 30rem)); }
+.nw { white-space: nowrap; }
 .gallery { display: flex; flex-wrap: wrap; gap: 1.4rem 1rem; justify-content: center; align-items: flex-start; margin: 1.6rem 0; }
 .gallery .shot { margin: 0; flex: 0 1 min(100%, calc(var(--ar) * 22rem)); width: auto; }
 @media (min-width: 44rem) { .gallery { flex-wrap: nowrap; } .gallery .shot { flex: var(--ar) 1 0; min-width: 0; } }

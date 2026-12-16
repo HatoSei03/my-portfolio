@@ -1,6 +1,6 @@
 ---
 import { profile } from '../lib/data';
-import { photo, type Project } from '../lib/project';
+import { bind, photo, type Project } from '../lib/project';
 
 interface Props { project: Project; variant?: 'page' | 'text'; level?: 1 | 2 }
 const { project: p, variant = 'page', level = 1 } = Astro.props;
@@ -21,14 +21,14 @@ const id = (s: string) => `${p.slug}-${s}`;
     <div class="ptext">
       <p class="kicker enter" style="--i:0">{p.kicker}</p>
       <Fragment set:html={`<${H} id="${id('title')}" class="ptitle enter" style="--i:1" tabindex="-1">${p.title}</${H}>`} />
-      <p class="sub enter" style="--i:2">{p.subtitle}</p>
-      <p class="lede enter" style="--i:3">{p.lede}</p>
+      <p class="sub enter" style="--i:2" set:html={bind(p.subtitle)} />
+      <p class="lede enter" style="--i:3" set:html={bind(p.lede)} />
       <p class="ptags enter" style="--i:4">{p.tags.map((t) => <span class="tag">{lens[t]}</span>)}</p>
     </div>
     {heroPhoto && (
       <figure class="shot hero enter" style={`--tilt:${hero.tilt ?? 0}deg;--ar:${(heroPhoto.w / heroPhoto.h).toFixed(3)};--i:2`}>
         <img src={heroPhoto.src} width={heroPhoto.w} height={heroPhoto.h} alt={hero.alt} decoding="async" fetchpriority="high" />
-        <figcaption>{hero.caption}</figcaption>
+        <figcaption set:html={bind(hero.caption)} />
       </figure>
     )}
   </header>
@@ -45,7 +45,7 @@ const id = (s: string) => `${p.slug}-${s}`;
           <span class="dot" aria-hidden="true"></span>
           <span class="sw">{stateWord[s.state]}</span>
           <span class="sl">{s.label}</span>
-          {s.note && <span class="sn">{s.note}</span>}
+          {s.note && <span class="sn" set:html={bind(s.note)} />}
         </li>
       ))}
     </ol>

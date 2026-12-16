@@ -6,10 +6,10 @@
   "w": 900
  },
  "appa-prof": {
-  "bytes": 37882,
-  "h": 924,
+  "bytes": 51262,
+  "h": 949,
   "use": "webp",
-  "w": 520
+  "w": 720
  },
  "appa-roundtable": {
   "bytes": 56868,
@@ -30,7 +30,7 @@
   "w": 576
  },
  "hailin-poster": {
-  "bytes": 8892,
+  "bytes": 8968,
   "h": 1024,
   "use": "webp",
   "w": 576
@@ -41,10 +41,22 @@
   "use": "avif",
   "w": 720
  },
+ "moodboard": {
+  "bytes": 141400,
+  "h": 788,
+  "use": "avif",
+  "w": 1400
+ },
  "presentation": {
   "bytes": 42372,
   "h": 720,
   "use": "webp",
   "w": 960
+ },
+ "rigging": {
+  "bytes": 41838,
+  "h": 838,
+  "use": "webp",
+  "w": 720
  }
 }

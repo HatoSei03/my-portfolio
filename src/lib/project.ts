@@ -21,6 +21,17 @@ export type Project = {
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
+/** Keeps the last two words of a line of text together, so no single word is left alone on the last line. Skips tags. */
+export function bind(html: string): string {
+  let inTag = false, last = -1;
+  for (let i = 0; i < html.length; i++) {
+    const c = html[i];
+    if (c === '<') inTag = true; else if (c === '>') inTag = false; else if (c === ' ' && !inTag) last = i;
+  }
+  if (last < 1 || !html.slice(last + 1).replace(/<[^>]*>/g, '').trim()) return html;
+  return html.slice(0, last) + '\u00a0' + html.slice(last + 1);
+}
+
 /** Inline markup. Everything is escaped first, so the Markdown can never inject HTML. Only <sub> is let back in. */
 function inline(s: string): string {
   let t = esc(s);
@@ -29,6 +40,8 @@ function inline(s: string): string {
   t = t.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
   t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
   t = t.replace(/&lt;sub&gt;(.*?)&lt;\/sub&gt;/g, '<sub>$1</sub>');
+  t = t.replace(/\b(Hai-Lin|Da-Chao-Gou|Black-faced)\b/g, '<span class="nw">$1</span>');
+  t = t.replace(/\{\{draft:\s*([^}]+)\}\}/g, '<span class="draft">Draft: $1</span>');
   return t;
 }
 
@@ -41,16 +54,18 @@ export function photo(slug: string, name: string) {
 function figure(slug: string, figs: Record<string, any>, key: string, extra = ''): string {
   const f = figs[key];
   if (!f) throw new Error(`Unknown figure: ${key}`);
+  if (f.wide) extra += ' wide';
+  if (f.size === 'lg') extra += ' lg';
   let tilt = `--tilt:${f.tilt ?? 0}deg`;
   if (f.video) {
     const p = photo(slug, f.poster);
     tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
     const v = manifest[`${f.video}-model-video`] ?? manifest[`${f.video}-video`];
-    return `<figure class="shot video ${extra}" style="${tilt}"><video controls muted playsinline preload="none" width="${p.w}" height="${p.h}" poster="${p.src}" aria-label="${esc(f.alt)}"><source src="${u(`projects/${slug}/${f.video}.mp4`)}" type="video/mp4" /></video><figcaption>${inline(f.caption)} <span class="size">(${Math.round((v?.bytes ?? 0) / 1024)} KB)</span></figcaption></figure>`;
+    return `<figure class="shot video ${extra}" style="${tilt}"><video controls muted playsinline preload="none" width="${p.w}" height="${p.h}" poster="${p.src}" aria-label="${esc(f.alt)}"><source src="${u(`projects/${slug}/${f.video}.mp4`)}" type="video/mp4" /></video><figcaption>${bind(inline(f.caption))}<span class="size">${f.note ? bind(inline(f.note)) + ' ' : ''}(${Math.round((v?.bytes ?? 0) / 1024)} KB)</span></figcaption></figure>`;
   }
   const p = photo(slug, f.photo);
   tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
-  return `<figure class="shot ${extra}" style="${tilt}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /><figcaption>${inline(f.caption)}</figcaption></figure>`;
+  return `<figure class="shot ${extra}" style="${tilt}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
 }
 
 function listItems(lines: string[]): { ordered: boolean; items: string[] } {
@@ -77,7 +92,7 @@ function blocks(src: string[], slug: string, figs: Record<string, any>): string 
     const line = src[i];
     if (!line.trim()) { i++; continue; }
     let m: RegExpMatchArray | null;
-    if ((m = line.match(/^###\s+(.*)$/))) { out.push(`<h3 id="${slug}-${slugify(m[1])}">${inline(m[1])}</h3>`); i++; continue; }
+    if ((m = line.match(/^###\s+(.*)$/))) { out.push(`<h3 id="${slug}-${slugify(m[1])}">${bind(inline(m[1]))}</h3>`); i++; continue; }
     if ((m = line.match(/^@fig\s+(\S+)/))) { out.push(figure(slug, figs, m[1])); i++; continue; }
     if ((m = line.match(/^@gallery\s+(.+)$/))) {
       const keys = m[1].trim().split(/\s+/);
@@ -91,7 +106,7 @@ function blocks(src: string[], slug: string, figs: Record<string, any>): string 
       if (kind === 'note') { out.push(`<aside class="note">${blocks(inner, slug, figs)}</aside>`); continue; }
       const { items, ordered } = listItems(inner.filter((l) => l.trim()));
       const tag = ordered ? 'ol' : 'ul';
-      out.push(`<${tag} class="${kind}">${items.map((t) => `<li>${inline(t)}</li>`).join('')}</${tag}>`);
+      out.push(`<${tag} class="${kind}">${items.map((t) => `<li>${bind(inline(t))}</li>`).join('')}</${tag}>`);
       continue;
     }
     if (line.startsWith('|')) {
@@ -103,18 +118,18 @@ function blocks(src: string[], slug: string, figs: Record<string, any>): string 
       const q: string[] = [];
       while (i < src.length && src[i].startsWith('>')) q.push(src[i++].replace(/^>\s?/, ''));
       const cite = q.length > 1 && q[q.length - 1].startsWith('—') ? q.pop()!.replace(/^—\s*/, '') : '';
-      out.push(`<blockquote><p>${inline(q.join(' '))}</p>${cite ? `<footer>${inline(cite)}</footer>` : ''}</blockquote>`); continue;
+      out.push(`<blockquote><p>${bind(inline(q.join(' ')))}</p>${cite ? `<footer>${bind(inline(cite))}</footer>` : ''}</blockquote>`); continue;
     }
     if (/^(?:-|\d+\.)\s/.test(line)) {
       const l: string[] = [];
       while (i < src.length && src[i].trim() && !/^(#|@|:::|\||>)/.test(src[i])) l.push(src[i++]);
       const { items, ordered } = listItems(l);
       const tag = ordered ? 'ol' : 'ul';
-      out.push(`<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join('')}</${tag}>`); continue;
+      out.push(`<${tag}>${items.map((t) => `<li>${bind(inline(t))}</li>`).join('')}</${tag}>`); continue;
     }
     const p: string[] = [];
     while (i < src.length && src[i].trim() && !/^(#|@|:::|\||>|-\s|\d+\.\s)/.test(src[i])) p.push(src[i++]);
-    out.push(`<p>${inline(p.join(' '))}</p>`);
+    out.push(`<p>${bind(inline(p.join(' ')))}</p>`);
   }
   return out.join('\n');
 }
