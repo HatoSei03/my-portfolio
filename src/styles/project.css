@@ -107,6 +107,18 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 .shot.hero { margin: 0 auto; width: min(100%, 15rem); }
 .shot.wide { width: min(100%, 44rem); }
 .shot.wide img { background: transparent; }
+.shot.diagram { width: 100%; rotate: 0deg; }
+.shot.diagram .pan { overflow-x: auto; border-radius: 4px; background: #f8f5ff; -webkit-overflow-scrolling: touch; }
+.shot.diagram .pan:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.shot.diagram img { min-width: 46rem; border-radius: 0; background: #f8f5ff; }
+.shot.diagram .pan a { display: block; cursor: zoom-in; }
+.shot .swipe { display: inline; }
+@media (min-width: 52rem) { .shot.diagram img { min-width: 0; } .shot .swipe { display: none; } }
+/* A portrait photo with its caption beside it, so it is no taller than the landscape photos around it. */
+.shot.side { width: min(100%, 31rem); display: grid; grid-template-columns: minmax(0, calc(var(--ar) * 15rem)) 1fr; align-items: center; gap: .2rem .5rem; padding: .45rem; }
+.shot.side figcaption { text-align: left; padding: .2rem .5rem .2rem .2rem; }
+@media (max-width: 30rem) { .shot.side { grid-template-columns: 1fr; width: min(100%, calc(var(--ar) * 19rem)); padding-bottom: 0; } .shot.side figcaption { text-align: center; padding: .45rem .3rem .55rem; } }
+.shot figcaption .size a { color: inherit; text-underline-offset: .2em; }
 .shot.lg { width: min(100%, calc(var(--ar) * 30rem)); }
 .nw { white-space: nowrap; }
 .gallery { display: flex; flex-wrap: wrap; gap: 1.4rem 1rem; justify-content: center; align-items: flex-start; margin: 1.6rem 0; }

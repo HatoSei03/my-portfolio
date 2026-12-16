@@ -40,7 +40,7 @@ function inline(s: string): string {
   t = t.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
   t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" rel="noopener">$1</a>');
   t = t.replace(/&lt;sub&gt;(.*?)&lt;\/sub&gt;/g, '<sub>$1</sub>');
-  t = t.replace(/\b(Hai-Lin|Da-Chao-Gou|Black-faced)\b/g, '<span class="nw">$1</span>');
+  t = t.replace(/\b(Hai-Lin|Da-Chao-Gou|Black-faced|Cheng-Ta)\b/g, '<span class="nw">$1</span>');
   t = t.replace(/\{\{draft:\s*([^}]+)\}\}/g, '<span class="draft">Draft: $1</span>');
   return t;
 }
@@ -56,6 +56,7 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
   if (!f) throw new Error(`Unknown figure: ${key}`);
   if (f.wide) extra += ' wide';
   if (f.size === 'lg') extra += ' lg';
+  if (f.layout === 'side') extra += ' side';
   let tilt = `--tilt:${f.tilt ?? 0}deg`;
   if (f.video) {
     const p = photo(slug, f.poster);
@@ -65,6 +66,11 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
   }
   const p = photo(slug, f.photo);
   tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
+  if (f.zoom) {
+    // A diagram too detailed for a narrow column: it pans sideways on small screens and opens at full size in a new tab.
+    const kb = Math.round((manifest[f.photo]?.bytes ?? 0) / 1024);
+    return `<figure class="shot diagram ${extra}" style="${tilt}"><div class="pan" role="region" tabindex="0" aria-label="${esc(f.label ?? 'Diagram')}. Scrolls sideways on small screens."><a href="${p.src}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /></a></div><figcaption>${bind(inline(f.caption))}<span class="size"><span class="swipe">Swipe sideways to move around. </span><a href="${p.src}" target="_blank" rel="noopener">Open the diagram at full size (new tab, ${kb} KB)</a></span></figcaption></figure>`;
+  }
   return `<figure class="shot ${extra}" style="${tilt}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
 }
 

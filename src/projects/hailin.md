@@ -75,8 +75,20 @@ figures:
     photo: appa-prof
     alt: "Distinguished Prof. Cheng-Ta Yang and I stand side by side in front of the APPA Summit & Conference slide, both wearing name badges."
     caption: "With my supervisor, Distinguished Prof. Cheng-Ta Yang, at the 2026 APPA Summit & Conference."
-    size: lg
+    layout: side
     tilt: -1.2
+  certificate:
+    photo: certificate
+    wide: true
+    alt: "Certificate of Completion issued on 22 June 2026 by the Visual Cognition Modeling Lab (VCM Lab) at National Cheng Kung University. It certifies that Ngoc-Thao Le completed the Taiwan Experience Education Program (TEEP) at the VCM Lab, from 1 May to 30 June 2026. It is signed by Cheng-Ta Yang, Distinguished Professor, Department of Psychology."
+    caption: "My TEEP certificate of completion, issued on 22 June 2026 and signed by Distinguished Prof. Cheng-Ta Yang."
+    tilt: 0.5
+  state-machine:
+    photo: state-machine
+    zoom: true
+    label: "State machine of Hai-Lin"
+    alt: "State machine diagram of Hai-Lin in the VR scenario. It runs from Initialization to Calibration, Idle and Greetings, then into a Conversation block with Introduction, State Interaction (Environmental Awareness, Normal State, Distressed State), Decision Point and Feedback, and ends with Farewell. The paragraph above describes each transition."
+    caption: "The state machine that drives Hai-Lin in the VR scenario."
 ---
 
 ## The problem
@@ -100,12 +112,14 @@ The study does not assume that one option is the right one. I build on Lambert (
 
 ## My role
 
-I did the project myself, from the proposal to the Unity code. Every week I presented my progress at the lab meeting and changed the design based on the questions I received. My lab mentor, Noki, helped me with the VR equipment.
+I took this project from the proposal to the Unity prototype. I set up the experiment, ran the interviews and designed the character and the scenarios myself. My lab mentor, Noki, helped me with the VR equipment.
 
 - Wrote the proposal and the experimental design: hypotheses, conditions, scenarios, rules for equal information, criteria and weights.
 - Planned and ran the fieldwork in Taijiang: an observation form for the three people on the field trip with me (Noki, Azalea and Ted), and the three interviews.
 - Designed the character Hai-Lin.
 - Built the VR prototype in Unity: scenario flow, dialogue state machine, animation, eye tracking and data logging.
+
+Every week I presented my progress at the lab meeting. My supervisor, Prof. Yang, and the lab members listened and gave me feedback, and I changed the design based on what I heard. I also learned from the other members' psychology experiments, such as the ones on deepfakes and the cold pressor test. This helped me grow in designing experiments.
 
 @fig presentation
 
@@ -182,19 +196,11 @@ I drew her on paper first and wrote the prompts, then refined her one detail at 
 
 @gallery hailin rigging model
 
-### The VR scenario
+### The scenario as a state machine
 
-Made in Unity. Hai-Lin moves through these states, and each one follows a step of the scenario:
+Made in Unity. Hai-Lin runs on the state machine below. After calibration she waits in an idle state. When a person comes closer than 3 metres (human distance, HD), she greets them, and if nobody responds she times out and goes back to idle. When the person accepts the conversation, she introduces herself and moves into the interaction states. There she is aware of the environment and stays in a normal state until an environmental conflict triggers a distressed state. She then proposes the problem, the person makes a decision, and Hai-Lin gives feedback. Feedback leads back to environmental awareness, and when the feedback is finished she says goodbye.
 
-:::steps
-1. **Start and calibration**
-2. **Greeting**
-3. **Introduction**
-4. **Conversation.** Hai-Lin has a normal state and a worried state.
-5. **Decision**
-6. **Feedback**
-7. **Goodbye**
-:::
+@fig state-machine
 
 ### Data logging
 
@@ -238,6 +244,10 @@ I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Explori
 @gallery appa-roundtable appa-group
 
 @fig appa-prof
+
+I completed the programme at the Visual Cognition and Modeling Lab from 1 May to 30 June 2026.
+
+@fig certificate
 
 ## Links to the themes of this portfolio
 
