@@ -147,3 +147,17 @@ bot:
   mycelium: This is the mushroom network, the people and places behind the work. Try a lens.
   vault: The seed vault. Some seeds are still sleeping.
   end: That's the bottom. The climb back up is quicker, I promise.
+  # the same stops when the weather is not sunny (the weather is chosen in the hero or with the Weather button)
+  weather:
+    rain:
+      trunk: Wet bark today. Good for moss, bad for climbing.
+      ground: Puddles up here, and the roots are already drinking.
+      roots: The roots glow when it rains. I did not plan that, the tree did.
+      vault: Rain on the roof of the world. The seeds sleep better.
+      end: Still raining up there, I think. The climb is quicker either way.
+    dry:
+      trunk: Dry bark and long light. Good weather for reading skills.
+      ground: Cracked ground. Everything that matters is going down.
+      roots: Dry spell. The side roots stretch further for water, like any long project.
+      vault: Dry air, calm seeds. They keep well.
+      end: Dry up here too. Bring water for the climb.
