@@ -52,8 +52,8 @@ const fxExtra: Array<[string, string, string]> = [
   // [art name, classes, position]: x/y/width in % of the skyline, travel = how far it flies (in its own widths)
   ['fx-birds', 'fly w-sun', '--x:-10%;--y:9%;--fxw:9%;--travel:1300%;--dur:5s;--wait:1.8s'],
   ['fx-butterflies', 'fly w-sun slow', '--x:8%;--y:60%;--fxw:5%;--travel:700%;--dur:5s;--wait:3s'],
-  ['fx-ripple', 'ripple w-rain', '--x:26%;--y:92%;--fxw:8%;--wait:0s'],
-  ['fx-ripple', 'ripple w-rain', '--x:66%;--y:93%;--fxw:8%;--wait:.5s'],
+  ['fx-ripple', 'ripple w-rain', '--x:26%;--y:85%;--fxw:8%;--wait:0s'],
+  ['fx-ripple', 'ripple w-rain', '--x:66%;--y:86%;--fxw:8%;--wait:.5s'],
   ['fx-dust', 'fly w-dry', '--x:-10%;--y:76%;--fxw:9%;--travel:1250%;--dur:5s;--wait:.6s'],
 ];
 for (const [name, cls, style] of fxExtra) if (hasArt(name)) fx.push({ cls, a: img(name), style });
@@ -87,15 +87,16 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
           <img class="cloud c2" src={c.c2.src} width={c.c2.w} height={c.c2.h} alt="" loading="lazy" decoding="async" />
           <img class="cloud c3" src={cloud3.src} width={cloud3.w} height={cloud3.h} alt="" loading="lazy" decoding="async" />
         </div>
+        <div class="storms">
+          <img class="storm s1" src={c.s1.src} width={c.s1.w} height={c.s1.h} alt="" loading="lazy" decoding="async" />
+          <img class="storm s2" src={c.s2.src} width={c.s2.w} height={c.s2.h} alt="" loading="lazy" decoding="async" />
+        </div>
+        <div class="rain" style={`--rain:url(${c.rain.src})`}></div>
         <div class="sw back"><img class="L" src={c.d01.src} srcset={c.d01.srcset} sizes="100vw" width={c.d01.w} height={c.d01.h} alt="" fetchpriority="high" /></div>
         <div class="sw mid"><img class="L fade" src={c.d02.src} srcset={c.d02.srcset} sizes="100vw" width={c.d02.w} height={c.d02.h} alt="" loading="lazy" decoding="async" /></div>
         <div class="sw front">
           <img class="L wet fade" src={c.d03.src} srcset={c.d03.srcset} sizes="100vw" width={c.d03.w} height={c.d03.h} alt="" loading="lazy" decoding="async" />
           <img class="L dry fade" src={c.d09.src} srcset={c.d09.srcset} sizes="100vw" width={c.d09.w} height={c.d09.h} alt="" loading="lazy" decoding="async" />
-        </div>
-        <div class="storms">
-          <img class="storm s1" src={c.s1.src} width={c.s1.w} height={c.s1.h} alt="" loading="lazy" decoding="async" />
-          <img class="storm s2" src={c.s2.src} width={c.s2.w} height={c.s2.h} alt="" loading="lazy" decoding="async" />
         </div>
         <div class="sparks">
           {sparks.map(([x, y, s], i) => (
@@ -105,7 +106,6 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
         <img class="wleaf wl1" src={img('leaf-1').src} width={img('leaf-1').w} height={img('leaf-1').h} alt="" loading="lazy" decoding="async" />
         <img class="wleaf wl2" src={img('leaf-2').src} width={img('leaf-2').w} height={img('leaf-2').h} alt="" loading="lazy" decoding="async" />
         <img class="wleaf wl3" src={img('leaf-3').src} width={img('leaf-3').w} height={img('leaf-3').h} alt="" loading="lazy" decoding="async" />
-        <div class="rain" style={`--rain:url(${c.rain.src})`}></div>
       </div>
       <div class="wrap content">
         <h1 id="h-name" class="enter" style="--i:0">{profile.person.name}</h1>
@@ -520,7 +520,7 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   .c1 { left: 24%; top: 25%; width: 13%; } .c2 { left: 52%; top: 30%; width: 10%; } .c3 { left: 84%; top: 44%; width: 9%; }
   .storms { display: none; position: absolute; inset: 0 0 auto 0; aspect-ratio: 16 / 9; }
   .storm { position: absolute; height: auto; }
-  .s1 { --fx: -14vw; left: 3%; top: -3%; width: 36%; } .s2 { --fx: 14vw; right: 2%; top: 1%; width: 34%; }
+  .s1 { --fx: -14vw; left: 12%; top: 14%; width: 32%; } .s2 { --fx: 14vw; left: 54%; top: 18%; width: 30%; }
   @keyframes cloud-in { from { opacity: 0; transform: translateX(var(--fx)); } }
   [data-weather="rain"] .storms { display: block; }
   [data-weather="rain"] .storm { animation: cloud-in 1.6s var(--ease) 1 backwards; }

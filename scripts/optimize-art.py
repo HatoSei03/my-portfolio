@@ -237,8 +237,15 @@ def main():
         save(fit(sk, w=1800), "canopy-skirt", 78)
         save(fit(sk, w=800), "canopy-skirt-s", 76)
     # trunk and ground
-    save(fit(trim(load("E01.png")), w=540), "trunk", 78)
-    save(fit(trim(load("E01.png")), w=180), "trunk-s", 78)  # mobile column is ~56 css px wide
+    # E01 widens towards its bottom, so a plain repeat-y shows a step at every seam. The tile is the
+    # strip plus its vertical mirror: both ends of the tile are the same row, so the repeat is seamless.
+    def mirror_tile(im):
+        out = Image.new("RGBA", (im.width, im.height * 2))
+        out.paste(im, (0, 0))
+        out.paste(im.transpose(Image.FLIP_TOP_BOTTOM), (0, im.height))
+        return out
+    save(mirror_tile(fit(trim(load("E01.png")), w=480)), "trunk", 76)
+    save(mirror_tile(fit(trim(load("E01.png")), w=180)), "trunk-s", 78)  # mobile column is ~56 css px wide
     save(fit(trim(load("E04.png")), w=1800), "ground", 78)
     save(fit(trim(load("E04.png")), w=800), "ground-s", 76)
     # roots
