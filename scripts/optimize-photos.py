@@ -28,7 +28,11 @@ PHOTOS = [
     ("appa-roundtable", "conference.jfif", 1100, 72, "RGB"),
     ("appa-group", "lab.jfif", 900, 72, "RGB"),
     ("appa-prof", "mentor.jpg", 720, 74, "RGB"),
+    ("state-machine", "state_machine.png", 1920, 100, "RGB"),
+    ("certificate", "Certificate_VCMXTEEP_Ngoc_Thao_Le_signed.png", 1400, 80, "RGB"),
 ]
+# Diagrams: crop the transparent frame, flatten onto the diagram's own background, keep text crisp (lossless WebP).
+DIAGRAMS = {"state-machine": (248, 245, 255)}
 report = {}
 
 
@@ -43,9 +47,25 @@ def save(im, name, q):
     report[name] = {"use": use, "w": im.width, "h": im.height, "bytes": sa if use == "avif" else sw}
 
 
+def save_diagram(im, name, bg):
+    """Crop to the opaque area, flatten onto bg and save a lossless WebP."""
+    im = im.convert("RGBA")
+    box = im.getchannel("A").point(lambda a: 255 if a >= 250 else 0).getbbox()
+    im = im.crop(box)
+    flat = Image.new("RGBA", im.size, bg + (255,))
+    flat.alpha_composite(im)
+    p = os.path.join(OUT, name + ".webp")
+    flat.convert("RGB").save(p, "WEBP", lossless=True, method=6)
+    report[name] = {"use": "webp", "w": flat.width, "h": flat.height, "bytes": os.path.getsize(p)}
+
+
 def main():
     for name, f, w, q, mode in PHOTOS:
-        im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, f))).convert(mode)
+        im = ImageOps.exif_transpose(Image.open(os.path.join(SRC, f)))
+        if name in DIAGRAMS:
+            save_diagram(im, name, DIAGRAMS[name])
+            continue
+        im = im.convert(mode)
         if im.width > w:
             im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
         save(im, name, q)
