@@ -14,5 +14,5 @@ scripts/lighthouse.sh   # Lighthouse per page -> src/data/lighthouse.json
 ```
 
 Content lives in `src/data/profile.yaml`. Items marked `todo` render as visible "Draft" notes.
-Deploy: Vercel (Hobby, free; framework preset Astro, no env vars needed: `VERCEL` makes the base path `/`) or GitHub Pages via `.github/workflows/pages.yml` (needs a public repo or a paid plan).
+Deploy: Vercel (Hobby, free; framework preset Astro, no env vars needed: `VERCEL` makes the base path `/`). The old GitHub Pages workflow was removed because Pages is not used.
 Illustrations are AI-generated (Nano Banana 3, prompts by the author) and disclosed on the Design notes page.
