@@ -119,7 +119,7 @@ I took this project from the proposal to the Unity prototype. I set up the exper
 - Designed the character Hai-Lin.
 - Built the VR prototype in Unity: scenario flow, dialogue state machine, animation, eye tracking and data logging.
 
-Every week I presented my progress at the lab meeting. My supervisor, Prof. Yang, and the lab members listened and gave me feedback, and I changed the design based on what I heard. I also learned from the other members' psychology experiments, such as the ones on deepfakes and the cold pressor test. This helped me grow in designing experiments.
+Every week I presented my progress at the lab meeting. My supervisor, Prof. Yang, and the lab members listened and gave me feedback, and through it I improved the design step by step. I also learned from the other members' psychology experiments, such as deepfake detection and the cold pressor test. This helped me grow in experimental design.
 
 @fig presentation
 

@@ -86,6 +86,13 @@ a:hover { color: var(--earth); }
 .ctls .ctl:hover { background: #fff; }
 .ctls .ctl[aria-pressed="true"] { background: var(--earth-deep); color: var(--cream); }
 .ctls .short { display: none; }
+.snd { display: flex; align-items: center; gap: .4rem; }
+.snd .vol { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 .8rem; background: var(--paper); border: 2px solid var(--earth-deep); border-radius: 99px; }
+.snd .vol[hidden] { display: none; }
+.snd input[type="range"] { width: 6.5rem; height: var(--tap); margin: 0; background: transparent; accent-color: var(--forest); cursor: pointer; }
+.snd .ctl[data-state="wait"] { outline: 3px dotted var(--mustard); outline-offset: 2px; }
+@media (max-width: 40rem) { .snd input[type="range"] { width: 4.5rem; } .snd .vol { padding: 0 .6rem; } }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 40rem) {
   .ctls .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ctls .short { display: inline; }

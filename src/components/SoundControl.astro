@@ -1,0 +1,16 @@
+---
+// The one sound control, used in the floating controls of every page except Low-carbon and in the case-study drawer.
+// Behaviour lives in src/scripts/sound-control.ts, which finds these elements by their data attributes.
+import Icon from './Icon.astro';
+interface Props { volume?: boolean; class?: string }
+const { volume = true, class: cls = '' } = Astro.props;
+---
+<div class:list={['snd', cls]}>
+  {volume && (
+    <label class="vol" data-sound-volwrap hidden>
+      <span class="sr">Music volume</span>
+      <input type="range" min="0" max="100" step="5" value="75" data-sound-vol aria-label="Music volume" />
+    </label>
+  )}
+  <button class="ctl" type="button" data-sound-toggle aria-pressed="false" aria-keyshortcuts="M" title="Sound (M)"><Icon i={3} /><span class="lbl">Sound off</span></button>
+</div>

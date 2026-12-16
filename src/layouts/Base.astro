@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import Icon from '../components/Icon.astro';
+import SoundControl from '../components/SoundControl.astro';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
 
@@ -50,12 +51,13 @@ const modes = [
       </nav>
     </header>
     <main id="main"><slot /></main>
-    {mode === 'explorer' && (
-      <div class="ctls" role="group" aria-label="Motion and companion controls">
-        <button class="ctl" type="button" id="pause-motion" aria-pressed="false"><Icon i={0} /><span class="lbl">Pause motion</span></button>
-        <button class="ctl" type="button" id="toggle-sound" aria-pressed="false"><Icon i={3} /><span class="lbl">Sound off</span></button>
-        <button class="ctl" type="button" id="cycle-weather"><span class="lbl">Weather: Sunny</span><span class="short" aria-hidden="true">Sun</span></button>
-        <button class="ctl" type="button" id="toggle-bot" aria-pressed="false"><span class="lbl">Hide bot</span><span class="short" aria-hidden="true">Bot</span></button>
+    {mode !== 'low-carbon' && (
+      <div class="ctls" role="group" aria-label={mode === 'explorer' ? 'Motion, sound and companion controls' : 'Sound control'}>
+        {mode === 'explorer' && <button class="ctl" type="button" id="pause-motion" aria-pressed="false"><Icon i={0} /><span class="lbl">Pause motion</span></button>}
+        <SoundControl />
+        {mode === 'explorer' && <button class="ctl" type="button" id="cycle-weather"><span class="lbl">Weather: Sunny</span><span class="short" aria-hidden="true">Sun</span></button>}
+        {mode === 'explorer' && <button class="ctl" type="button" id="toggle-bot" aria-pressed="false"><span class="lbl">Hide bot</span><span class="short" aria-hidden="true">Bot</span></button>}
+        <p class="sr" id="sound-live" role="status" aria-live="polite"></p>
       </div>
     )}
     <footer class="footer">
@@ -63,6 +65,7 @@ const modes = [
       <a href={u(profile.site.cv_href)}>CV (PDF)</a>
       <a href={`mailto:${profile.person.email}`}>Contact</a>
     </footer>
+    {mode !== 'low-carbon' && <script>import { initSound } from '../scripts/sound-control'; initSound();</script>}
     {!lowCarbon && (
       <script is:inline>
         (function () {

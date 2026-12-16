@@ -151,6 +151,10 @@ dialog.drawer.open::backdrop { opacity: 1; }
 .dbar .dtag { font-family: var(--font-hand); font-size: 1.2rem; color: var(--earth); margin-right: auto; padding-top: .35rem; }
 .dbar .dfull { font-size: .92rem; min-height: var(--tap); display: inline-flex; align-items: center; padding: 0 .4rem; }
 .dclose { min-height: var(--tap); min-width: var(--tap); display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: 0 .9rem 0 .7rem; font: inherit; font-size: .95rem; color: var(--cream); background: var(--forest); border: 2px solid var(--earth-deep); border-radius: 99px; cursor: pointer; transition: transform .2s var(--spring); }
+.dbar .dsnd .ctl { min-height: var(--tap); min-width: var(--tap); display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding: 0 .7rem; font: inherit; font-size: .92rem; color: var(--forest); background: transparent; border: 2px solid var(--earth-deep); border-radius: 99px; cursor: pointer; }
+.dbar .dsnd .ctl:hover { background: #fff; }
+.dbar .dsnd .ctl[aria-pressed="true"] { background: var(--earth-deep); color: var(--cream); }
+@media (max-width: 40rem) { .dbar .dsnd .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .dbar .dsnd .ctl { padding: 0; } .dbar { gap: .4rem; } }
 .dclose:hover { background: var(--leaf-olive); }
 .dclose:active { transform: scale(.96); }
 .dclose svg { width: 1.1rem; height: 1.1rem; }

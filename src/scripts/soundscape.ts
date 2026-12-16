@@ -1,6 +1,7 @@
 // Generative background sound for the Explorer. No audio files are downloaded: everything is synthesised with the Web Audio API.
 // Off by default; it only starts after the reader presses the Sound button (browsers require that gesture anyway).
 // It runs on the audio thread; the only main-thread work is one 250 ms scheduling timer while sound is on.
+// sound-control.ts loads this file only when sound is switched on, and carries the choice (on, volume, mood, chord) from page to page.
 export type Mood = 'sun' | 'rain' | 'dry';
 
 // Frequencies in Hz (equal temperament, A4 = 440).
@@ -18,6 +19,7 @@ const MOODS: Record<Mood, { chords: number[][]; scale: number[]; pluck: number; 
 export function createSoundscape() {
   let ctx: AudioContext | null = null;
   let master: GainNode;
+  let out: GainNode; // the reader's volume, after the compressor
   let verb: ConvolverNode;
   let bus: GainNode; // everything for the current mood goes through here, so a mood change can cross-fade
   let mood: Mood = 'sun';
@@ -25,6 +27,10 @@ export function createSoundscape() {
   let nextAt = 0;
   let step = 0;
   let enabled = false;
+  let onChord: ((n: number) => void) | null = null;
+  let onState: (() => void) | null = null;
+  // slider 0..1 to gain: a squared taper, so equal slider steps sound like equal steps of loudness
+  const gainOf = (v: number) => 1.4 * Math.min(1, Math.max(0, v)) ** 2;
 
   function impulse(c: AudioContext) {
     const len = Math.floor(c.sampleRate * 2.6);
@@ -81,7 +87,7 @@ export function createSoundscape() {
     if (old) { old.mbus.gain.cancelScheduledValues(t); old.mbus.gain.setValueAtTime(old.mbus.gain.value, t); old.mbus.gain.linearRampToValueAtTime(0, t + 2.2); setTimeout(() => old.stops.forEach((s) => { try { s(); } catch { /* already stopped */ } }), 2600); }
     bed = startBed(m);
     bed.mbus.gain.setValueAtTime(0, t); bed.mbus.gain.linearRampToValueAtTime(1, t + 2.2);
-    bus = bed.mbus; mood = m; step = 0; nextAt = t + 0.3;
+    bus = bed.mbus; mood = m; step = Math.ceil(step / 8) * 8; nextAt = t + 0.3; // a new mood starts on a fresh chord, and the chord count carries on
   }
 
   function schedule() {
@@ -90,6 +96,7 @@ export function createSoundscape() {
     while (nextAt < ctx.currentTime + 1.4) {
       const t = nextAt;
       if (step % 8 === 0) {
+        onChord?.(step / 8);
         const chord = cfg.chords[(step / 8) % cfg.chords.length];
         chord.forEach((n, i) => {
           const f = hz(n - (i === 0 ? 12 : 0));
@@ -114,26 +121,33 @@ export function createSoundscape() {
 
   return {
     get enabled() { return enabled; },
-    async start(m: Mood) {
+    get running() { return !!ctx && ctx.state === 'running'; },
+    // Starts the graph and returns at once. If the browser still blocks audio (no gesture on this page yet) the context stays
+    // suspended and music begins by itself when resume() is called from the first gesture.
+    async start(m: Mood, o: { vol?: number; chord?: number; onChord?: (n: number) => void; onState?: () => void } = {}) {
       if (enabled) return;
       const AC = window.AudioContext || (window as any).webkitAudioContext;
       if (!AC) throw new Error('Web Audio is not available');
       ctx = new AC();
+      onChord = o.onChord ?? null; onState = o.onState ?? null;
+      ctx.addEventListener('statechange', () => onState?.());
       master = ctx.createGain(); master.gain.value = 0.0001;
-      const comp = ctx.createDynamicsCompressor(); master.connect(comp).connect(ctx.destination);
+      out = ctx.createGain(); out.gain.value = gainOf(o.vol ?? 0.75);
+      const comp = ctx.createDynamicsCompressor(); master.connect(comp).connect(out).connect(ctx.destination);
       verb = ctx.createConvolver(); verb.buffer = impulse(ctx);
       const wet = ctx.createGain(); wet.gain.value = 0.35; verb.connect(wet).connect(master);
       bus = master;
       enabled = true;
-      await ctx.resume();
+      step = Math.max(0, Math.floor(o.chord ?? -1) + 1) * 8; // carry on with the next chord of the previous page
       master.gain.exponentialRampToValueAtTime(1, ctx.currentTime + 1.2);
       crossfadeTo(m);
       timer = window.setInterval(schedule, 250);
+      ctx.resume().catch(() => { /* stays suspended until a gesture */ });
     },
     setMood(m: Mood) { if (enabled && ctx && m !== mood) crossfadeTo(m); else mood = m; },
     async stop() {
       if (!enabled || !ctx) return;
-      enabled = false; clearInterval(timer);
+      enabled = false; clearInterval(timer); onChord = null; onState = null;
       const c = ctx; ctx = null;
       master.gain.cancelScheduledValues(c.currentTime); master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), c.currentTime); master.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + 0.8);
       await new Promise((r) => setTimeout(r, 900));
@@ -141,17 +155,21 @@ export function createSoundscape() {
       await c.close();
     },
     pause() { if (ctx && enabled) ctx.suspend(); },
-    resume() { if (ctx && enabled) ctx.resume(); },
+    resume() { if (ctx && enabled) return ctx.resume().catch(() => { /* needs a gesture */ }); },
+    setVolume(v: number) { if (ctx && out) out.gain.setTargetAtTime(gainOf(v), ctx.currentTime, 0.05); },
+    // short dip before the page changes, and a slower return when the next page (or the back button) brings the music back
+    fadeOut(sec = 0.22) { if (ctx && master) { const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), t); master.gain.linearRampToValueAtTime(0.0001, t + sec); } },
+    fadeIn(sec = 0.9) { if (ctx && master) { const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), t); master.gain.linearRampToValueAtTime(1, t + sec); } },
     // for tests: peak and RMS of the master output, sampled every 100 ms for about 1.5 s
     probe(): Promise<{ peak: number; rms: number }> {
       return new Promise((res) => {
         if (!ctx) return res({ peak: 0, rms: 0 });
-        const an = ctx.createAnalyser(); an.fftSize = 2048; master.connect(an);
+        const an = ctx.createAnalyser(); an.fftSize = 2048; out.connect(an);
         const d = new Float32Array(an.fftSize); let peak = 0; let sum = 0; let n = 0; let k = 0;
         const iv = setInterval(() => {
           an.getFloatTimeDomainData(d);
           for (let i = 0; i < d.length; i++) { const a = Math.abs(d[i]); if (a > peak) peak = a; sum += d[i] * d[i]; n++; }
-          if (++k >= 15) { clearInterval(iv); master.disconnect(an); res({ peak, rms: Math.sqrt(sum / n) }); }
+          if (++k >= 15) { clearInterval(iv); out.disconnect(an); res({ peak, rms: Math.sqrt(sum / n) }); }
         }, 100);
       });
     },
