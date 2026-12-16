@@ -10,7 +10,11 @@
 .ex .city .cityimg { position: relative; width: min(100%, 75rem); margin: 0 auto; }
 .ex .city .cityimg img.base { display: block; width: 100%; height: auto; margin: 0; }
 .ex .city .alt { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .9s var(--ease); }
+.ex .city .cityimg img.base { transition: opacity .9s var(--ease); }
 .ex [data-weather="rain"] .city .alt.rain, .ex [data-weather="dry"] .city .alt.dry { opacity: 1; }
+/* a drawn variant replaces the base instead of lying over it (their silhouettes differ), and brings its own sparkles-free look */
+.ex [data-weather="rain"] .city .has-rain img.base, .ex [data-weather="dry"] .city .has-dry img.base { opacity: 0; }
+.ex [data-weather="dry"] .city .has-dry .glint { display: none; }
 /* hidden (display: none) until its weather is chosen, so the mask image is not downloaded a second time on arrival */
 .ex .tint { display: none; position: absolute; inset: 0; -webkit-mask: var(--m-s) center / 100% 100% no-repeat; mask: var(--m-s) center / 100% 100% no-repeat; pointer-events: none; }
 @media (min-width: 40rem) { .ex .tint { -webkit-mask-image: var(--m-l); mask-image: var(--m-l); } }
@@ -78,4 +82,37 @@ html[data-motion="off"] .ex .bot .sleep { display: block; }
 .ex .roots.roots { background: linear-gradient(#563b2a, #4f3629 40%, #3f2a20); }
 .ex .vaultimg.vaultimg { -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 86%, transparent); mask-composite: intersect; }
 .ex .vault.vault { background: linear-gradient(#1b312d, var(--teal) 10rem, var(--teal) calc(100% - 9rem), #1b312d); }
-.ex .depth.depth { bottom: 10.6rem; }
+
+
+/* drawn joins: leaf skirt under the hero, light shafts through it, trunk flare into the grass (wide screens only) */
+.ex .trunk { position: relative; }
+.ex .trunk > .skirt { position: absolute; left: 0; top: 0; width: 100%; height: auto; z-index: 1; pointer-events: none; }
+.ex .trunk.trunk { padding-top: calc(9.5vw + 1.5rem); }
+.ex .trunk > .shafts { position: absolute; left: 50%; top: 0; width: min(70rem, 100%); height: auto; translate: -50% 0; opacity: .2; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(#000 45%, transparent 100%); mask-image: linear-gradient(#000 45%, transparent 100%); transition: opacity .9s var(--ease); }
+.ex [data-weather="rain"] .trunk > .shafts { opacity: 0; }
+.ex [data-weather="dry"] .trunk > .shafts { opacity: .3; }
+.ex .trunk .grid { z-index: 2; }
+.ex .ground > img.flare.flare { display: none; }
+@media (min-width: 52rem) {
+  .ex .ground > img.flare.flare { display: block; position: absolute; left: 50%; bottom: 22%; width: 51rem; max-width: none; height: auto; translate: -50% 0; z-index: 1; -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); pointer-events: none; }
+}
+
+/* the whole tree follows the weather (hero buttons or the Weather button). Tints are flat layers whose opacity changes; nothing loops. */
+.ex .trunk.trunk::before { content: ""; position: absolute; inset: 0; background: #3c4a78; opacity: 0; z-index: 0; pointer-events: none; transition: opacity .9s var(--ease); }
+.ex[data-weather="rain"] .trunk.trunk::before { opacity: .12; }
+.ex[data-weather="dry"] .trunk.trunk::before { background: #d9a93b; opacity: .14; }
+.ex .ground .tint-rain { background: #1e2a3a; } .ex .ground .tint-dry { background: #d9a93b; }
+.ex[data-weather="rain"] .ground .tint-rain { display: block; opacity: .3; animation: tint-in .9s var(--ease) both; }
+.ex[data-weather="dry"] .ground .tint-dry { display: block; opacity: .14; animation: tint-in .9s var(--ease) both; }
+.ex .ground > .tint { z-index: 1; }
+.ex .roots.roots { position: relative; }
+.ex .roots > .wide { position: relative; z-index: 1; }
+.ex .roots.roots::after { content: ""; position: absolute; inset: 0; background: #1e2a3a; opacity: 0; z-index: 0; pointer-events: none; transition: opacity .9s var(--ease); }
+.ex[data-weather="rain"] .roots.roots::after { opacity: .32; }
+.ex[data-weather="dry"] .roots.roots::after { background: #d9a93b; opacity: .1; }
+/* rain makes the main root glow (the root drawing itself, as a mask, in pale gold); drought sends the side roots further out */
+.ex .rootlist::after { content: ""; display: none; position: absolute; left: .25rem; top: 0; bottom: 0; width: 3rem; background: #f8e8b8; -webkit-mask: var(--spine) no-repeat center top / 3rem 100%; mask: var(--spine) no-repeat center top / 3rem 100%; pointer-events: none; }
+@media (min-width: 52rem) { .ex .rootlist::after { left: calc(50% - 1.5rem); } }
+.ex[data-weather="rain"] .rootlist::after { display: block; opacity: .55; animation: tint-in .9s var(--ease) both; }
+.ex[data-weather="dry"] .sideroot { --sx: 1.4; }
+.ex .depth.depth { bottom: 13.2rem; }

@@ -197,7 +197,11 @@ def main():
     save(fit(trim(load("D05.png")), box=(300, 300)), "sun", 80)
     cell_files(load("D07.png"), "storm", 2, (720, 360))
     d10 = load("D10.png")
-    bb = bbox(d10)
+    # the weather variants share one canvas with D10 (same crop), so they stack exactly in the page; the box is the union of what each draws
+    variants = [(fn, nm) for fn, nm in (("J01.png", "skyline-rain"), ("J02.png", "skyline-dry")) if os.path.exists(os.path.join(SRC, fn))]
+    vim = {nm: load(fn) for fn, nm in variants}
+    boxes = [bbox(d10)] + [bbox(v) for v in vim.values()]
+    bb = (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
     cut = split_pinwheel(d10)
     base = cut[0] if cut else d10
     sky = base.crop(bb)
@@ -209,17 +213,29 @@ def main():
         sprite(cut[1], "fx-pinwheel", (fw, fw))
         if "fx-pinwheel" in report:  # where the head sits, as fractions of the skyline, so the page never hand-types it
             report["fx-pinwheel"].update({"cx": round((PIN["hub"][0] - bb[0]) / sky.width, 4), "cy": round((PIN["hub"][1] - bb[1]) / sky.height, 4), "wpct": round(fw / 1800 * 100, 2)})
-    # optional extras the owner may add later (docs/ART_REQUEST_V2.md); each is skipped when its file is missing
-    for fn, nm in (("J01.png", "skyline-rain"), ("J02.png", "skyline-dry")):
-        if os.path.exists(os.path.join(SRC, fn)):
-            v = trim(load(fn))
-            save(fit(v, w=1800), nm, 80)
-            save(fit(v, w=800), nm + "-s", 78)
-    for fn, nm, n, box in (("J03.png", "fx-birds", 4, (160, 80)), ("J04.png", "fx-ripple", 4, (120, 60)), ("J05.png", "fx-dust", 4, (140, 100)), ("J06.png", "fx-butterflies", 4, (120, 90))):
+    for nm, v in vim.items():
+        vc = v.crop(bb)
+        save(fit(vc, w=1800), nm, 80)
+        save(fit(vc, w=800), nm + "-s", 78)
+    # J03-J06 arrive as a wide canvas with 4 equal cells; cut the cells, then crop every frame to the union of what is drawn,
+    # so all frames keep the same size and the same anchor. Display width in px (x1.5 for the export) sets the size.
+    for fn, nm, n, wpx in (("J03.png", "fx-birds", 4, 162), ("J04.png", "fx-ripple", 4, 126), ("J05.png", "fx-dust", 4, 162), ("J06.png", "fx-butterflies", 4, 90)):
         if os.path.exists(os.path.join(SRC, fn)):
             im = load(fn)
-            w = im.width // n  # equal slices: these strips are delivered as n same-size frames, so nothing is trimmed or re-centred
-            sprite([im.crop((i * w, 0, (i + 1) * w, im.height)) for i in range(n)], nm, box)
+            cw = im.width // n
+            fr = [im.crop((i * cw, 0, (i + 1) * cw, im.height)) for i in range(n)]
+            bbs = [bbox(f) for f in fr]
+            u = (min(b[0] for b in bbs), min(b[1] for b in bbs), max(b[2] for b in bbs), max(b[3] for b in bbs))
+            sprite([f.crop(u) for f in fr], nm, (wpx, 4000))
+    # joins between parts of the tree (docs/ART_REQUEST_V2.md part 2)
+    if os.path.exists(os.path.join(SRC, "K01.png")):
+        save(fit(trim(load("K01.png")), w=1200), "trunk-flare", 78)
+    if os.path.exists(os.path.join(SRC, "K04.png")):
+        save(fit(trim(load("K04.png")), w=900), "light-shafts", 72)
+    if os.path.exists(os.path.join(SRC, "K05.png")):
+        sk = trim(load("K05.png"))
+        save(fit(sk, w=1800), "canopy-skirt", 78)
+        save(fit(sk, w=800), "canopy-skirt-s", 76)
     # trunk and ground
     save(fit(trim(load("E01.png")), w=540), "trunk", 78)
     save(fit(trim(load("E01.png")), w=180), "trunk-s", 78)  # mobile column is ~56 css px wide

@@ -3,6 +3,13 @@
 Status: the site already works without any of this. Every asset below is optional and is picked up automatically
 (skyline variants and overlays) or wired in a few minutes after delivery (joins). Nothing here is a placeholder on the live site.
 
+## Status (2026-12-16)
+
+Delivered and in use: J01 (`skyline-rain`), J02 (`skyline-dry`), J03 (`fx-birds`), J04 (`fx-ripple`), J05 (`fx-dust`), J06 (`fx-butterflies`),
+K01 (`trunk-flare`, wide screens), K04 (`light-shafts`), K05 (`canopy-skirt`). K02 (`root-tips`) and K03 (`vault-roof`) are on hold while the owner
+decides whether the mushroom network stays. `art-src/skyline-rain.png` is an earlier try and is not used (J01 is).
+The skyline variants share one crop with D10 so they stack exactly; J03-J06 are cut into 4 equal cells and cropped to a common box.
+
 ## Cách dùng (Vietnamese, short)
 
 1. Tạo tranh bằng Nano Banana (hoặc công cụ bạn đang dùng), gắn kèm ảnh tham chiếu ghi ở mỗi mục.
