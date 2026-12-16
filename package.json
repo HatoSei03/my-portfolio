@@ -1,0 +1,21 @@
+{
+  "name": "my-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "art": "python3 -I scripts/optimize-art.py",
+    "measure": "node scripts/measure.mjs"
+  },
+  "dependencies": {
+    "@tgwf/co2": "^0.19.0",
+    "astro": "^5.0.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}

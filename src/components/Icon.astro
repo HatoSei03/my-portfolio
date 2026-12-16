@@ -1,0 +1,7 @@
+---
+import { art } from '../lib/art';
+// index into the icons strip: 0 pause, 1 play, 2 switch, 3 sound, 4 up, 5 menu
+const { i } = Astro.props as { i: number };
+const a = art('icons');
+---
+<span class="ico" aria-hidden="true" style={`--i:${i}`}><img src={a.src} width={a.fw * a.n} height={a.fh} alt="" loading="lazy" decoding="async" /></span>

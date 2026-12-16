@@ -1,0 +1,87 @@
+---
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import { profile } from '../lib/data';
+import { u } from '../lib/url';
+
+interface Props { title: string; description?: string; mode: 'gate' | 'reviewer' | 'explorer' | 'low-carbon' | 'notes'; lowCarbon?: boolean; }
+const { title, description = profile.site.intro, mode, lowCarbon = false } = Astro.props;
+const site = Astro.site ?? new URL('https://hatosei03.github.io');
+const modes = [
+  { id: 'reviewer', label: 'Reviewer', href: u('reviewer/') },
+  { id: 'explorer', label: 'Explorer', href: u('explorer/') },
+  { id: 'low-carbon', label: 'Low-carbon', href: u('low-carbon/') },
+];
+---
+<!doctype html>
+<html lang="en" data-grain={lowCarbon ? 'off' : 'on'} data-lowcarbon={lowCarbon ? '1' : undefined} data-motion="off">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#f4ecd8" />
+    <link rel="icon" type="image/png" href={u('favicon.png')} />
+    <link rel="apple-touch-icon" href={u('apple-touch-icon.png')} />
+    {!lowCarbon && <meta property="og:image" content={new URL(u('art/og.jpg'), site).href} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {!lowCarbon && (<script is:inline>
+      (function () {
+        var r = document.documentElement, m = null;
+        try { m = localStorage.getItem('motion'); } catch (e) {}
+        var rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+        r.setAttribute('data-motion', m === 'on' || m === 'off' ? m : rm ? 'off' : 'on');
+        if (m !== 'on' && m !== 'off' && rm) r.setAttribute('data-motion-src', 'system');
+        r.classList.add('js');
+        if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) r.classList.add('no-sdt');
+      })();
+    </script>)}
+  </head>
+  <body data-mode={mode}>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="brand" href={u()}>Le Ngoc Thao</a>
+      <nav aria-label="Viewing mode">
+        {modes.map((m) => (
+          <a class="mode" href={m.href} data-mode-link={m.id} aria-current={mode === m.id ? 'page' : undefined}>{m.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    {mode === 'explorer' && (
+      <div class="ctls" role="group" aria-label="Motion and companion controls">
+        <button class="ctl" type="button" id="pause-motion" aria-pressed="false"><Icon i={0} /><span class="lbl">Pause motion</span></button>
+        <button class="ctl" type="button" id="toggle-bot" aria-pressed="false"><span class="lbl">Hide bot</span><span class="short" aria-hidden="true">Bot</span></button>
+      </div>
+    )}
+    <footer class="footer">
+      <a href={u('design-notes/')}>Design notes</a>
+      <a href={u(profile.site.cv_href)}>CV (PDF)</a>
+      <a href={`mailto:${profile.person.email}`}>Contact</a>
+    </footer>
+    {!lowCarbon && (
+      <script is:inline>
+        (function () {
+          // reveal-on-enter for .rv elements: plays once, time-based (not tied to scroll position)
+          var rv = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+          if (!('IntersectionObserver' in window)) rv.forEach(function (e) { e.classList.add('in'); });
+          else {
+            var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+            rv.forEach(function (e) { io.observe(e); });
+          }
+          // images that fade in once decoded
+          document.querySelectorAll('img.fade').forEach(function (i) {
+            var ok = function () { i.classList.add('ready'); };
+            if (i.complete) ok(); else { i.addEventListener('load', ok, { once: true }); i.addEventListener('error', ok, { once: true }); }
+          });
+          // remember the viewing mode locally (never required for the site to work)
+          document.querySelectorAll('[data-mode-link]').forEach(function (a) {
+            a.addEventListener('click', function () { try { localStorage.setItem('mode', a.getAttribute('data-mode-link') || ''); } catch (e) {} });
+          });
+        })();
+      </script>
+    )}
+  </body>
+</html>

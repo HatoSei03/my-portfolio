@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Highlights from '../components/Highlights.astro';
+import { art } from '../lib/art';
+import { profile } from '../lib/data';
+import { u } from '../lib/url';
+const tree = art('tree');
+const pub = profile.publications[0];
+---
+<Base title="Reviewer view: Le Ngoc Thao, Sustainable HCI" mode="reviewer" description={profile.site.goal}>
+  <div class="wrap page">
+    <header class="top">
+      <img class="enter lift" src={tree.src} width={tree.w} height={tree.h} alt="A large green tree with a small seed-shaped bot sitting at its foot" fetchpriority="high" />
+      <div>
+        <h1 class="enter" style="--i:0">{profile.person.name}</h1>
+        <p class="tagline enter" style="--i:1">{profile.site.tagline}</p>
+        <p class="enter" style="--i:2">{profile.site.intro}</p>
+      </div>
+    </header>
+
+    <section class="rv" aria-labelledby="goal">
+      <h2 id="goal">Why this page</h2>
+      <p>{profile.site.goal}</p>
+      <p class="edu">B.Sc. in Information Technology (Computer Vision), HCMUS, 2025. GPA 8.36/10 (3.64/4.0); thesis 9.8/10. Research interests: {profile.site.research_interests}</p>
+    </section>
+
+    <section class="rv" aria-labelledby="three">
+      <h2 id="three">Three pieces of evidence</h2>
+      <Highlights />
+    </section>
+
+    <section class="rv" aria-labelledby="how">
+      <h2 id="how">How I work with people</h2>
+      <ul>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
+      <p><span class="draft">Draft: {profile.participatory_todo}</span></p>
+    </section>
+
+    <section class="rv" aria-labelledby="pub">
+      <h2 id="pub">Publication</h2>
+      <p>{pub.authors}. “{pub.title}.” <em>{pub.venue}</em>. <a href={`https://doi.org/${pub.doi}`}>doi:{pub.doi}</a>. {pub.note}</p>
+    </section>
+
+    <section class="rv" aria-labelledby="next">
+      <h2 id="next">Next step</h2>
+      <p class="actions">
+        <a class="btn" href={u(profile.site.cv_href)}>Open my CV (PDF)</a>
+        <a class="btn alt" href={`mailto:${profile.person.email}`}>Email me</a>
+        <a class="btn alt" href={u('explorer/')}>Explore the roots</a>
+      </p>
+    </section>
+  </div>
+</Base>
+<style>
+  .page { padding: 1.5rem 0 2rem; }
+  .top { display: grid; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
+  .top img { width: min(100%, 22rem); justify-self: center; }
+  @media (min-width: 40rem) { .top { grid-template-columns: 18rem 1fr; } }
+  .tagline { font-family: var(--font-hand); font-size: 1.5rem; color: var(--earth); margin: 0 0 .5rem; }
+  section { margin-bottom: 2rem; }
+  .edu { font-size: .95rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+</style>

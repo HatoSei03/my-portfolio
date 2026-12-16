@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+import { art } from '../lib/art';
+import { profile } from '../lib/data';
+import { u } from '../lib/url';
+
+const cards = [
+  { id: 'reviewer', img: 'gate-1', title: 'Reviewer', time: '60 seconds', text: 'A short, plain page: goal, three highlights, how I work, publication, CV, contact. Best if you are short on time.', href: u('reviewer/'), alt: 'A leaf with a clock on it' },
+  { id: 'explorer', img: 'gate-2', title: 'Explorer', time: '5 to 10 minutes', text: 'Scroll down from the treetop to the roots, the mushroom network and the seed vault, with a small bot for company.', href: u('explorer/'), alt: 'A wooden door set into a tree trunk' },
+  { id: 'low-carbon', img: 'gate-3', title: 'Low-carbon', time: 'lightest', text: 'The same content as text only: no images, no animation, no scripts.', href: u('low-carbon/'), alt: 'A seedling under a small sun' },
+];
+---
+<Base title="Le Ngoc Thao: Sustainable HCI portfolio" mode="gate">
+  <section class="gate wide">
+    <h1 class="enter" style="--i:0">{profile.person.name}</h1>
+    <p class="tagline enter" style="--i:1">{profile.site.tagline}</p>
+    <p class="lead enter" style="--i:2">{profile.site.intro}</p>
+    <h2 id="choose" class="enter" style="--i:3">Choose how to read this site</h2>
+    <p class="enter" style="--i:3">You can switch at any time from the bar at the top. <span id="last" hidden></span></p>
+    <ul class="cards" aria-labelledby="choose">
+      {cards.map((c, n) => {
+        const a = art(c.img);
+        return (
+          <li class="enter" style={`--i:${n + 4}`}>
+            <a class="card" href={c.href} data-mode-link={c.id}>
+              <img src={a.src} width={a.w} height={a.h} alt={c.alt} decoding="async" />
+              <span class="t">{c.title}</span>
+              <span class="time">{c.time}</span>
+              <span class="x">{c.text}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="note enter" style="--i:7">This site is itself a small piece of sustainable interaction design. <a href={u('design-notes/')}>Design notes</a> explain what it costs and what I traded off.</p>
+  </section>
+</Base>
+<script>
+  try {
+    const m = localStorage.getItem('mode');
+    const el = document.getElementById('last');
+    const names: Record<string, string> = { reviewer: 'Reviewer', explorer: 'Explorer', 'low-carbon': 'Low-carbon' };
+    if (m && names[m] && el) { el.textContent = `Last time you chose ${names[m]}.`; el.hidden = false; }
+  } catch (e) {}
+</script>
+<style>
+  .gate { padding: 2.5rem 0 3rem; text-align: center; }
+  .tagline { font-family: var(--font-hand); font-size: 1.6rem; color: var(--earth); margin: 0 0 .5rem; }
+  .lead { max-width: 36rem; margin-inline: auto; }
+  .cards { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); text-align: left; }
+  .card { display: grid; gap: .25rem; justify-items: start; height: 100%; padding: 1rem; background: var(--paper); border: 2px solid var(--earth-deep); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+  .card { border-radius: 20px 14px 22px 12px; transition: translate .3s var(--spring), rotate .3s var(--spring); }
+  .card:hover, .card:focus-visible { background: #fff; translate: 0 -5px; rotate: -.6deg; }
+  li:nth-child(even) .card:hover { rotate: .6deg; }
+  .card img { transition: transform .4s var(--spring); }
+  .card:hover img { transform: scale(1.07) rotate(3deg); }
+  .card img { width: 8rem; height: auto; justify-self: center; margin-bottom: .5rem; }
+  .card .t { font-family: var(--font-hand); font-size: 1.7rem; color: var(--forest); line-height: 1.1; }
+  .card .time { font-size: .9rem; color: var(--earth); }
+  .note { max-width: 36rem; margin-inline: auto; font-size: .95rem; }
+</style>

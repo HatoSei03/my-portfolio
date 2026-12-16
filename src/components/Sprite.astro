@@ -1,0 +1,10 @@
+---
+import { art } from '../lib/art';
+// A frame strip shown through an overflow-hidden box. Animation is added by the parent via CSS (transform only).
+interface Props { name: string; w: number; class?: string; label?: string }
+const { name, w, class: cls = '', label = '' } = Astro.props;
+const a = art(name);
+---
+<span class:list={['sprite', cls]} style={`--w:${w}px;--fw:${a.fw};--fh:${a.fh};--n:${a.n}`} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
+  <img src={a.src} width={a.fw * a.n} height={a.fh} alt="" loading="lazy" decoding="async" />
+</span>

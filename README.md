@@ -1,0 +1,18 @@
+# Le Ngoc Thao: Sustainable HCI portfolio (v0)
+
+A small static site (Astro) for an AISS application, offered in three modes: **Reviewer** (60-second page),
+**Explorer** (scroll from the canopy to the roots) and **Low-carbon** (text only). Rules: [AGENTS.md](AGENTS.md).
+Decisions and measured costs: [BUILD_LOG.md](BUILD_LOG.md) and the Design notes page.
+
+```sh
+npm install
+npm run dev        # local dev server
+npm run build      # static output in dist/
+npm run art        # optimise art-src/ into public/art (needs Python + Pillow; sources are not committed)
+npm run measure    # size, idle CPU, frame pacing, CO2.js estimate -> src/data/measurements.json
+scripts/lighthouse.sh   # Lighthouse per page -> src/data/lighthouse.json
+```
+
+Content lives in `src/data/profile.yaml`. Items marked `todo` render as visible "Draft" notes.
+Deploy: Vercel (Hobby, free; framework preset Astro, no env vars needed: `VERCEL` makes the base path `/`) or GitHub Pages via `.github/workflows/pages.yml` (needs a public repo or a paid plan).
+Illustrations are AI-generated (Nano Banana 3, prompts by the author) and disclosed on the Design notes page.
