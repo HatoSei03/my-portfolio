@@ -1,0 +1,149 @@
+# Content for the whole site. Source of truth for facts: the owner's AISS CV
+# (gradstudy/aiss/CV_LeNgocThao_AISS_2026-12-13.tex). Do not add facts that are not in the CV
+# or confirmed by the owner. `todo:` items render as visible "Draft" notes in v0.
+
+person:
+  name: Le Ngoc Thao
+  location: Ho Chi Minh City, Viet Nam
+  email: lengocthao.dev@gmail.com
+  linkedin: https://www.linkedin.com/in/thao-le-ngoc-dev
+  github: https://github.com/HatoSei03
+
+site:
+  # provisional: owner picks from options on 2026-12-15; defaults = recommended options
+  tagline: Small interfaces, big roots.
+  goal: >-
+    In 60 seconds, show the AISS committee that I design VR and AI with local communities
+    for sustainability, so they read my full application as a strong fit.
+  intro: I design embodied AI and VR experiences for sustainability, working with the people and places they are about to represent.
+  research_interests: Sustainable human–computer interaction (HCI); more-than-human design; human–AI interaction; embodied agents and virtual reality (VR).
+  statement_todo: Research statement to be added by the author.
+  xr_note: >-
+    The skyline above is an illustration of my XR direction, not a demo. Immersive tools can stand in
+    for trips and physical prototypes, but headsets, rendering and the networks behind them have a footprint
+    of their own, so "is the trade worth it?" is part of the question. This site is deliberately 2D and light.
+  cv_href: cv/CV_LeNgocThao_AISS.pdf
+
+lenses:
+  - { id: xr, label: XR, icon: 1 }
+  - { id: ai, label: AI, icon: 2 }
+  - { id: pd, label: Participatory design, icon: 3 }
+  - { id: sustain, label: Sustainability, icon: 4 }
+  - { id: empathy, label: Empathy, icon: 5 }
+
+# The three things a 60-second reader must see.
+highlights:
+  - id: ncku
+    title: Embodied ecological VR agent
+    org: Visual Cognition and Modeling Lab, National Cheng Kung University, Taiwan
+    when: 2026 – present
+    role: "Research Intern (supervisor: Distinguished Prof. Cheng-Ta Yang)"
+    summary: >-
+      A comparative study of an embodied ecological VR agent versus equivalent static information,
+      measuring visual attention, decision time, ecological awareness and empathy.
+    points:
+      - Interviewed two local residents and a national park conservation officer at Taijiang to ground the ecological content and scenarios in local perspectives.
+      - Independently designed the experimental protocol and built the Unity VR prototype (ecological setting, embodied agent, scripted conditions).
+    tags: [xr, empathy, sustain]
+    todo: Trade-off, result and lesson to be added.
+  - id: miva
+    title: "Miva: an ecological representative for planetary futures"
+    org: OzCHI 2025 Student Design Challenge, finalist
+    when: Sep – Dec 2025
+    role: Project Lead, three-person team
+    summary: >-
+      An embodied AI agent that speaks for Cat Tien National Park in collective environmental decisions.
+    points:
+      - Led the team; defined the agent's character, functions and interaction scenarios.
+      - Conducted user research and speculative design with teammates; presented the concept through a poster and video.
+    tags: [ai, pd, sustain, empathy]
+    todo: Co-design details (who took part, what changed) to be added by the author.
+  - id: soict
+    title: Text-driven 3D interior scene generation
+    org: SOICT 2025, Springer (B.Sc. thesis, HCMUS)
+    when: 2024 – 2025
+    role: "First and corresponding author; led a team of two (supervisor: Assoc. Prof. Quoc-Ngoc Ly)"
+    summary: >-
+      Panorama selection, depth-regularised 3D Gaussian Splatting and inpainting optimisations,
+      evaluated on 50 English/Vietnamese prompts covering 34 room types.
+    points:
+      - Improved reconstruction quality (PSNR +1.01 dB; SSIM +0.0193) and cut processing time by 35% (122 to 80 s) against the baselines.
+    tags: [ai]
+    todo: Why this matters for sustainable interaction, to be added by the author.
+
+participatory:
+  - Taijiang (NCKU): interviewed two local residents and a national park conservation officer so the scenarios reflect local perspectives.
+  - Miva (OzCHI 2025): user research and speculative design with teammates, then a poster and video to carry the concept.
+participatory_todo: A concrete co-design account (participants, what they changed) will be added by the author.
+
+publications:
+  - authors: Ngoc-Thao Le, Cat-Thanh Hoang-Le, and Quoc-Ngoc Ly
+    title: Text-Driven 3D Interior Scene Generation Using 3D Gaussian Splatting
+    venue: SOICT 2025, Springer, pp. 97–110 (online 2026)
+    doi: 10.1007/978-981-92-2597-2_8
+    note: First and corresponding author.
+
+# Explorer trunk
+questions:
+  - Does an embodied ecological VR agent change attention, decisions, awareness and empathy compared with the same information presented statically?
+values_todo: Values to be added by the author.
+skills:
+  methods: experimental design, interviews, questionnaires, user research, speculative design, quantitative evaluation
+  technical: Python, C#, C++, Dart/Flutter, PyTorch, OpenCV, Unity, Figma, Firebase, Git
+  languages: Vietnamese (native); English (IELTS Academic 6.5)
+
+# Roots: newest first. `weather` only where the owner confirms a real challenge (none yet).
+roots:
+  - { id: ncku, when: "2026 – present", title: Research Intern, org: "NCKU Visual Cognition and Modeling Lab", kind: project, text: "Embodied ecological VR agent versus static information; interviews at Taijiang; Unity prototype and protocol designed independently." }
+  - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
+  - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "Embodied AI agent speaking for Cat Tien National Park; user research and speculative design; poster and video." }
+  - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation. PSNR +1.01 dB, SSIM +0.0193, processing time -35%." }
+  - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
+  - { id: juju, when: "2024", title: "JUJU: AI travel companion for sustainable tourism in Jeju", org: "Global AI Week Hackathon, finalist (top 15)", kind: award, text: "Led a four-person team; built the AI features (personalised itineraries, LLM assistant, Korean-to-English photo translation) in a Flutter/Firebase app." }
+  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam, Top 8 Southern Demo Day", kind: award, text: "Led a four-person team; built the front end combining symptom logs, medication reminders and patient–doctor messaging." }
+  - { id: film, when: "2024", title: Science Film Festival Ambassador, org: "Goethe-Institut, HCMUS", kind: experience, text: "Hosted screenings and recycling role-play for 100+ attendees on net-zero and the circular economy." }
+  - { id: scholar, when: "2022 – 2026", title: Scholarships and training, org: "TEEP (2026); JST Sakura Science (2024); KMS Back2School (2024); Bosch Activator (2023); Female Developer Innovation Tournament, Champion (2022)", kind: award, text: "" }
+  - { id: stour, when: "2023", title: "S:Tour: heritage and artisan tourism", org: "WebDev Adventure, First Prize", kind: award, text: "Led a five-person team; designed the UI and built itinerary and coupon features promoting local heritage and artisans." }
+  - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Led a five-person team linking text-generated room images to IKEA product retrieval." }
+  - { id: sab, when: "2021 – 2024", title: "Vice President, Student Activities Board", org: HCMUS, kind: experience, text: "Co-planned activities for about 70 members; founded the event-host department." }
+
+# Mycelium graph. Positions are in a 800x520 viewBox. kind: person | project | paper | community | me
+network:
+  nodes:
+    - { id: me, label: Thao, short: Thao, kind: me, x: 400, y: 270, lenses: [xr, ai, pd, sustain, empathy] }
+    - { id: ncku, label: NCKU VR agent study, short: NCKU VR study, kind: project, x: 630, y: 130, lenses: [xr, empathy, sustain] }
+    - { id: miva, label: Miva (OzCHI 2025), short: Miva, kind: project, x: 170, y: 130, lenses: [ai, pd, sustain, empathy] }
+    - { id: soict, label: SOICT 2025 paper, short: SOICT paper, kind: paper, x: 640, y: 400, lenses: [ai] }
+    - { id: yang, label: Prof. Cheng-Ta Yang, short: Prof. Yang, kind: person, x: 730, y: 260, lenses: [xr, empathy] }
+    - { id: ly, label: Assoc. Prof. Quoc-Ngoc Ly, short: Prof. Ly, kind: person, x: 520, y: 490, lenses: [ai] }
+    - { id: hoang, label: Cat-Thanh Hoang-Le, short: Hoang-Le, kind: person, x: 760, y: 490, lenses: [ai] }
+    - { id: team, label: Miva teammates, short: Teammates, kind: person, x: 70, y: 280, lenses: [ai, pd] }
+    - { id: taijiang, label: Taijiang residents and park officer, short: Taijiang community, kind: community, x: 500, y: 40, lenses: [pd, sustain] }
+    - { id: cattien, label: Cat Tien National Park, short: Cat Tien park, kind: community, x: 290, y: 40, lenses: [sustain] }
+    - { id: asean, label: ASEAN youth network, short: ASEAN network, kind: community, x: 170, y: 440, lenses: [sustain] }
+    - { id: goethe, label: Goethe-Institut film festival, short: Film festival, kind: community, x: 330, y: 490, lenses: [sustain] }
+  edges:
+    - [me, ncku]
+    - [me, miva]
+    - [me, soict]
+    - [yang, ncku]
+    - [ncku, taijiang]
+    - [miva, team]
+    - [miva, cattien]
+    - [soict, ly]
+    - [soict, hoang]
+    - [me, asean]
+    - [me, goethe]
+
+# Seed bank: no real memories supplied yet, so nothing is invented.
+seedbank_todo: Earliest memories, the origin of the research passion and the seeds that did not sprout will be added by the author.
+
+# Companion bot: scripted, warm, lightly funny, and makes no claims about the author.
+bot:
+  canopy: Hi! I'm the seed bot. Small, but so is every good interface at first.
+  trunk: Questions up here, skills in the branches. Mind the bark.
+  ground: Ground level. Next stop is underground, bring a torch or a good attention span.
+  roots: Newest roots first. Each flower opens when you reach it.
+  mycelium: This is the mushroom network, the people and places behind the work. Try a lens.
+  vault: The seed vault. Some seeds are still sleeping.
+  end: That's the bottom. The climb back up is quicker, I promise.

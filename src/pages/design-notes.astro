@@ -1,0 +1,127 @@
+---
+import { statSync } from 'node:fs';
+import { join } from 'node:path';
+import { parse } from 'yaml';
+import decisionsRaw from '../data/decisions.yaml?raw';
+import Base from '../layouts/Base.astro';
+import manifest from '../data/art-manifest.json';
+import meas from '../data/measurements.json';
+import lh from '../data/lighthouse.json';
+import { u } from '../lib/url';
+
+const facts = (parse(decisionsRaw) as any).facts;
+const m = manifest as unknown as Record<string, any>;
+const entries = Object.entries(m).filter(([k]) => k !== '_total_bytes');
+const webpTotal = entries.reduce((s, [, v]) => s + (v.webp ?? v.jpg ?? 0), 0);
+const chosenTotal = entries.reduce((s, [, v]) => s + (v[v.use] ?? 0), 0);
+const kb = (b: number) => (b / 1024).toFixed(1);
+const fontKB = kb(statSync(join(process.cwd(), 'src/assets/patrick-hand-subset.woff2')).size);
+const grainKB = kb(statSync(join(process.cwd(), 'src/assets/grain.png')).size);
+const botKB = kb(m['bot-faces'][m['bot-faces'].use] + m['bot-walk'][m['bot-walk'].use]);
+const inv: any = (meas as any).motionInventory;
+const settle: any = (meas as any).settleCpuPercent;
+const P: any = (meas as any).pages;
+const cpu: any = (meas as any).idleCpuPercent;
+const sc: any = (meas as any).explorerScroll;
+const L: any = (lh as any).pages;
+const modes: [string, string][] = [['gate', 'Gate (choose a mode)'], ['reviewer', 'Reviewer'], ['explorer', 'Explorer'], ['low-carbon', 'Low-carbon'], ['design-notes', 'Design notes']];
+const aaFail = ((meas as any).contrast as any[]).filter((c) => !c.AA).length;
+const decisions = [
+  { f: 'AVIF for all illustration (WebP only where it was smaller)', cost: `${kb(chosenTotal)} KB for ${entries.length} art files, against ${kb(webpTotal)} KB as WebP and ${(facts.artSourceBytes / 1048576).toFixed(1)} MB of delivered source PNGs`, why: 'Flat colour art compresses very well; the biggest single saving.', dropped: 'PNG/WebP as primary (larger); needs a browser with AVIF support (see limits)' },
+  { f: 'Self-hosted handwritten font, Latin + Vietnamese subset', cost: `${fontKB} KB WOFF2 (the full TTF is ${kb(facts.fullFontTtfBytes)} KB)`, why: 'Gives the hand-drawn voice at the cost of one small request, and no third-party font host.', dropped: 'Google Fonts CDN (tracks, extra connections); system-font-only headings in Low-carbon, which is exactly what that mode does' },
+  { f: 'No framework JavaScript; a few small inline scripts, none on Low-carbon', cost: `${P.explorer.jsGzipKB} KB gzip JS on Explorer; ${P.reviewer.jsGzipKB} KB on Reviewer; ${P['low-carbon'].jsGzipKB} KB on Low-carbon`, why: 'Reviewer and Low-carbon read fine with no script; Explorer uses script for the bot, the depth rail, weather and the network filter.', dropped: 'React/Vue islands, smooth-scroll libraries, Three.js/WebGL, physics engines' },
+  { f: 'Content appears on arrival (time-based), not tied to the scroll position', cost: `an IntersectionObserver adds one class once per element; each reveal is a 0.7 to 0.9 s CSS transition on transform and opacity; ${inv ? inv.timeBasedRunningAfter12s : 'n/a'} time-based animations still running 12 s after load`, why: 'Version 0 tied reveals to the scroll position, so a half-shown block froze when scrolling paused and felt stuck. Now a block finishes by itself.', dropped: 'Scroll-linked reveals (animation-timeline: view()) for content' },
+  { f: 'Depth parallax is the only scroll-linked effect (CSS, transform only)', cost: `0 JS; ${inv ? inv.scrollLinkedAnimations : 'n/a'} scroll-linked animations; scrolling the Explorer end to end: ${sc.cpu1x.over33} of ${sc.cpu1x.frames} frames over 33 ms at normal CPU, ${sc.cpu4x.over33} of ${sc.cpu4x.frames} at 4x CPU slowdown (headless, no GPU)`, why: 'Runs off the main thread where supported; plain static layout where not or when motion is off.', dropped: 'JS scroll listeners for parallax, scroll-jacking' },
+  { f: 'One-shot choreography: hero entrance, sparkles, breeze, flowers that open on arrival', cost: `main thread busy ${settle ? settle['explorer first 8 s (motion on)'] : 'n/a'}% on average during the first 8 s, then ${cpu['explorer (motion on)']}% idle; animated properties seen: ${inv ? inv.props.join(' and ') : 'n/a'}; most elements moving at once: ${inv ? inv.peakAnimatedElements : 'n/a'} (hero text, sparkles and leaves counted)`, why: 'A first impression should feel alive and then settle; every animation is finite (each at most 5 s, the whole choreography about 11 s) and replays only when you press Breeze or Sunny.', dropped: 'Endless idle loops, a requestAnimationFrame loop, blur/shadow/filter on moving layers. Deviation: the brief asks for about 3 animated elements at once; the entrance exceeds that for about 3 s because text lines count as elements.' },
+  { f: 'Frame animation as sprite strips with steps(), finite loops, off when paused', cost: `bot sprites (6 faces + walk) ${botKB} KB; Explorer idle CPU ${cpu['explorer (motion on)']}% with motion on, ${cpu['explorer (motion paused)']}% paused (Reviewer ${cpu.reviewer}%, Low-carbon ${cpu['low-carbon']}%)`, why: 'The bot changes face with the section and hops when it speaks; it only walks while you scroll. Flowers open through their 3 frames once.', dropped: 'GIF/video/Lottie, endless decorative loops' },
+  { f: 'Mobile image variants (srcset) for the wide scenes', cost: `Explorer first load ${P.explorer.transferKB} KB, was ${facts.explorerInitialBeforeSrcsetKB} KB before the variants`, why: 'A 390 px screen does not need 1600 px canopy layers.', dropped: 'One size for everyone' },
+  { f: 'One shared paper-grain texture, generated by code', cost: `${grainKB} KB, one request, a static overlay (no blend modes)`, why: 'Keeps the hand-made feel without baking noise into every illustration.', dropped: 'Grain baked into each asset; not measured: an SVG-filter grain' },
+  { f: 'Three viewing modes, remembered locally', cost: `Low-carbon first load ${P['low-carbon'].transferKB} KB against ${P.explorer.transferKB} KB for Explorer`, why: 'The reader chooses the cost; the 60-second Reviewer needs no animation.', dropped: 'One heavy page for everyone' },
+  { f: 'Rain only runs for 5 s after you press Rain', cost: 'no continuous loop; CPU returns to the idle figure above', why: 'Weather answers a click; it is not wallpaper.', dropped: 'Ambient looping weather' },
+];
+---
+<Base title="Design notes: what this site costs and what it traded off" mode="notes" description="Sustainable interaction design notes for this portfolio, with measured numbers and limits.">
+  <div class="wrap notes">
+    <h1>Design notes</h1>
+    <p>This site is meant to be a small piece of sustainable interaction design as well as a portfolio. These notes say what it costs, what was traded off and what is not yet measured. Numbers come from <code>scripts/measure.mjs</code> and <code>scripts/lighthouse.sh</code> in the repository, not from estimates typed by hand.</p>
+    <p><strong>Status: version 0.1</strong> (version 0 plus a motion and interface pass). Some sections are still being filled in and are marked as such.</p>
+
+    <h2>Informed by</h2>
+    <ul>
+      <li>Blevis (2007), <em>Sustainable Interaction Design: Invention and Disposal, Renewal and Reuse</em> (CHI 2007): content is kept as data so it can be renewed and reused.</li>
+      <li>W3C Web Sustainability Guidelines: a Draft Community Group Note, not a W3C Recommendation and not formally adopted by W3C. This site is informed by them, not compliant with them. Item-by-item checklist: not done yet.</li>
+      <li>WCAG 2.2, especially 2.2.2 (Pause, Stop, Hide) and 2.3.3 (Animation from Interactions): there is a Pause motion control, and <code>prefers-reduced-motion</code> shows still frames. Informed by, with a Lighthouse automated check only; no manual audit yet.</li>
+      <li>Sustainable Web Design Model v4, through the CO2.js library, for the carbon estimates below.</li>
+    </ul>
+
+    <h2>Measurements</h2>
+    <p>Measured on {(meas as any).measuredAt.slice(0, 10)}: {(meas as any).method}.</p>
+    <div class="scroll">
+    <table>
+      <caption>Size per mode (first load) and an estimate of carbon per view</caption>
+      <thead><tr><th scope="col">Page</th><th scope="col">Requests</th><th scope="col">First load KB</th><th scope="col">After scrolling KB</th><th scope="col">JS KB gzip</th><th scope="col">gCO₂e per first view</th></tr></thead>
+      <tbody>
+        {modes.map(([k, label]) => (
+          <tr><th scope="row">{label}</th><td>{P[k].requests}</td><td>{P[k].transferKB}</td><td>{P[k].fullKB}</td><td>{P[k].jsGzipKB}</td><td>{P[k].gCO2eInitial}</td></tr>
+        ))}
+      </tbody>
+    </table>
+    </div>
+    <p>The carbon figure is an <strong>estimate from the amount of data transferred only</strong> (CO2.js, Sustainable Web Design Model v4, global-average grid, hosting not assumed green). It does not fully reflect CPU, GPU, the device or the network path, so treat it as an order of magnitude.</p>
+    <p>Budget I set myself: first load of Explorer at about 500 KB or less (now {P.explorer.transferKB} KB), everything Explorer can load at about 3 MB or less (now {P.explorer.fullKB} KB), JS at about 50 KB gzip or less (now {P.explorer.jsGzipKB} KB at most).</p>
+
+    <h3>CPU and frames</h3>
+    <ul>
+      <li>Idle main-thread busy time, measured over 10 s starting 12 s after load (when every finite animation has ended), no input: Reviewer {cpu.reviewer}%, Low-carbon {cpu['low-carbon']}%, Explorer {cpu['explorer (motion on)']}% (motion on) and {cpu['explorer (motion paused)']}% (motion paused).</li>
+      <li>Scrolling Explorer end to end: p95 frame time {sc.cpu1x.p95.toFixed(1)} ms at normal CPU and {sc.cpu4x.p95.toFixed(1)} ms at 4x CPU slowdown; frames over 33 ms: {sc.cpu1x.over33} and {sc.cpu4x.over33}. Headless Chromium without a GPU, with the page driving its own scroll, so frame pacing is limited to what a headless run can show.</li>
+    </ul>
+
+    <h3>Lighthouse (mobile preset)</h3>
+    {Object.keys(L).length === 0 ? <p>Not measured yet.</p> : (
+      <div class="scroll"><table>
+        <caption>Lighthouse scores out of 100 ({(lh as any).preset})</caption>
+        <thead><tr><th scope="col">Page</th><th scope="col">Performance</th><th scope="col">Accessibility</th><th scope="col">Best practices</th><th scope="col">LCP</th><th scope="col">TBT</th><th scope="col">CLS</th></tr></thead>
+        <tbody>{Object.entries(L).map(([k, v]: any) => <tr><th scope="row">{k}</th><td>{v.performance}</td><td>{v.accessibility}</td><td>{v['best-practices']}</td><td>{v.LCP}</td><td>{v.TBT}</td><td>{v.CLS}</td></tr>)}</tbody>
+      </table></div>
+    )}
+    <p>Contrast: {((meas as any).contrast as any[]).length} text/background pairs used on the site were computed against WCAG AA (4.5:1); {aaFail} failed.</p>
+
+    <h2>Decisions and trade-offs</h2>
+    <div class="scroll">
+    <table>
+      <caption>Feature, measured cost, why it stays, what was dropped</caption>
+      <thead><tr><th scope="col">Decision</th><th scope="col">Measured cost</th><th scope="col">Why kept</th><th scope="col">Dropped</th></tr></thead>
+      <tbody>{decisions.map((d) => <tr><th scope="row">{d.f}</th><td>{d.cost}</td><td>{d.why}</td><td>{d.dropped}</td></tr>)}</tbody>
+    </table>
+    </div>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Not yet measured: Safari and Firefox behaviour, real devices, screen-reader use, keyboard-only walkthrough by a person, and the W3C Web Sustainability Guidelines checklist.</li>
+      <li>Carbon is an estimate from transferred bytes. Hosting: Vercel (free plan); whether it counts as green hosting has not been verified, so this site makes no green-hosting claim.</li>
+      <li>Transfer sizes are body sizes with text compressed locally by gzip; the real host may compress differently.</li>
+      <li>AVIF images need a recent browser (Chrome, Firefox, Safari 16.4 and later). Older browsers will not show the illustrations; the text content still works.</li>
+      <li>XR itself is not part of this site. The skyline is an illustration of a research direction, and the footprint of headsets and rendering is not measured here.</li>
+      <li>Some content is still draft and is marked as such on the page.</li>
+    </ul>
+
+    <h2>Credits</h2>
+    <ul>
+      <li><strong>Illustrations:</strong> generated with Google's Nano Banana 3 image model from prompts written by Le Ngoc Thao, then selected and post-processed (cropped, resized, converted to AVIF) with a script in this repository. They are AI-generated images, not hand-drawn. Character, layout and selection are the author's.</li>
+      <li><strong>Font:</strong> Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1, subset and self-hosted.</li>
+      <li><strong>Code:</strong> <a href="https://astro.build">Astro</a> (MIT), <a href="https://github.com/eemeli/yaml">yaml</a> (ISC), <a href="https://github.com/thegreenwebfoundation/co2.js">CO2.js</a> (Apache-2.0) for estimates, Playwright and Lighthouse for measurement.</li>
+      <li><strong>Agent skills used during the build:</strong> <a href="https://github.com/addyosmani/web-quality-skills">web-quality-skills</a> by Addy Osmani (MIT).</li>
+      <li><strong>Built with:</strong> Claude (Anthropic) as a coding assistant, working from the author's brief.</li>
+    </ul>
+    <p><a href={u()}>Back to the gate</a></p>
+  </div>
+</Base>
+<style>
+  .notes { padding: 1.5rem 0 3rem; }
+  .scroll { overflow-x: auto; margin: 1rem 0; }
+  table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .95rem; background: var(--paper); }
+  caption { text-align: left; font-family: var(--font-hand); font-size: 1.2rem; padding: .3rem 0; color: var(--forest); }
+  th, td { border: 1px solid var(--earth); padding: .4rem .55rem; text-align: left; vertical-align: top; }
+  thead th { background: #e3ebc9; }
+  code { background: #ece3c6; padding: 0 .25rem; border-radius: 4px; }
+</style>

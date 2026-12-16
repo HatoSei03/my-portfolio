@@ -1,0 +1,204 @@
+{
+ "measuredAt": "2026-12-15T16:57:04.456Z",
+ "base": "http://127.0.0.1:4321/my_portfolio/",
+ "method": "headless Chromium (no GPU), mobile viewport 390x844 @2x, fresh cache; text assets gzip-estimated",
+ "pages": {
+  "gate": {
+   "requests": 8,
+   "transferKB": 96,
+   "jsGzipKB": 1.05,
+   "imagesKB": 63.5,
+   "fullKB": 96,
+   "gCO2eInitial": 0.0146,
+   "gCO2eFull": 0.0146,
+   "biggest": [
+    "/_astro/patrick-hand-subset.DkgxU0RA.woff2 27.5 KB",
+    "/_astro/grain.HNqrBodw.png 21.1 KB",
+    "/art/gate-2.avif 13.6 KB",
+    "/art/gate-1.avif 12.5 KB",
+    "/art/gate-3.avif 11.6 KB"
+   ]
+  },
+  "reviewer": {
+   "requests": 6,
+   "transferKB": 108.3,
+   "jsGzipKB": 0.87,
+   "imagesKB": 74.6,
+   "fullKB": 108.3,
+   "gCO2eInitial": 0.0164,
+   "gCO2eFull": 0.0164,
+   "biggest": [
+    "/art/tree.avif 48.7 KB",
+    "/_astro/patrick-hand-subset.DkgxU0RA.woff2 27.5 KB",
+    "/_astro/grain.HNqrBodw.png 21.1 KB",
+    "/favicon.png 4.8 KB",
+    "/reviewer/ 3.9 KB"
+   ]
+  },
+  "explorer": {
+   "requests": 29,
+   "transferKB": 302.7,
+   "jsGzipKB": 2.54,
+   "imagesKB": 258.2,
+   "fullKB": 560.2,
+   "gCO2eInitial": 0.0459,
+   "gCO2eFull": 0.085,
+   "biggest": [
+    "/art/bot-faces.avif 27.9 KB",
+    "/_astro/patrick-hand-subset.DkgxU0RA.woff2 27.5 KB",
+    "/art/root-main.avif 25.2 KB",
+    "/art/d01-s.avif 24.6 KB",
+    "/art/d02-s.avif 23.7 KB"
+   ]
+  },
+  "low-carbon": {
+   "requests": 3,
+   "transferKB": 10.9,
+   "jsGzipKB": 0,
+   "imagesKB": 4.8,
+   "fullKB": 10.9,
+   "gCO2eInitial": 0.0017,
+   "gCO2eFull": 0.0017,
+   "biggest": [
+    "/favicon.png 4.8 KB",
+    "/low-carbon/ 3.8 KB",
+    "/_astro/design-notes.C8S_l22w.css 2.3 KB"
+   ]
+  },
+  "design-notes": {
+   "requests": 5,
+   "transferKB": 61.8,
+   "jsGzipKB": 0.87,
+   "imagesKB": 25.9,
+   "fullKB": 61.8,
+   "gCO2eInitial": 0.0094,
+   "gCO2eFull": 0.0094,
+   "biggest": [
+    "/_astro/patrick-hand-subset.DkgxU0RA.woff2 27.5 KB",
+    "/_astro/grain.HNqrBodw.png 21.1 KB",
+    "/design-notes/ 6.1 KB",
+    "/favicon.png 4.8 KB",
+    "/_astro/design-notes.C8S_l22w.css 2.3 KB"
+   ]
+  }
+ },
+ "motionInventory": {
+  "props": [
+   "opacity",
+   "transform"
+  ],
+  "peakAnimatedElements": 10,
+  "peakIllustrationElementsInView": 7,
+  "timeBasedRunningAfter12s": 0,
+  "scrollLinkedAnimations": 3
+ },
+ "settleCpuPercent": {
+  "explorer first 8 s (motion on)": 1.68
+ },
+ "idleCpuPercent": {
+  "reviewer": 0,
+  "low-carbon": 0,
+  "explorer (motion on)": 0,
+  "explorer (motion paused)": 0
+ },
+ "explorerScroll": {
+  "cpu1x": {
+   "frames": 317,
+   "p50": 16.699999999999818,
+   "p95": 16.700000000000728,
+   "over33": 0
+  },
+  "cpu4x": {
+   "frames": 317,
+   "p50": 16.699999999999818,
+   "p95": 16.700000000000728,
+   "over33": 0
+  }
+ },
+ "contrast": [
+  {
+   "pair": "body text on cream",
+   "fg": "#3f2a20",
+   "bg": "#f4ecd8",
+   "ratio": 11.41,
+   "AA": true
+  },
+  {
+   "pair": "body text on card",
+   "fg": "#3f2a20",
+   "bg": "#fbf6e8",
+   "ratio": 12.44,
+   "AA": true
+  },
+  {
+   "pair": "links/headings (forest) on cream",
+   "fg": "#2f5d3a",
+   "bg": "#f4ecd8",
+   "ratio": 6.49,
+   "AA": true
+  },
+  {
+   "pair": "forest on card",
+   "fg": "#2f5d3a",
+   "bg": "#fbf6e8",
+   "ratio": 7.08,
+   "AA": true
+  },
+  {
+   "pair": "tagline (earth) on cream",
+   "fg": "#6b4a38",
+   "bg": "#f4ecd8",
+   "ratio": 6.7,
+   "AA": true
+  },
+  {
+   "pair": "button text on forest",
+   "fg": "#f4ecd8",
+   "bg": "#2f5d3a",
+   "ratio": 6.49,
+   "AA": true
+  },
+  {
+   "pair": "cream on roots brown",
+   "fg": "#f4ecd8",
+   "bg": "#4f3629",
+   "ratio": 9.43,
+   "AA": true
+  },
+  {
+   "pair": "heading on roots brown",
+   "fg": "#f8e8b8",
+   "bg": "#6b4a38",
+   "ratio": 6.47,
+   "AA": true
+  },
+  {
+   "pair": "cream on vault teal",
+   "fg": "#f4ecd8",
+   "bg": "#23403a",
+   "ratio": 9.56,
+   "AA": true
+  },
+  {
+   "pair": "draft note text on its fill",
+   "fg": "#3f2a20",
+   "bg": "#fff6d8",
+   "ratio": 12.43,
+   "AA": true
+  },
+  {
+   "pair": "tag text on tag fill",
+   "fg": "#2f5d3a",
+   "bg": "#e3ebc9",
+   "ratio": 6.18,
+   "AA": true
+  },
+  {
+   "pair": "when/meta (earth) on card",
+   "fg": "#6b4a38",
+   "bg": "#fbf6e8",
+   "ratio": 7.31,
+   "AA": true
+  }
+ ]
+}

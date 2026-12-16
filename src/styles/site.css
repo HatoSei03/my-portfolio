@@ -1,0 +1,161 @@
+/* Design tokens. Palette from the owner's art brief; text colours chosen and contrast-checked by scripts/measure.mjs (WCAG AA). */
+:root {
+  --leaf-light: #a9c27e;
+  --leaf-olive: #5e7f3a;
+  --forest: #2f5d3a;
+  --cream: #f4ecd8;
+  --blush: #f2b8a8;
+  --mustard: #d9a93b;
+  --earth: #6b4a38;
+  --earth-deep: #3f2a20;
+  --teal: #23403a;
+  --navy: #3a3a66;
+  --ink: #3f2a20; /* body text on cream */
+  --paper: #fbf6e8; /* lighter than cream, for cards */
+  --focus: #1f4f9a;
+  --radius: 14px;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-hand: "Patrick Hand", "Segoe Print", "Bradley Hand", cursive;
+  --tap: 44px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@font-face {
+  font-family: "Patrick Hand";
+  src: url("../assets/patrick-hand-subset.woff2") format("woff2");
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 64px; }
+body {
+  margin: 0;
+  font: 1.0625rem/1.6 var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  overflow-x: hidden;
+}
+img, svg { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+h1, h2, h3 { font-family: var(--font-hand); font-weight: 400; line-height: 1.15; margin: 0 0 .4em; color: var(--forest); }
+h1 { font-size: clamp(2.4rem, 8vw, 4rem); }
+h2 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+h3 { font-size: 1.4rem; }
+p { margin: 0 0 1em; }
+a { color: var(--forest); text-underline-offset: .18em; }
+a:hover { color: var(--earth); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: .5rem; top: -4rem; background: var(--forest); color: var(--cream); padding: .6rem 1rem; border-radius: 8px; z-index: 100; }
+.skip:focus { top: .5rem; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(100% - 2rem, 46rem); margin-inline: auto; }
+.wide { width: min(100% - 2rem, 72rem); margin-inline: auto; }
+.tag { display: inline-block; font-size: .85rem; padding: .1rem .6rem; border-radius: 99px; background: #e3ebc9; color: var(--forest); margin: 0 .3rem .3rem 0; }
+.draft { display: inline-block; font-size: .85rem; border: 1px dashed var(--earth); color: var(--earth-deep); border-radius: 8px; padding: .15rem .6rem; background: #fff6d8; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  min-height: var(--tap); min-width: var(--tap); padding: .5rem 1.1rem;
+  font: inherit; font-family: var(--font-hand); font-size: 1.15rem;
+  color: var(--cream); background: var(--forest); border: 2px solid var(--earth-deep); border-radius: 99px;
+  text-decoration: none; cursor: pointer;
+}
+.btn:hover { background: var(--leaf-olive); color: var(--cream); }
+.btn.alt { background: var(--paper); color: var(--forest); }
+.btn.alt:hover { background: #fff; color: var(--earth); }
+.btn[aria-pressed="true"] { background: var(--earth-deep); color: var(--cream); }
+
+/* Top bar: mode switch, pause motion, bot toggle. Real links, so it works without JS. */
+.bar {
+  position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem;
+  padding: .4rem .75rem; background: color-mix(in srgb, var(--cream) 94%, transparent);
+  border-bottom: 2px solid var(--earth-deep);
+}
+.bar .brand { font-family: var(--font-hand); font-size: 1.2rem; color: var(--forest); text-decoration: none; margin-right: auto; min-height: var(--tap); display: inline-flex; align-items: center; }
+.bar nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+.bar a.mode, .bar button.ctl {
+  min-height: var(--tap); min-width: var(--tap); display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  padding: 0 .6rem; border-radius: 99px; border: 2px solid transparent; font: inherit; font-size: .92rem;
+  color: var(--forest); text-decoration: none; background: transparent; cursor: pointer;
+}
+.ctls { position: fixed; right: .6rem; bottom: .6rem; z-index: 45; display: flex; flex-direction: column; gap: .4rem; align-items: flex-end; }
+.ctls .ctl { min-height: var(--tap); min-width: var(--tap); display: inline-flex; align-items: center; justify-content: center; gap: .35rem; padding: 0 .7rem; font: inherit; font-size: .9rem; color: var(--forest); background: var(--paper); border: 2px solid var(--earth-deep); border-radius: 99px; cursor: pointer; }
+.ctls .ctl:hover { background: #fff; }
+.ctls .ctl[aria-pressed="true"] { background: var(--earth-deep); color: var(--cream); }
+.ctls .short { display: none; }
+@media (max-width: 40rem) {
+  .ctls .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ctls .short { display: inline; }
+  .ctls #pause-motion { padding: 0; width: var(--tap); }
+}
+@media (max-width: 30rem) {
+  .bar { gap: .2rem; padding: .25rem .5rem; }
+  .bar .brand { font-size: 1.05rem; }
+  .bar a.mode { padding: 0 .45rem; font-size: .88rem; }
+}
+.bar a.mode[aria-current="page"] { background: var(--forest); color: var(--cream); }
+.bar a.mode:hover, .bar button.ctl:hover { border-color: var(--forest); }
+.bar button.ctl[aria-pressed="true"] { background: var(--earth-deep); color: var(--cream); }
+
+/* Sprite icons (frame strips, translateX only) */
+.ico { display: inline-block; width: 24px; height: 22px; overflow: hidden; flex: none; }
+.ico img { display: block; width: 600%; max-width: none; height: auto; transform: translateX(calc(var(--i) * -16.6667%)); }
+
+.footer { padding: 2rem 1rem 6rem; text-align: center; font-size: .95rem; background: var(--paper); border-top: 2px solid var(--earth-deep); }
+.footer a { margin: 0 .5rem; }
+
+/* Frame animation: strip in an overflow-hidden box; only transform is animated. */
+.sprite { display: block; position: relative; overflow: hidden; width: var(--w); aspect-ratio: var(--fw) / var(--fh); flex: none; }
+.sprite img { display: block; width: calc(var(--n) * 100%); max-width: none; height: 100%; object-fit: fill; }
+@keyframes strip-loop { to { transform: translateX(-100%); } }
+@keyframes strip-once { to { transform: translateX(calc(-100% * (var(--n) - 1) / var(--n))); } }
+/* explicit start frame: use when the resting transform is already the last frame */
+@keyframes strip-play { from { transform: translateX(0); } to { transform: translateX(calc(-100% * (var(--n) - 1) / var(--n))); } }
+
+/* Motion off (Pause motion or prefers-reduced-motion): static frames, no parallax. */
+html[data-motion="off"] *, html[data-motion="off"] *::before, html[data-motion="off"] *::after {
+  animation: none !important; transition: none !important; scroll-behavior: auto !important;
+}
+
+/* Paper grain (generated tile, one shared texture; static layer, no blend modes) */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .5;
+  background: url("../assets/grain.png") repeat; background-size: 128px 128px;
+}
+html[data-grain="off"] body::after { display: none; }
+html[data-lowcarbon="1"] { --font-hand: var(--font-body); }
+
+@media (max-width: 40rem) { body { font-size: 1.0625rem; } }
+
+/* ---- Motion system: time-based, eased, transform/opacity only. Content stays visible without JS or when motion is off. ---- */
+html:not([data-motion="off"]) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+}
+html.js:not([data-motion="off"]) .rv:not(.in) { opacity: 0; transform: translateY(18px) scale(.985); }
+html.js:not([data-motion="off"]) .rv.from-l:not(.in) { transform: translateX(-26px); }
+html.js:not([data-motion="off"]) .rv.from-r:not(.in) { transform: translateX(26px); }
+.rv { transition: opacity .7s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i, 0) * 80ms); }
+html.js .fade:not(.ready) { opacity: 0; }
+.fade { transition: opacity .8s ease; }
+.btn:active, .bar a.mode:active { transform: scale(.97); }
+.btn { transition: transform .2s var(--spring); }
+
+/* Entrance on load: CSS only (no JS wait), plays once, then the element rests where it belongs. */
+@keyframes enter { from { opacity: 0; transform: translateY(18px) scale(.985); } }
+@keyframes lift { from { transform: translateY(16px) scale(.97); } }
+@keyframes draw { from { transform: scaleX(0); } }
+@keyframes sunrise { from { opacity: 0; transform: translateY(42px); } }
+.enter { animation: enter .9s var(--ease) calc(var(--i, 0) * 90ms) 1 backwards; }
+.enter.sunrise { animation-name: sunrise; animation-duration: 1.4s; }
+.enter.lift { animation-name: lift; }
+.enter.draw { animation-name: draw; animation-duration: .9s; transform-origin: left center; }
+
+/* Page changes: no cross-fade when motion is off (Low-carbon is always off). */
+html[data-motion="off"]::view-transition-group(*), html[data-motion="off"]::view-transition-old(*), html[data-motion="off"]::view-transition-new(*) { animation: none !important; }
+
+/* Printing never waits for a reveal. */
+@media print { .rv, .fade, .enter { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; } .depth, .ctls, .bot { display: none !important; } }

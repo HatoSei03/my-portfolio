@@ -1,0 +1,6 @@
+# Hand-recorded facts that are not re-measurable at build time. Everything else on Design notes is computed
+# from src/data/measurements.json, src/data/lighthouse.json and src/data/art-manifest.json.
+facts:
+  explorerInitialBeforeSrcsetKB: 502.7   # scripts/measure.mjs, 2026-12-15 15:44 UTC, before mobile srcset variants
+  fullFontTtfBytes: 152636               # Patrick Hand TTF as downloaded from fonts.gstatic.com
+  artSourceBytes: 53233281          # art-src/ PNG+GIF as delivered (not deployed)

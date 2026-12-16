@@ -1,0 +1,605 @@
+{
+ "_total_bytes": 1416466,
+ "avatar-1": {
+  "avif": 15248,
+  "h": 294,
+  "use": "avif",
+  "w": 240,
+  "webp": 25184
+ },
+ "avatar-2": {
+  "avif": 15439,
+  "h": 289,
+  "use": "avif",
+  "w": 240,
+  "webp": 25632
+ },
+ "avatar-3": {
+  "avif": 11749,
+  "h": 167,
+  "use": "avif",
+  "w": 240,
+  "webp": 19364
+ },
+ "bloom-a-1": {
+  "avif": 15665,
+  "frame_h": 192,
+  "frame_w": 153,
+  "frames": 3,
+  "h": 192,
+  "use": "avif",
+  "w": 459,
+  "webp": 24872
+ },
+ "bloom-a-2": {
+  "avif": 15783,
+  "frame_h": 192,
+  "frame_w": 162,
+  "frames": 3,
+  "h": 192,
+  "use": "avif",
+  "w": 486,
+  "webp": 26112
+ },
+ "bloom-b-1": {
+  "avif": 21077,
+  "frame_h": 192,
+  "frame_w": 168,
+  "frames": 3,
+  "h": 192,
+  "use": "avif",
+  "w": 504,
+  "webp": 34908
+ },
+ "bloom-b-2": {
+  "avif": 14796,
+  "frame_h": 192,
+  "frame_w": 149,
+  "frames": 3,
+  "h": 192,
+  "use": "avif",
+  "w": 447,
+  "webp": 25398
+ },
+ "bot-faces": {
+  "avif": 28591,
+  "frame_h": 216,
+  "frame_w": 179,
+  "frames": 6,
+  "h": 216,
+  "use": "avif",
+  "w": 1074,
+  "webp": 56130
+ },
+ "bot-idle": {
+  "avif": 39615,
+  "frame_h": 320,
+  "frame_w": 232,
+  "frames": 4,
+  "h": 320,
+  "use": "avif",
+  "w": 928,
+  "webp": 72372
+ },
+ "bot-sleep": {
+  "avif": 13680,
+  "h": 284,
+  "use": "avif",
+  "w": 320,
+  "webp": 20522
+ },
+ "bot-walk": {
+  "avif": 23587,
+  "frame_h": 216,
+  "frame_w": 156,
+  "frames": 4,
+  "h": 216,
+  "use": "avif",
+  "w": 624,
+  "webp": 37210
+ },
+ "cloud-1": {
+  "avif": 9343,
+  "h": 199,
+  "use": "avif",
+  "w": 600,
+  "webp": 17462
+ },
+ "cloud-2": {
+  "avif": 10103,
+  "h": 280,
+  "use": "avif",
+  "w": 511,
+  "webp": 18594
+ },
+ "cloud-3": {
+  "avif": 10391,
+  "h": 280,
+  "use": "avif",
+  "w": 546,
+  "webp": 19008
+ },
+ "cv-leaf": {
+  "avif": 6650,
+  "h": 240,
+  "use": "avif",
+  "w": 219,
+  "webp": 10644
+ },
+ "d01": {
+  "avif": 66978,
+  "h": 900,
+  "use": "avif",
+  "w": 1600,
+  "webp": 120210
+ },
+ "d01-s": {
+  "avif": 25164,
+  "h": 450,
+  "use": "avif",
+  "w": 800,
+  "webp": 40764
+ },
+ "d02": {
+  "avif": 65347,
+  "h": 900,
+  "use": "avif",
+  "w": 1600,
+  "webp": 108402
+ },
+ "d02-s": {
+  "avif": 24251,
+  "h": 450,
+  "use": "avif",
+  "w": 800,
+  "webp": 38940
+ },
+ "d03": {
+  "avif": 59842,
+  "h": 900,
+  "use": "avif",
+  "w": 1600,
+  "webp": 103978
+ },
+ "d03-s": {
+  "avif": 22992,
+  "h": 450,
+  "use": "avif",
+  "w": 800,
+  "webp": 36518
+ },
+ "d09": {
+  "avif": 86582,
+  "h": 900,
+  "use": "avif",
+  "w": 1600,
+  "webp": 153110
+ },
+ "d09-s": {
+  "avif": 33269,
+  "h": 450,
+  "use": "avif",
+  "w": 800,
+  "webp": 53320
+ },
+ "gate-1": {
+  "avif": 12755,
+  "h": 275,
+  "use": "avif",
+  "w": 320,
+  "webp": 21256
+ },
+ "gate-2": {
+  "avif": 13886,
+  "h": 275,
+  "use": "avif",
+  "w": 320,
+  "webp": 21974
+ },
+ "gate-3": {
+  "avif": 11856,
+  "h": 282,
+  "use": "avif",
+  "w": 320,
+  "webp": 19080
+ },
+ "ground": {
+  "avif": 56562,
+  "h": 377,
+  "use": "avif",
+  "w": 1800,
+  "webp": 93330
+ },
+ "ground-s": {
+  "avif": 18899,
+  "h": 167,
+  "use": "avif",
+  "w": 800,
+  "webp": 27940
+ },
+ "hint": {
+  "avif": 7086,
+  "frame_h": 83,
+  "frame_w": 96,
+  "frames": 3,
+  "h": 83,
+  "use": "avif",
+  "w": 288,
+  "webp": 11106
+ },
+ "icons": {
+  "avif": 7433,
+  "frame_h": 59,
+  "frame_w": 64,
+  "frames": 6,
+  "h": 59,
+  "use": "avif",
+  "w": 384,
+  "webp": 11596
+ },
+ "leaf-1": {
+  "avif": 2152,
+  "h": 67,
+  "use": "avif",
+  "w": 96,
+  "webp": 2954
+ },
+ "leaf-2": {
+  "avif": 2268,
+  "h": 70,
+  "use": "avif",
+  "w": 96,
+  "webp": 2868
+ },
+ "leaf-3": {
+  "avif": 1912,
+  "h": 66,
+  "use": "avif",
+  "w": 96,
+  "webp": 2400
+ },
+ "lens-1": {
+  "avif": 2755,
+  "h": 94,
+  "use": "avif",
+  "w": 96,
+  "webp": 3612
+ },
+ "lens-2": {
+  "avif": 2759,
+  "h": 94,
+  "use": "avif",
+  "w": 96,
+  "webp": 3554
+ },
+ "lens-3": {
+  "avif": 3310,
+  "h": 95,
+  "use": "avif",
+  "w": 96,
+  "webp": 4390
+ },
+ "lens-4": {
+  "avif": 2769,
+  "h": 94,
+  "use": "avif",
+  "w": 96,
+  "webp": 3842
+ },
+ "lens-5": {
+  "avif": 2748,
+  "h": 95,
+  "use": "avif",
+  "w": 96,
+  "webp": 3700
+ },
+ "lens-6": {
+  "avif": 2077,
+  "h": 94,
+  "use": "avif",
+  "w": 96,
+  "webp": 2742
+ },
+ "letter": {
+  "avif": 14512,
+  "h": 351,
+  "use": "avif",
+  "w": 480,
+  "webp": 20690
+ },
+ "node-1": {
+  "avif": 3476,
+  "h": 128,
+  "use": "avif",
+  "w": 128,
+  "webp": 5026
+ },
+ "node-2": {
+  "avif": 3014,
+  "h": 128,
+  "use": "avif",
+  "w": 96,
+  "webp": 4554
+ },
+ "node-3": {
+  "avif": 3174,
+  "h": 117,
+  "use": "avif",
+  "w": 128,
+  "webp": 4710
+ },
+ "node-4": {
+  "avif": 3990,
+  "h": 105,
+  "use": "avif",
+  "w": 128,
+  "webp": 5774
+ },
+ "node-5": {
+  "avif": 3178,
+  "h": 128,
+  "use": "avif",
+  "w": 80,
+  "webp": 4816
+ },
+ "node-6": {
+  "avif": 3262,
+  "h": 128,
+  "use": "avif",
+  "w": 123,
+  "webp": 4798
+ },
+ "og": {
+  "jpg": 105564,
+  "use": "jpg"
+ },
+ "rain": {
+  "avif": 14423,
+  "h": 400,
+  "use": "avif",
+  "w": 400,
+  "webp": 19166
+ },
+ "root-main": {
+  "avif": 25759,
+  "h": 1400,
+  "use": "avif",
+  "w": 216,
+  "webp": 46348
+ },
+ "root-side-1": {
+  "avif": 6492,
+  "h": 112,
+  "use": "avif",
+  "w": 320,
+  "webp": 11150
+ },
+ "root-side-2": {
+  "avif": 6536,
+  "h": 140,
+  "use": "avif",
+  "w": 320,
+  "webp": 11096
+ },
+ "root-side-3": {
+  "avif": 6750,
+  "h": 128,
+  "use": "avif",
+  "w": 320,
+  "webp": 11694
+ },
+ "root-side-4": {
+  "avif": 7461,
+  "h": 145,
+  "use": "avif",
+  "w": 320,
+  "webp": 13624
+ },
+ "root-side-5": {
+  "avif": 6048,
+  "h": 106,
+  "use": "avif",
+  "w": 320,
+  "webp": 10288
+ },
+ "root-side-6": {
+  "avif": 6040,
+  "h": 104,
+  "use": "avif",
+  "w": 320,
+  "webp": 10890
+ },
+ "root-side-7": {
+  "avif": 6841,
+  "h": 130,
+  "use": "avif",
+  "w": 320,
+  "webp": 12418
+ },
+ "root-side-8": {
+  "avif": 6201,
+  "h": 113,
+  "use": "avif",
+  "w": 320,
+  "webp": 11486
+ },
+ "seed-1": {
+  "avif": 4313,
+  "h": 192,
+  "use": "avif",
+  "w": 108,
+  "webp": 6618
+ },
+ "seed-2": {
+  "avif": 4128,
+  "h": 192,
+  "use": "avif",
+  "w": 101,
+  "webp": 6250
+ },
+ "seed-3": {
+  "avif": 4098,
+  "h": 192,
+  "use": "avif",
+  "w": 104,
+  "webp": 6462
+ },
+ "seed-4": {
+  "avif": 3878,
+  "h": 192,
+  "use": "avif",
+  "w": 110,
+  "webp": 5782
+ },
+ "seed-5": {
+  "avif": 3582,
+  "h": 192,
+  "use": "avif",
+  "w": 105,
+  "webp": 5074
+ },
+ "seed-6": {
+  "avif": 3576,
+  "h": 192,
+  "use": "avif",
+  "w": 105,
+  "webp": 5450
+ },
+ "seed-7": {
+  "avif": 3717,
+  "h": 192,
+  "use": "avif",
+  "w": 109,
+  "webp": 5156
+ },
+ "seed-8": {
+  "avif": 4054,
+  "h": 192,
+  "use": "avif",
+  "w": 104,
+  "webp": 6314
+ },
+ "seed-open": {
+  "avif": 32946,
+  "frame_h": 326,
+  "frame_w": 250,
+  "frames": 4,
+  "h": 326,
+  "use": "avif",
+  "w": 1000,
+  "webp": 54076
+ },
+ "skyline": {
+  "avif": 71332,
+  "h": 541,
+  "use": "avif",
+  "w": 1800,
+  "webp": 147080
+ },
+ "skyline-s": {
+  "avif": 23807,
+  "h": 240,
+  "use": "avif",
+  "w": 800,
+  "webp": 40962
+ },
+ "sparkles": {
+  "avif": 2891,
+  "frame_h": 56,
+  "frame_w": 48,
+  "frames": 3,
+  "h": 56,
+  "use": "avif",
+  "w": 144,
+  "webp": 4360
+ },
+ "storm-1": {
+  "avif": 13431,
+  "h": 360,
+  "use": "avif",
+  "w": 532,
+  "webp": 23046
+ },
+ "storm-2": {
+  "avif": 13013,
+  "h": 360,
+  "use": "avif",
+  "w": 599,
+  "webp": 24292
+ },
+ "sun": {
+  "avif": 14420,
+  "h": 300,
+  "use": "avif",
+  "w": 296,
+  "webp": 22708
+ },
+ "tree": {
+  "avif": 49895,
+  "h": 600,
+  "use": "avif",
+  "w": 900,
+  "webp": 64988
+ },
+ "trunk": {
+  "avif": 47384,
+  "h": 1868,
+  "use": "avif",
+  "w": 540,
+  "webp": 64272
+ },
+ "trunk-s": {
+  "avif": 10647,
+  "h": 623,
+  "use": "avif",
+  "w": 180,
+  "webp": 15744
+ },
+ "vault": {
+  "h": 900,
+  "use": "webp",
+  "w": 1600,
+  "webp": 41548
+ },
+ "vault-s": {
+  "h": 450,
+  "use": "webp",
+  "w": 800,
+  "webp": 15844
+ },
+ "vine": {
+  "avif": 14800,
+  "h": 560,
+  "use": "avif",
+  "w": 127,
+  "webp": 23364
+ },
+ "weather-1": {
+  "avif": 3755,
+  "h": 128,
+  "use": "avif",
+  "w": 126,
+  "webp": 5402
+ },
+ "weather-2": {
+  "avif": 3823,
+  "h": 128,
+  "use": "avif",
+  "w": 126,
+  "webp": 5756
+ },
+ "weather-3": {
+  "avif": 3289,
+  "h": 128,
+  "use": "avif",
+  "w": 128,
+  "webp": 5012
+ },
+ "worm": {
+  "avif": 2205,
+  "h": 61,
+  "use": "avif",
+  "w": 96,
+  "webp": 2918
+ }
+}
