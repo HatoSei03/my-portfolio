@@ -2,7 +2,7 @@
 # Lighthouse (default mobile emulation: simulated slow 4G, 4x CPU slowdown) for each mode; writes src/data/lighthouse.json
 # Usage: CHROME_PATH=... scripts/lighthouse.sh [baseUrl]
 set -euo pipefail
-BASE=${1:-http://127.0.0.1:4321/my_portfolio/}
+BASE=${1:-http://127.0.0.1:4321/}
 mkdir -p /tmp/lh
 for pg in "" reviewer/ explorer/ low-carbon/ design-notes/; do
   n=$(echo "${pg:-gate}" | tr -d /)

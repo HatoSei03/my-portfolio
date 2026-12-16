@@ -8,7 +8,7 @@ import { writeFileSync } from 'node:fs';
 import { co2 } from '@tgwf/co2';
 
 const SETTLE_MS = 14000; // every one-off animation on the Explorer has ended by then (the breeze, started at 5.6 s, is the last)
-const base = process.argv[2] || 'http://127.0.0.1:4321/my_portfolio/';
+const base = process.argv[2] || 'http://127.0.0.1:4321/';
 const pages = { gate: '', reviewer: 'reviewer/', explorer: 'explorer/', 'low-carbon': 'low-carbon/', 'design-notes': 'design-notes/' };
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const swd = new co2({ model: 'swd', version: 4 });
