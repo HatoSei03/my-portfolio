@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import ProjectArticle from '../components/ProjectArticle.astro';
 import { profile } from '../lib/data';
+import { projects } from '../lib/project';
 import { u } from '../lib/url';
 const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
 const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map((n: any) => [n.id, n]));
@@ -21,6 +23,13 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
         <ul>{h.points.map((p: string) => <li>{p}</li>)}</ul>
         <p>Lenses: {h.tags.map((t: string) => lens[t]).join(', ')}. {h.todo && <>Draft: {h.todo}</>}</p>
       </article>
+    ))}
+
+    {projects.map((p) => (
+      <details>
+        <summary><strong>Full project notes (text only): {p.title}</strong></summary>
+        <ProjectArticle project={p} variant="text" level={2} />
+      </details>
     ))}
 
     <h2>How I work with people</h2>
@@ -63,4 +72,17 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
 <style>
   div.wrap { padding: 1.5rem 0 2rem; }
   article { margin-bottom: 1.5rem; }
+  details { margin: 0 0 1.5rem; }
+  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+</style>
+<style is:global>
+  .project table { border-collapse: collapse; margin: 1rem 0; }
+  .project th, .project td { border: 1px solid #6b4a38; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  .project blockquote { margin-left: 0; padding-left: 1rem; border-left: 4px solid #a9c27e; }
+  .project ol.status { list-style: none; padding: 0; }
+  .project ol.status li { margin-bottom: .5rem; }
+  .project .sw, .project .sl { margin-right: .4rem; }
+  .project .sw::after { content: ":"; }
+  .project .sl { font-weight: 600; }
+  .project h2, .project h3, .project h4 { margin-top: 1.5rem; }
 </style>

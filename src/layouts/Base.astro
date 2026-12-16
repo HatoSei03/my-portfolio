@@ -4,7 +4,7 @@ import Icon from '../components/Icon.astro';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
 
-interface Props { title: string; description?: string; mode: 'gate' | 'reviewer' | 'explorer' | 'low-carbon' | 'notes'; lowCarbon?: boolean; }
+interface Props { title: string; description?: string; mode: 'gate' | 'reviewer' | 'explorer' | 'low-carbon' | 'notes' | 'project'; lowCarbon?: boolean; }
 const { title, description = profile.site.intro, mode, lowCarbon = false } = Astro.props;
 const site = Astro.site ?? new URL('https://hatosei03.github.io');
 const modes = [

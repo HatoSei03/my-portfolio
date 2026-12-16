@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectArticle from '../../components/ProjectArticle.astro';
+import { projects } from '../../lib/project';
+import { u } from '../../lib/url';
+import '../../styles/project.css';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<Base title={`${project.title}: ${project.subtitle}`} mode="project" description={project.lede}>
+  <div class="ppage">
+    <p class="pback"><a href={u('reviewer/')}>← Reviewer view</a> · <a href={u(`explorer/#project-${project.slug}`)}>See it among the roots</a> · <a href={u('low-carbon/')}>Text only</a></p>
+    <ProjectArticle project={project} />
+  </div>
+</Base>
+
+<script>
+  import { initProjectNav } from '../../scripts/project-nav';
+  const art = document.querySelector<HTMLElement>('article.project');
+  if (art) initProjectNav(art, null);
+</script>

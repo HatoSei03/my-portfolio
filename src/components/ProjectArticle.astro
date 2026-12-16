@@ -1,0 +1,70 @@
+---
+import { profile } from '../lib/data';
+import { photo, type Project } from '../lib/project';
+
+interface Props { project: Project; variant?: 'page' | 'text'; level?: 1 | 2 }
+const { project: p, variant = 'page', level = 1 } = Astro.props;
+const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
+const H = (`h${level}`) as 'h1' | 'h2';
+const S = (`h${level + 1}`) as 'h2' | 'h3';
+const text = variant === 'text';
+// the text edition has no pictures: drop figures and galleries, and push sub-headings one level down
+const prep = (html: string) => (text ? html.replace(/<div class="gallery"[\s\S]*?<\/figure><\/div>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '') : html)
+  .replace(/<(\/?)h3/g, `<$1h${level + 2}`);
+const hero = p.figures[p.hero];
+const heroPhoto = hero && !text ? photo(p.slug, hero.photo) : null;
+const stateWord = { done: 'Done', partial: 'Partly', next: 'Next' } as const;
+const id = (s: string) => `${p.slug}-${s}`;
+---
+<article class="project" id={id('project')} aria-labelledby={id('title')} data-slug={p.slug}>
+  <header class="phead">
+    <div class="ptext">
+      <p class="kicker enter" style="--i:0">{p.kicker}</p>
+      <Fragment set:html={`<${H} id="${id('title')}" class="ptitle enter" style="--i:1" tabindex="-1">${p.title}</${H}>`} />
+      <p class="sub enter" style="--i:2">{p.subtitle}</p>
+      <p class="lede enter" style="--i:3">{p.lede}</p>
+      <p class="ptags enter" style="--i:4">{p.tags.map((t) => <span class="tag">{lens[t]}</span>)}</p>
+    </div>
+    {heroPhoto && (
+      <figure class="shot hero enter" style={`--tilt:${hero.tilt ?? 0}deg;--ar:${(heroPhoto.w / heroPhoto.h).toFixed(3)};--i:2`}>
+        <img src={heroPhoto.src} width={heroPhoto.w} height={heroPhoto.h} alt={hero.alt} decoding="async" fetchpriority="high" />
+        <figcaption>{hero.caption}</figcaption>
+      </figure>
+    )}
+  </header>
+
+  <dl class="facts">
+    {p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+  </dl>
+
+  <section class="pstatus" aria-labelledby={id('status')}>
+    <Fragment set:html={`<${S} id="${id('status')}" class="slabel">Where the project stands</${S}>`} />
+    <ol class="status">
+      {p.status.map((s, i) => (
+        <li class={`st st-${s.state}`} style={`--i:${i}`}>
+          <span class="dot" aria-hidden="true"></span>
+          <span class="sw">{stateWord[s.state]}</span>
+          <span class="sl">{s.label}</span>
+          {s.note && <span class="sn">{s.note}</span>}
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  {!text && (
+    <nav class="pnav" aria-label={`Sections of ${p.title}`}>
+      <ul>
+        {p.sections.map((s) => <li><a href={`#${id(s.id)}`}>{s.title}</a></li>)}
+      </ul>
+    </nav>
+  )}
+
+  <div class="pbody">
+    {p.sections.map((s) => (
+      <section id={id(s.id)} aria-labelledby={id(`h-${s.id}`)}>
+        <Fragment set:html={`<${S} id="${id(`h-${s.id}`)}" tabindex="-1">${s.title}</${S}>`} />
+        <Fragment set:html={prep(s.html)} />
+      </section>
+    ))}
+  </div>
+</article>

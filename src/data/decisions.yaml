@@ -3,4 +3,5 @@
 facts:
   explorerInitialBeforeSrcsetKB: 502.7   # scripts/measure.mjs, 2026-12-15 15:44 UTC, before mobile srcset variants
   fullFontTtfBytes: 152636               # Patrick Hand TTF as downloaded from fonts.gstatic.com
+  projectPageHtmlGzKB: 9.4               # gzip -9 of dist/projects/hailin/index.html, 2026-12-16 (hand-recorded)
   artSourceBytes: 53233281          # art-src/ PNG+GIF as delivered (not deployed)

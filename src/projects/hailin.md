@@ -1,0 +1,250 @@
+---
+# One file per project. The Explorer drawer, the page /projects/<slug>/ and the Low-carbon text all render this file.
+# Add a new project by copying this file: set `id` to the matching id in profile.yaml (roots and highlights).
+# Facts here come from the owner's project draft (TEEP_project_draft.md v5, 2026-12-16). Nothing is added by the site.
+id: ncku
+slug: hailin
+kicker: "TEEP 2026 · Visual Cognition and Modeling Lab, NCKU"
+title: Hai-Lin
+subtitle: Visual attention, connectedness and empathy when a VR agent speaks for a wetland
+lede: >-
+  In a two-month research internship in Taiwan, I designed a VR study that compares two ways of presenting
+  the same land-use conflict in the Taijiang wetland: through Hai-Lin, an agent who speaks for the place,
+  or through a text dashboard. I wrote the proposal, built the Unity prototype and ran the fieldwork.
+  The study is partly piloted.
+tags: [xr, empathy, sustain, ai]
+facts:
+  - [Programme, "TEEP 2026"]
+  - [Role, "Research Intern"]
+  - [Supervisor, "Distinguished Prof. Cheng-Ta Yang"]
+  - [Lab, "Visual Cognition and Modeling Lab, National Cheng Kung University (NCKU), Taiwan"]
+  - [When, "May – June 2026"]
+status:
+  - { label: Study designed, state: done, note: "Hypotheses, conditions, scenarios, equal-information rules" }
+  - { label: Prototype built, state: done, note: "Scenario flow, dialogue, animation and choice logging work" }
+  - { label: Eye tracking, state: partial, note: "Connected, not yet accurate" }
+  - { label: Pilot, state: partial, note: "One lab member tried the opening part" }
+  - { label: Main study, state: next, note: "36 people, after ethics approval" }
+  - { label: Results, state: next, note: "None yet" }
+hero: hailin
+figures:
+  hailin:
+    photo: hailin
+    alt: "Hai-Lin, a friendly bird character with a woven farmer's hat, open white wings, a green woven vest, a skirt of leaves and shoes shaped like oyster shells."
+    caption: "Hai-Lin, rendered from her 3D model."
+    tilt: -1.4
+  presentation:
+    photo: presentation
+    alt: "Presenting the Hai-Lin project to the lab. A wall screen shows a slide titled Hai-Lin Project."
+    caption: "A weekly progress talk at the lab meeting."
+    tilt: 1
+  lab:
+    photo: lab
+    alt: "A lab room with a patterned carpet, camera tripods and computer monitors where the VR study is set up."
+    caption: "The lab space where the study is set up."
+    tilt: -1
+  appa-roundtable:
+    photo: appa-roundtable
+    alt: "Five people sit around a table in front of a wall of sticky notes and smile for a selfie."
+    caption: "The roundtable workshop."
+    tilt: -1
+  appa-group:
+    photo: appa-group
+    alt: "A group of students and staff pose together in front of a conference banner."
+    caption: "With other students at the summit."
+    tilt: 1.2
+  appa-prof:
+    photo: appa-prof
+    alt: "Two people stand side by side in front of the conference banner, both wearing name badges."
+    caption: "With Prof. Yang."
+    tilt: -1.2
+  model:
+    video: hailin-model
+    poster: hailin-poster
+    alt: "A ten-second clip of the 3D model of Hai-Lin turning in front of a plain background."
+    caption: "The 3D model turning, ten seconds. It starts only when you press play."
+---
+
+## The problem
+
+Taijiang is a wetland on the coast of Tainan. People farm hard clams in the ponds of Qigu and oysters along the Da-Chao-Gou canal. Wintering waterbirds, including the Black-faced Spoonbill, feed in the shallow water. The area is also a target for new solar farms.
+
+Most tools for this kind of decision show nature as data: maps, numbers and scores. Nature is something to manage, not someone to listen to.
+
+In May 2026 I visited Taijiang and interviewed two local residents and a national park officer, who is also a boat captain on the Sicao waterways. Three ideas came up again and again:
+
+- People love the place deeply and have done all their lives.
+- Fast development makes it hard to picture the wetland as living nature.
+- People feel too small to change anything, so they see conservation as the government's job.
+
+> "Taijiang chaiyo!" ("Keep fighting, Taijiang!")
+> — the boat captain, ending our talk
+
+This led to my research question: **if the ecosystem took part in the decision as a voice, instead of appearing as data on a screen, would people look at it, relate to it and decide differently?**
+
+The study does not assume that one option is the right one. I build on Lambert (2024), who describes ecological empathy as having two parts: understanding how humans and other living things depend on each other, and being aware of more-than-human beings and taking their perspective. Lambert also sees ecological empathy as something people practise and build over time. One VR session cannot do that, so I only measure how people feel and understand in the moment.
+
+## My role
+
+I did the project myself, from the proposal to the Unity code. Every week I presented my progress at the lab meeting and changed the design based on the questions I received. My lab mentor, Noki, helped me with the VR equipment.
+
+- Wrote the proposal and the experimental design: hypotheses, conditions, scenarios, rules for equal information, criteria and weights.
+- Planned and ran the fieldwork in Taijiang: an observation form for the three people on the field trip with me (Noki, Azalea and Ted), and the three interviews.
+- Designed the character Hai-Lin.
+- Built the VR prototype in Unity: scenario flow, dialogue state machine, animation, eye tracking and data logging.
+
+@fig presentation
+
+## Method
+
+### Design
+
+Each participant tries both conditions (within-subject design):
+
+:::cards
+- **A. Hai-Lin.** An agent in VR explains the situation by speaking (with subtitles). She looks at the participant, uses gestures, calls them by name and can show that she cares about Taijiang.
+- **B. Text dashboard.** The same content on text panels, with no agent.
+:::
+
+The order of the conditions is counterbalanced. Each scenario has two parallel versions, so participants never see the same wording or layout twice.
+
+### Equal information
+
+Both conditions give the same facts, options, consequence cards, uncertainty and feedback after each choice. Hai-Lin may show feelings about the place, but she never recommends an option, never thanks people for a choice and never judges it. Because condition B is text and condition A is an embodied agent, I will describe any difference as an effect of agent-based versus text-based communication. I cannot claim it is the effect of the agent's presence alone.
+
+| | A: Hai-Lin | B: Text dashboard |
+|---|---|---|
+| Facts | Same | Same |
+| Consequence cards | Yes | Yes |
+| How content is given | Spoken by Hai-Lin, with subtitles | Text panels |
+| Gaze, gestures, position | Yes | No |
+| Uses the participant's name | Yes | No |
+| Feelings about the place | Yes, but no recommendation | No |
+| Praise or criticism of choices | No | No |
+
+### Two connected scenarios
+
+The first scenario is about clam ponds in Qigu and a plan to cover them with solar panels. The second is about floating solar panels on the Da-Chao-Gou canal, which connects the ponds. Both scenarios have the same five steps: local context, the conflict, four options, reviewing consequences and choosing, and feedback. The choice in the first scenario does not change the second one.
+
+### Four options, none of them "correct"
+
+:::cards
+- **A. Energy first.**
+- **B. Regulated solar** with farming kept.
+- **C. Shared management** with local farmers.
+- **D. Conservation zone** with no solar. It keeps the habitat and the farming practice, but it produces no local electricity.
+:::
+
+### Consequence cards
+
+Each option has six cards: energy, livelihood, production, habitat, landscape and long-term uncertainty. The cards use careful language such as "may reduce" or "needs close monitoring", and avoid words such as "destroy" or "save".
+
+### Values made visible
+
+I scored each option from 1 to 5 on each criterion, and my supervisor reviewed the scores. Experts in Taijiang have not reviewed them yet; that is a next step. The main set of weights puts habitat first (0.25), then livelihood (0.20). This is one stated set of values, not the truth, so I also test four other weight sets to see whether the results change.
+
+### Measures
+
+- **Eye tracking** (HTC Vive Pro 2 with a Tobii eye tracker): where people look, how soon and for how long. The tracker is installed but does not yet give valid data, so I need to check its accuracy before collecting data.
+- **Choices and reaction times** in the scenarios.
+- **Connectedness to nature:** the Connectedness to Nature Scale (Mayer & Frantz, 2004) once before VR, and the state version (Mayer et al., 2009) after each condition.
+- **Empathy:** a self-report state empathy scale adapted from Shen (2010). In both conditions it asks about the same target, the animals, plants and people of Taijiang. Eye tracking gives extra behavioural information, but I do not treat gaze as a measure of empathy.
+
+### Sample and questions
+
+36 participants, with state empathy as the one main outcome. This gives about 83% power to detect a medium within-subject effect (d<sub>z</sub> = 0.5). It is not enough to detect a small effect. Before the main study, I will need ethics approval.
+
+Compared with the dashboard, does Hai-Lin change (1) where people look, (2) how connected they feel to nature, (3) how much empathy they feel, and (4) what they choose? The fourth question is exploratory.
+
+## What I built
+
+### Hai-Lin
+
+Her body is based on the Black-faced Spoonbill, with details from other rare birds of Taijiang. She wears a local Taiwanese farmer's hat. Her name means "sea and mountain", for the mixed landscape of Taijiang.
+
+I drew her on paper first and wrote the prompts, then refined her one detail at a time with AI tools. Then I animated her in Unity with a state machine, so her movements follow each step of the scenario.
+
+:::steps
+1. **Sketch and moodboard.** On paper, with my own prompts.
+2. **Nano Banana 2.** Refining the drafts and the textures.
+3. **Hyper3D.** The high-fidelity 3D model.
+4. **AccuRIG.** The skeleton.
+5. **Unity.** Animation and a state machine.
+:::
+
+@gallery hailin model
+
+### The VR scenario
+
+Made in Unity. Hai-Lin moves through these states, and each one follows a step of the scenario:
+
+:::steps
+1. **Start and calibration**
+2. **Greeting**
+3. **Introduction**
+4. **Conversation.** Hai-Lin has a normal state and a worried state.
+5. **Decision**
+6. **Feedback**
+7. **Goodbye**
+:::
+
+### Data logging
+
+Gaze, first fixation, fixations, choices, reaction times and Hai-Lin's state are written to a CSV file.
+
+### Status
+
+The scenario flow, dialogue, animation and choice logging work. Eye tracking is connected but not yet accurate. Still to do: the full consequence-card interface, the complete scenarios, the pilot and the analysis.
+
+@fig lab
+
+## What I found so far
+
+I have no results on the hypotheses yet. The pilot has only been partly run. What I have so far comes from the fieldwork, and it shaped the design.
+
+- **What people notice first.** At the Birdwatching Pavilion, the three people on the field trip with me wrote down what they noticed in the first ten seconds. They noticed birds, bird movement and the open lake first. Then they noticed man-made things: railings, sandbags, supports for plants damaged by typhoons, a big red ball in the water. All three were surprised to see jellyfish in the river. I used this list to decide what Hai-Lin should point at.
+- **What "hurts" the place.** When asked what Hai-Lin would point at to show she is hurting, all three named construction: new buildings and solar panels.
+- **The interviews** gave me the three themes above: love for the place, difficulty seeing it as living nature, and a feeling of helplessness.
+- **Pilot.** One person from the lab tried the opening part, where you meet Hai-Lin, but not the decision scenarios yet. They enjoyed the VR scene and talking with the agent. This is a good sign, but it is also the novelty effect that the design needs to control.
+
+:::note
+These are notes from a small number of people, not study results.
+:::
+
+## What I learned
+
+:::cards
+- **A fair comparison takes most of the work.** Most of my design time went into giving the dashboard the same content as the agent, so that the only real difference is the way the content is delivered.
+- **Giving nature a voice also gives it influence.** A friendly bird with sad eyes can push people more than a chart can. That is why I wrote clear rules about what Hai-Lin must not say.
+- **Gaze is not empathy.** Eye tracking shows where people look, not why. So I added a self-report measure instead of reading feelings from eye movements.
+- **Measures depend on language.** The same questionnaire item can read differently in English and in Chinese, and to Western and East Asian respondents. Many of the questions from my lab were about this.
+- **Interviews informed the design, but people did not design it with me.** Next time, I want to bring the cards and the scores back to residents and park staff and let them check and change them.
+- **VR has its own footprint.** A headset study about solar panels on a wetland is not carbon-free. The goal is to test whether this kind of interface helps people weigh trade-offs, before anyone uses it on a larger scale.
+- **Everything was new to me.** Unity, experimental design in HCI and the way a psychology lab works were all new. The hardest skill was writing the research question: I made it narrower step by step until it was specific and possible to test. Empathy toward nature is still an open problem, and studying it well needs more interviews, more participants and more time.
+:::
+
+## Also during TEEP
+
+I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Exploring Human Wellbeing, Technology, and Social Resilience". I also joined its roundtable workshop, where students discussed current issues in psychology with professors.
+
+@gallery appa-roundtable appa-group appa-prof
+
+## Links to the themes of this portfolio
+
+- **Sustainability:** a conflict between renewable energy, habitat and livelihoods, with the values written down and tested.
+- **Empathy:** presenting nature as a subject in a decision interface, and measuring how people feel in the moment.
+- **Participation:** a field observation form and interviews in Taijiang. Asking local people and experts to review the scenarios is the next step; it has not happened yet.
+- **XR and AI:** an embodied agent that follows design rules so that it informs people without pushing them.
+
+## References and credits
+
+:::refs
+- Lambert, L. M. (2024). Ecological empathy: Relational theory and practice. *Ecosystems and People, 20*(1), 2396919. [doi:10.1080/26395916.2024.2396919](https://doi.org/10.1080/26395916.2024.2396919)
+- Mayer, F. S., & Frantz, C. M. (2004). The connectedness to nature scale: A measure of individuals' feeling in community with nature. *Journal of Environmental Psychology, 24*(4), 503–515. [doi:10.1016/j.jenvp.2004.10.001](https://doi.org/10.1016/j.jenvp.2004.10.001)
+- Mayer, F. S., Frantz, C. M., Bruehlman-Senecal, E., & Dolliver, K. (2009). Why is nature beneficial? The role of connectedness to nature. *Environment and Behavior, 41*(5), 607–643. [doi:10.1177/0013916508319745](https://doi.org/10.1177/0013916508319745)
+- Shen, L. (2010). On a scale of state empathy during message processing. *Western Journal of Communication, 74*(5), 504–524. [doi:10.1080/10570314.2010.512278](https://doi.org/10.1080/10570314.2010.512278)
+:::
+
+**Credits.** Supervisor: Distinguished Prof. Cheng-Ta Yang, VCM Lab, NCKU. Lab mentor: Noki. Field trip: Noki, Azalea and Ted. Programme: TEEP 2026.
+
+**AI disclosure.** Hai-Lin was made with AI tools (Nano Banana 2, Hyper3D, AccuRIG) from my own sketches and prompts, then animated by me in Unity. All photos of other people are used with their approval.

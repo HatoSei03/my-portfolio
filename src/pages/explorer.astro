@@ -4,6 +4,8 @@ import Sprite from '../components/Sprite.astro';
 import Icon from '../components/Icon.astro';
 import { art, hasArt } from '../lib/art';
 import '../styles/explorer-extra.css';
+import '../styles/project.css';
+import { projectById } from '../lib/project';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
 
@@ -188,6 +190,7 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
         <ol class="rootlist" style={`--spine:url(${rootMain.src})`}>
           {profile.roots.map((r: any, i: number) => {
             const full = highlightById[r.id];
+            const proj = projectById(r.id);
             const side = img(`root-side-${(i % 8) + 1}`);
             return (
               <li class={`root rv ${i % 2 ? 'right' : 'left'}`}>
@@ -201,7 +204,12 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
                   <h3>{r.title}</h3>
                   <p class="org">{r.org}</p>
                   {r.text && <p>{r.text}</p>}
-                  {full && (
+                  {proj ? (
+                    <a class="casebtn" href={proj.href} data-project={proj.slug} data-title={proj.title}>
+                      <span>Read the case study</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                    </a>
+                  ) : full && (
                     <details>
                       <summary>Case study</summary>
                       <dl>
@@ -315,10 +323,22 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
       <p class="bubble" id="bot-line" data-show="1">{bot.canopy}</p>
     </aside>
   </div>
+
+  <dialog class="drawer" id="drawer" aria-label="Case study" aria-busy="false" data-line-close={bot.case_close}>
+    <div class="sheet">
+      <div class="dbar">
+        <span class="dtag" aria-hidden="true">Case study</span>
+        <a class="dfull" href={u('reviewer/')}>Open as a page</a>
+        <button class="dclose" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg><span>Close</span></button>
+      </div>
+      <div class="dscroll" tabindex="-1"><div class="dbody"></div></div>
+    </div>
+  </dialog>
 </Base>
 
 <script>
   import { createSoundscape, type Mood } from '../scripts/soundscape';
+  import { initDrawer } from '../scripts/drawer';
   const html = document.documentElement;
   const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
   const $$ = <T extends Element>(s: string, r: ParentNode = document) => Array.from(r.querySelectorAll<T>(s));
@@ -482,6 +502,10 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
     $('#seed-msg')!.textContent = `Seed ${b.dataset.seed} is still asleep. The author has not planted a memory in it yet.`;
     if (!bot.hidden) say('Hm, still asleep. Give it time.', '4');
   }));
+
+  // Case-study drawer (fetches the project page only when asked)
+  const drawer = $<HTMLElement>('#drawer')!;
+  initDrawer(() => { if (!bot.hidden && drawer.dataset.lineClose) say(drawer.dataset.lineClose, '2'); });
 </script>
 
 <style>

@@ -1,5 +1,6 @@
 ---
 import { profile } from '../lib/data';
+import { projectById } from '../lib/project';
 const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
 ---
 <ol class="hl">
@@ -12,6 +13,7 @@ const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: a
         <p>{h.summary}</p>
         <ul>{h.points.map((p: string) => <li>{p}</li>)}</ul>
         <p>{h.tags.map((t: string) => <span class="tag">{lens[t]}</span>)} {h.todo && <span class="draft">Draft: {h.todo}</span>}</p>
+        {projectById(h.id) && <p class="more"><a class="btn alt" href={projectById(h.id)!.href}>Read the full project</a></p>}
       </article>
     </li>
   ))}
@@ -24,4 +26,5 @@ const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: a
   .n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--forest); color: var(--cream); font-family: var(--font-hand); }
   .org { margin-bottom: .6rem; }
   article ul { padding-left: 1.2rem; margin: 0 0 .8rem; }
+  .more { margin: .4rem 0 0; }
 </style>
