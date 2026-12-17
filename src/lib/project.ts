@@ -66,6 +66,14 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
     const v = manifest[`${f.video}-model-video`] ?? manifest[`${f.video}-video`];
     return `<figure class="shot video ${extra}" style="${tilt}"><video controls${f.sound ? '' : ' muted'} playsinline preload="none" width="${p.w}" height="${p.h}" poster="${p.src}" aria-label="${esc(f.alt)}"><source src="${u(`projects/${slug}/${f.video}.mp4`)}" type="video/mp4" /></video><figcaption>${bind(inline(f.caption))}<span class="size">${f.note ? bind(inline(f.note)) + ' ' : ''}(${Math.round((v?.bytes ?? 0) / 1024)} KB)</span></figcaption></figure>`;
   }
+  if (f.strip) {
+    // Several photos of one moment: one print with one caption. They sit in a row on wide screens and stack on narrow ones.
+    const imgs = (f.strip as { photo: string; alt: string }[]).map((s) => {
+      const q = photo(slug, s.photo);
+      return `<img src="${q.src}" width="${q.w}" height="${q.h}" alt="${esc(s.alt)}" style="--ar:${(q.w / q.h).toFixed(3)}" loading="lazy" decoding="async" />`;
+    }).join('');
+    return `<figure class="shot strip ${extra}" style="${tilt}"><div class="reel">${imgs}</div><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
+  }
   const p = photo(slug, f.photo);
   tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
   if (f.zoom) {

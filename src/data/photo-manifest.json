@@ -105,14 +105,14 @@
   "w": 900
  },
  "miva-poster": {
-  "bytes": 108676,
+  "bytes": 109056,
   "h": 1244,
   "p": "miva",
   "use": "avif",
   "w": 700
  },
  "miva-poster-full": {
-  "bytes": 197628,
+  "bytes": 199223,
   "h": 2000,
   "p": "miva",
   "use": "avif",

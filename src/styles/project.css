@@ -123,6 +123,10 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 .shot.xl { width: min(100%, calc(var(--ar) * 44rem)); }
 .shot a.zoomlink { display: block; cursor: zoom-in; }
 .shot.lg { width: min(100%, calc(var(--ar) * 30rem)); }
+/* several photos of one moment under one caption: stacked on narrow screens, in a row on wide ones */
+.shot.strip { width: min(100%, 46rem); }
+.shot.strip .reel { display: flex; flex-direction: column; gap: .35rem; }
+@media (min-width: 44rem) { .shot.strip .reel { flex-direction: row; } .shot.strip .reel img { flex: var(--ar) 1 0; min-width: 0; width: auto; } }
 .nw { white-space: nowrap; }
 .gallery { display: flex; flex-wrap: wrap; gap: 1.4rem 1rem; justify-content: center; align-items: flex-start; margin: 1.6rem 0; }
 .gallery .shot { margin: 0; flex: 0 1 min(100%, calc(var(--ar) * 22rem)); width: auto; }

@@ -7,7 +7,7 @@ Run: python3 -I scripts/optimize-photos.py [project ...]     (default: every pro
 - diagrams and posters keep their text crisp (lossless WebP) and are never upscaled
 - the video is re-encoded once (H.264, faststart) and served only when the reader presses play
 - src/data/photo-manifest.json is merged: only the entries of the projects named on the command line are replaced
-Sources are never modified or deployed. Anything that must not be public (a contact line on a poster) is painted over in the copy.
+Sources are never modified or deployed. Anything the owner does not want public can be painted over in the copy with a `paint` entry in the project's config (none is used now).
 """
 import json
 import os
@@ -61,8 +61,6 @@ PROJECTS = {
         ],
         # the same poster at full size, opened only when the reader asks for it (small text)
         "full": [("miva-poster-full", "Poster Design.png", 1125, 88)],
-        # the poster carries a personal contact line: painted over with the footer colour in the web copy
-        "paint": {"Poster Design.png": [((750, 1912, 1010, 1956), (253, 244, 247))]},
         "video": {"src": "Miva_outro.mp4", "name": "miva-outro", "poster": "miva-outro-poster", "poster_at": 9, "crf": 30, "scale": 960, "audio": "64k"},
     },
 }

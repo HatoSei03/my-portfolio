@@ -53,11 +53,12 @@ highlights:
     when: Sep – Dec 2025
     role: Project Lead, three-person team
     summary: >-
-      A speculative AI character that speaks for Cát Tiên National Park when people decide about it. One of four
-      finalists, and the only team from outside Australia. Miva is a design provocation, not a working system.
+      An imagined AI character that speaks for Cát Tiên National Park when people decide about it. One of four
+      finalists, and the only team from outside Australia. Miva is a speculative artefact that invites discussion;
+      it was not built or tested as a system.
     points:
-      - Led a team of three; designed the character Miva by hand and wrote the scenario of Miva at the decision table.
-      - Did desk research and speculative design (no user research); presented the concept through a poster, a video and a pitch at OzCHI in Sydney.
+      - Led a team of three; designed the character Miva by hand, with feedback from my teammates, and wrote the scenario of Miva at the decision table.
+      - Method: desk research and speculative design, so the concept has not been tested with users. Presented it through a poster, a video and a pitch at OzCHI in Sydney.
     tags: [ai, sustain, empathy]
   - id: soict
     title: Text-driven 3D interior scene generation
@@ -74,7 +75,7 @@ highlights:
 
 participatory:
   - "Taijiang (NCKU): three formative interviews (two residents and a park officer who is also a boat captain) and a field observation form shaped the agent. They informed the design but did not co-design it. Next step: bring the consequence cards and scores back to them for review."
-  - "Miva (OzCHI 2025): desk research and speculative design with teammates. No community took part: we designed for Cát Tiên without asking its people, which is why I began the next project with fieldwork in Taijiang."
+  - "Miva (OzCHI 2025): a speculative design project built on desk research and collaborative work within the team. No community took part in shaping it: we designed for Cát Tiên without involving its people, which is one reason I began the next project with fieldwork in Taijiang."
 participatory_todo: A concrete co-design account (participants, what they changed) will be added by the author.
 
 publications:
@@ -98,7 +99,7 @@ skills:
 roots:
   - { id: ncku, when: "May – Jun 2026", title: "Hai-Lin: a VR agent that speaks for a wetland", org: "TEEP research internship, NCKU Visual Cognition and Modeling Lab", kind: project, text: "A VR study that compares an agent speaking for a Taiwanese wetland with a text dashboard. Prototype built, partly piloted, no results yet." }
   - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
-  - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "A speculative AI character that speaks for Cát Tiên National Park; desk research and speculative design; poster, video and pitch." }
+  - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "An imagined AI character that speaks for Cát Tiên National Park; speculative design based on desk research; poster, video and pitch." }
   - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation. PSNR +1.01 dB, SSIM +0.0193, processing time -35%." }
   - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
   - { id: juju, when: "2024", title: "JUJU: AI travel companion for sustainable tourism in Jeju", org: "Global AI Week Hackathon, finalist (top 15)", kind: award, text: "Led a four-person team; built the AI features (personalised itineraries, LLM assistant, Korean-to-English photo translation) in a Flutter/Firebase app." }
@@ -119,7 +120,7 @@ network:
     - { id: yang, label: Prof. Cheng-Ta Yang, short: Prof. Yang, kind: person, x: 730, y: 260, lenses: [xr, empathy] }
     - { id: ly, label: Assoc. Prof. Quoc-Ngoc Ly, short: Prof. Ly, kind: person, x: 520, y: 490, lenses: [ai] }
     - { id: hoang, label: Cat-Thanh Hoang-Le, short: Hoang-Le, kind: person, x: 760, y: 490, lenses: [ai] }
-    - { id: team, label: Miva teammates, short: Teammates, kind: person, x: 70, y: 280, lenses: [ai, pd] }
+    - { id: team, label: Miva teammates, short: Teammates, kind: person, x: 70, y: 280, lenses: [ai] }
     - { id: taijiang, label: Taijiang residents and park officer, short: Taijiang community, kind: community, x: 500, y: 40, lenses: [pd, sustain] }
     - { id: cattien, label: Cat Tien National Park, short: Cat Tien park, kind: community, x: 290, y: 40, lenses: [sustain] }
     - { id: asean, label: ASEAN youth network, short: ASEAN network, kind: community, x: 170, y: 440, lenses: [sustain] }

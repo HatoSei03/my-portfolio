@@ -8,9 +8,9 @@ title: Miva
 subtitle: What if an ecosystem had a representative?
 lede: >-
   A speculative design project for the OzCHI 2025 Student Design Challenge in Sydney. Our team was one of four
-  finalists and the only team from outside Australia. As project lead, I designed Miva, an AI character that speaks
-  for Cát Tiên National Park when people make decisions about it, and wrote its scenario.
-  Miva is a design provocation, not a working system.
+  finalists and the only team from outside Australia. As project lead, I designed Miva, an imagined AI character that
+  speaks for Cát Tiên National Park when people make decisions about it, and wrote its scenario.
+  Miva is a speculative artefact that invites discussion. It was not built or tested as a system.
 tags: [ai, sustain, empathy]
 facts:
   - [Event, "OzCHI 2025 Student Design Challenge, 37th Australian Conference on Human–Computer Interaction, Sydney"]
@@ -19,12 +19,12 @@ facts:
   - [Team, "Ngoc-Thao Le, Phuong-Anh Tran (University of Science, VNU-HCM) and Vo-Kieu-Lam Doan (University of Economics Ho Chi Minh City; Western Sydney University)"]
   - [When, "September – December 2025 (conference: 29 November – 3 December)"]
 status:
-  - { label: Concept and character, state: done, note: "Miva, her functions and the future she belongs to" }
+  - { label: Concept and character, state: done, note: "The character, its four functions and the future it belongs to" }
   - { label: Scenario, state: done, note: "Miva at the decision table" }
   - { label: Poster and video, state: done, note: "Poster, slides and a short video" }
   - { label: Pitch, state: done, note: "At OzCHI in Sydney, with the judges' questions" }
-  - { label: Finalist, state: done, note: "One of four teams, the only one from outside Australia" }
-  - { label: Working system, state: none, note: "Not built. Miva is a design provocation" }
+  - { label: Finalist, state: done, note: "One of four teams" }
+  - { label: Prototype and testing, state: none, note: "Miva stays a concept, so there is no evidence yet about its effect" }
 hero: hero
 figures:
   hero:
@@ -72,8 +72,8 @@ figures:
     photo: miva-half
     transparent: true
     size: lg
-    alt: "Miva, a round, friendly creature with a green leafy hood and leaf ears. One half of the body is drawn as a machine with gears and circuits, inside a clear shell with a small propeller."
-    caption: "Miva is drawn as half creature, half machine."
+    alt: "My drawing of Miva in two halves. The left half is Miva as people meet it: a round, friendly face, a green leafy hood and a leaf propeller. The right half is a see-through shell that shows the inside of its body: gears, circuits and sensors."
+    caption: "Left: Miva as people meet it. Right: a see-through view of its inside, with the sensors."
     tilt: -1
   poster:
     photo: miva-poster
@@ -87,20 +87,15 @@ figures:
     alt: "The three of us pose in front of a screen that shows our poster, outside a seminar room."
     caption: "At the demo session, next to our poster."
     tilt: 0.8
-  pitch-1:
-    photo: miva-pitch-1
-    alt: "The three of us stand on the stage in front of two large screens. The screens show Miva and a phone with a social media post from Miva about Cát Tiên."
-    caption: "Pitching to the judges. The screens show a mockup of a post from Miva."
-    tilt: -0.8
-  pitch-2:
-    photo: miva-pitch-2
-    alt: "The three of us on the stage in front of two large screens that show Miva and a phone with a chat with Miva."
-    caption: "The same pitch, with a mockup of a chat with Miva."
-    tilt: 0.7
-  pitch-3:
-    photo: miva-pitch-3
-    alt: "The three of us on the stage in front of two large screens that show the closing slide of the pitch, with a video-call window and an acknowledgement."
-    caption: "The closing slide of our pitch, with its acknowledgement of the AI tools we used."
+  pitch:
+    strip:
+      - photo: miva-pitch-1
+        alt: "The three of us stand on the stage in front of two large screens. The screens show Miva and a phone with a social media post from Miva about Cát Tiên."
+      - photo: miva-pitch-2
+        alt: "The three of us on the stage in front of two large screens that show Miva and a phone with a chat with Miva."
+      - photo: miva-pitch-3
+        alt: "The three of us on the stage in front of two large screens that show the closing slide of the pitch, with a video-call window and an acknowledgement."
+    caption: "Our pitch to the judges. The slides included mockups of a post and of a chat with Miva, and ended with our acknowledgement of the AI tools we used."
     tilt: -0.5
   team:
     photo: miva-team
@@ -128,14 +123,15 @@ The 2025 challenge asked students to “imagine the future role of HCI in worlds
 
 Cát Tiên National Park in southern Vietnam is home to the endangered black-shanked douc langur. Langurs travel through the forest along the tree canopy. Around the park, many farmers grow cashew, and changing or expanding these farms can break the canopy paths the langurs need. At the same time, cashew is an important income for local families. Our scenario was inspired by local news about old cashew gardens in Cát Tiên and about farming models that grow other crops under cashew trees.
 
-People who make this kind of decision usually have detailed data about human costs and benefits. For the forest and the animals, they often have only estimates, or nothing. When only one side can speak, the ecosystem usually loses.
+People who make this kind of decision usually have detailed data about human costs and benefits. For the forest and the animals, they often have only estimates, or nothing. The non-human side of the decision is easily left unrepresented.
 
 Our question was: **how could HCI and generative AI be used not only for human convenience, but also to give a voice to the non-human side of a decision?**
 
 ## My role
 
 - **Leading the team.** I combined the team's ideas into one concept, divided the work based on each member's strengths and made the final decisions.
-- **Character design.** After the team chose the ecosystem, I researched Cát Tiên and designed Miva. I drew Miva by hand and digitised her in Adobe Illustrator.
+- **Research and ideation.** The desk research and the discussions about the concept were shared across the team.
+- **Character design.** After the team chose the ecosystem, I researched Cát Tiên and designed Miva. I drew Miva by hand and digitised the drawing in Adobe Illustrator. My teammates gave feedback on the design along the way.
 - **Scenario.** I wrote the story of Miva at the decision table, because I had followed the news about Cát Tiên most closely.
 - **Video.** I edited the video by hand in CapCut. A few of Miva's movements were made with an AI video tool (VeoAnimation), using prompts I wrote.
 - **Poster and slides.** We made them together. I made all the parts about Miva's design.
@@ -145,15 +141,19 @@ Our question was: **how could HCI and generative AI be used not only for human c
 
 ## What we did
 
-This was a speculative design project. We did not build a working system and we did not do user research. We designed an artifact to help people discuss a possible future.
+This was a speculative design project. Its aim was to give people something concrete to discuss about a possible future, so the result is an artefact and not a system. Our method was desk research and design work within the team. The concept has not been built or tested with users or with the communities around Cát Tiên, so we make no claim about what it would achieve.
 
 ### Desk research
 
-We read about biodiversity loss, the global trend of giving legal rights to nature (for example, rivers and forests recognised as legal persons), AI for ecological monitoring such as acoustic wildlife monitoring, and more-than-human design in HCI. At the time, the sources on our poster reported that around one million species face extinction and that species are disappearing 10 to 100 times faster than normal because of human activities.
+We read about biodiversity loss, the global trend of giving legal rights to nature (for example, rivers and forests recognised as legal persons), AI for ecological monitoring such as acoustic wildlife monitoring, and more-than-human design in HCI. At the time, the sources cited on our poster reported that around one million species face extinction and that species are disappearing 10 to 100 times faster than normal because of human activities.
+
+### Working as a team
+
+We did the desk research and the ideation together: we read and discussed the sources, and I combined our ideas into one concept. I designed the character, and my teammates gave feedback on the design. This was collaborative design inside a team of three. It was not participatory design: no users or local people took part in shaping Miva.
 
 ### A future vision
 
-A global ecological agency with a local AI representative for each ecosystem. Each one speaks for its own place. Its message is: “I am not a resource. I am a partner.”
+We imagined a global ecological agency with a local AI representative for each ecosystem, each one speaking for its own place. Their message is: “I am not a resource. I am a partner.”
 
 ### One design, many local Mivas
 
@@ -166,8 +166,8 @@ I imagined Miva as a physical AI that can exist as many instances. Each instance
 Three sources inspired Miva's design.
 
 :::cards
-- **Forest spirits.** Like a forest god, Miva has a “home” in the forest and talks with trees and animals every day through signals, sounds and temperature.
-- **People who care for nature.** Such as Mr Hai Chìa in Vĩnh Long, who spent more than 15 years turning his own garden into a safe home for wild birds, especially night herons. He showed us what a real guardian of nature looks like: patient care for animals, every day. That is the role we wanted Miva to play.
+- **Forest spirits.** Like a forest god, Miva has a “home” in the forest and is imagined to talk with trees and animals every day through signals, sounds and temperature.
+- **People who care for nature.** Such as Mr Hai Chìa in Vĩnh Long, who, according to a 2023 news report, spent more than 15 years turning his own garden into a safe home for wild birds, especially night herons. His story showed us what a real guardian of nature looks like: patient care for animals, every day. That is the role we wanted Miva to play.
 - **Friendly fictional companions.** Doraemon helped shape Miva's round, friendly look, so that people feel comfortable approaching it.
 :::
 
@@ -181,6 +181,8 @@ In our storyboard, Miva first appears in the forest with the langurs. Then Miva 
 
 ### Four functions
 
+As we imagined it, Miva has four functions.
+
 :::cards
 - **Communication.** Helping people and the other living things in the ecosystem understand each other.
 - **Eco-negotiation.** Speaking for the ecosystem in human decisions and suggesting sustainable actions.
@@ -190,17 +192,17 @@ In our storyboard, Miva first appears in the forest with the langurs. Then Miva 
 
 ### Imagined technology
 
-Miva is drawn as half creature, half machine: sensors for ecological signals (drones and environmental DNA), energy from temperature differences, and a self-healing material. These are **imagined, not built**.
+My drawing of Miva has two halves. The left half is what people meet: Miva's look and character, its interface. The right half is a see-through view of its inside. There we imagined sensors for ecological signals (drones and environmental DNA), energy from temperature differences and a self-healing material. These technologies are **imagined, not built**.
 
 @fig half
 
 ## At the conference
 
-We showed our poster at the demo session, pitched to the judges and answered their questions. There was one prize, and it went to the University of Technology Sydney.
+We presented our poster at the demo session, pitched Miva to the judges and answered their questions.
 
 @gallery poster team-poster
 
-@gallery pitch-1 pitch-2 pitch-3
+@fig pitch
 
 @fig team
 
@@ -212,15 +214,15 @@ We showed our poster at the demo session, pitched to the judges and answered the
 - **Authenticity.** If Miva's voice is made from local data, stories and beliefs, how do we stop something sacred from becoming just code?
 - **Conflicting needs.** What should Miva do when the short-term needs of the forest conflict with local people's need to make a living? In our story, Miva does not stop farming. It looks for an option that works for both sides, and it works under human oversight, not alone.
 - **Power.** An AI representative only matters if a human institution decides to listen to it. Without that commitment, it is just an expensive consultation tool.
-- **The cost of AI.** Large AI systems use a lot of energy and water. We suggested small, local models and energy harvesting, and a public record of data sources to keep Miva transparent.
+- **The cost of AI.** Large AI systems consume substantial energy and water. We suggested small, local models and energy harvesting, and a public record of data sources to keep Miva transparent.
 :::
 
 ## What I learned
 
 :::cards
-- **Speculative design is judged differently.** It is not about usability scores. It is about whether the idea makes people think and whether it is ethically reasonable. At OzCHI I also learned more about design fiction and backcasting.
+- **Speculative design is judged by other criteria.** Usability scores do not apply. What matters is whether the artefact makes people think and whether it is ethically defensible. At OzCHI I also learned more about design fiction and backcasting.
 - **A friendly character is powerful, and that is a risk.** Miva was designed to create an emotional connection. In my next project, Hai-Lin, this became a real design question: I wrote rules about what an agent for nature must not say, so that it informs people without pushing them.
-- **We designed for a place without asking the place.** Miva's personality came from our own research, not from people who live near Cát Tiên. This is one reason why, in my next project, I went to the field and interviewed local people first.
+- **Designing for a place without involving its people.** Miva's personality came from our own desk research, not from people who live near Cát Tiên. This is one reason why, in my next project, I went to the field and interviewed local people first.
 - **From provocation to evidence.** Miva asked “what if nature had a voice?” My next project asked a smaller question that I could test: does a voice for nature change what people pay attention to and how they feel?
 - **Leading a team.** I learned to listen to different views, take the first step on every task, and then make the decision that fits the team's vision. I also learned to give each member work that matches their strengths and to keep the team together.
 :::
