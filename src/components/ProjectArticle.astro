@@ -9,7 +9,7 @@ const H = (`h${level}`) as 'h1' | 'h2';
 const S = (`h${level + 1}`) as 'h2' | 'h3';
 const text = variant === 'text';
 // the text edition has no pictures: drop figures and galleries, and push sub-headings one level down
-const prep = (html: string) => (text ? html.replace(/<div class="gallery"[\s\S]*?<\/figure><\/div>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '') : html)
+const prep = (html: string) => (text ? html.replace(/<div class="gallery"[\s\S]*?<\/figure><\/div>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<img [^>]*>/g, '') : html)
   .replace(/<(\/?)h3/g, `<$1h${level + 2}`);
 const hero = p.figures[p.hero];
 const heroPhoto = hero && !text ? photo(p.slug, hero.photo) : null;
@@ -43,7 +43,7 @@ const id = (s: string) => `${p.slug}-${s}`;
       {p.status.map((s, i) => (
         <li class={`st st-${s.state}`} style={`--i:${i}`}>
           <span class="dot" aria-hidden="true"></span>
-          <span class="sw">{stateWord[s.state]}</span>
+          <span class="sw">{s.word ?? stateWord[s.state]}</span>
           <span class="sl">{s.label}</span>
           {s.note && <span class="sn" set:html={bind(s.note)} />}
         </li>

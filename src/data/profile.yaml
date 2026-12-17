@@ -91,7 +91,7 @@ questions:
   - Compared with a text dashboard that holds the same information, does an embodied VR agent change where people look, how connected they feel to nature, how much empathy they feel, and (exploratory) what they choose?
 values_todo: Values to be added by the author.
 skills:
-  methods: experimental design, interviews, questionnaires, user research, speculative design, quantitative evaluation
+  methods: experimental design, interviews, field observation, questionnaires, speculative design, quantitative evaluation
   technical: Python, C#, C++, Dart/Flutter, PyTorch, OpenCV, Unity, Figma, Firebase, Git
   languages: Vietnamese (native); English (IELTS Academic 6.5)
 
@@ -103,7 +103,7 @@ roots:
   - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation. PSNR +1.01 dB, SSIM +0.0193, processing time -35%." }
   - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
   - { id: juju, when: "2024", title: "JUJU: AI travel companion for sustainable tourism in Jeju", org: "Global AI Week Hackathon, finalist (top 15)", kind: award, text: "Led a four-person team; built the AI features (personalised itineraries, LLM assistant, Korean-to-English photo translation) in a Flutter/Firebase app." }
-  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam, Top 8 Southern Demo Day", kind: award, text: "Led a four-person team; built the front end combining symptom logs, medication reminders and patient–doctor messaging." }
+  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens of a two-sided app (symptom diary, medication reminders, patient–doctor messaging) aimed at reducing avoidable visits to overcrowded hospitals." }
   - { id: film, when: "2024", title: Science Film Festival Ambassador, org: "Goethe-Institut, HCMUS", kind: experience, text: "Hosted screenings and recycling role-play for 100+ attendees on net-zero and the circular economy." }
   - { id: scholar, when: "2022 – 2026", title: Scholarships and training, org: "TEEP (2026); JST Sakura Science (2024); KMS Back2School (2024); Bosch Activator (2023); Female Developer Innovation Tournament, Champion (2022)", kind: award, text: "" }
   - { id: stour, when: "2023", title: "S:Tour: heritage and artisan tourism", org: "WebDev Adventure, First Prize", kind: award, text: "Led a five-person team; designed the UI and built itinerary and coupon features promoting local heritage and artisans." }

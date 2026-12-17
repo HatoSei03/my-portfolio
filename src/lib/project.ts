@@ -11,7 +11,7 @@ import { u } from './url';
 type Photo = { use: string; w: number; h: number; bytes: number };
 const manifest = photos as unknown as Record<string, Photo>;
 
-export type Step = { label: string; state: 'done' | 'partial' | 'next' | 'none'; note?: string };
+export type Step = { label: string; state: 'done' | 'partial' | 'next' | 'none'; note?: string; word?: string };
 export type Project = {
   id: string; slug: string; kicker: string; title: string; subtitle: string; lede: string; tags: string[];
   facts: [string, string][]; status: Step[]; hero: string; href: string;
@@ -67,12 +67,12 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
     return `<figure class="shot video ${extra}" style="${tilt}"><video controls${f.sound ? '' : ' muted'} playsinline preload="none" width="${p.w}" height="${p.h}" poster="${p.src}" aria-label="${esc(f.alt)}"><source src="${u(`projects/${slug}/${f.video}.mp4`)}" type="video/mp4" /></video><figcaption>${bind(inline(f.caption))}<span class="size">${f.note ? bind(inline(f.note)) + ' ' : ''}(${Math.round((v?.bytes ?? 0) / 1024)} KB)</span></figcaption></figure>`;
   }
   if (f.strip) {
-    // Several photos of one moment: one print with one caption. They sit in a row on wide screens and stack on narrow ones.
+    // Several photos of one moment: one print with one caption. They sit in a row on wide screens and swipe sideways on narrow ones.
     const imgs = (f.strip as { photo: string; alt: string }[]).map((s) => {
       const q = photo(slug, s.photo);
       return `<img src="${q.src}" width="${q.w}" height="${q.h}" alt="${esc(s.alt)}" style="--ar:${(q.w / q.h).toFixed(3)}" loading="lazy" decoding="async" />`;
     }).join('');
-    return `<figure class="shot strip ${extra}" style="${tilt}"><div class="reel">${imgs}</div><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
+    return `<figure class="shot strip ${extra}" style="${tilt}"><div class="reel" role="region" tabindex="0" aria-label="${esc(f.label ?? 'Pictures')}. Scrolls sideways on small screens.">${imgs}</div><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
   }
   const p = photo(slug, f.photo);
   tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
@@ -88,6 +88,8 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
   }
   return `<figure class="shot ${extra}" style="${tilt}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
 }
+
+const SDG: Record<number, string> = { 1: 'No Poverty', 2: 'Zero Hunger', 3: 'Good Health and Well-being', 4: 'Quality Education', 5: 'Gender Equality', 6: 'Clean Water and Sanitation', 7: 'Affordable and Clean Energy', 8: 'Decent Work and Economic Growth', 9: 'Industry, Innovation and Infrastructure', 10: 'Reduced Inequalities', 11: 'Sustainable Cities and Communities', 12: 'Responsible Consumption and Production', 13: 'Climate Action', 14: 'Life Below Water', 15: 'Life on Land', 16: 'Peace, Justice and Strong Institutions', 17: 'Partnerships for the Goals' };
 
 function listItems(lines: string[]): { ordered: boolean; items: string[] } {
   const items: string[] = [];
@@ -119,6 +121,20 @@ function blocks(src: string[], slug: string, figs: Record<string, any>): string 
       const keys = m[1].trim().split(/\s+/);
       out.push(`<div class="gallery" style="--n:${keys.length}">${keys.map((k) => figure(slug, figs, k, 'g')).join('')}</div>`);
       i++; continue;
+    }
+    if ((m = line.match(/^:::sdg\s*$/))) {
+      // Sustainable Development Goals: "- 3: how the project relates". The official icon is shown whole and unaltered.
+      const inner: string[] = []; i++;
+      while (i < src.length && !/^:::\s*$/.test(src[i])) inner.push(src[i++]);
+      i++;
+      const items = listItems(inner.filter((l) => l.trim())).items.map((t) => {
+        const g = t.match(/^(\d{1,2}):\s*(.*)$/);
+        if (!g || !SDG[+g[1]]) throw new Error(`Bad :::sdg line: ${t}`);
+        const n = +g[1]; const q = photo(slug, `sdg-${n}`);
+        return `<li><img src="${q.src}" width="${q.w}" height="${q.h}" alt="Sustainable Development Goal ${n}: ${SDG[n]}" loading="lazy" decoding="async" /><p><strong>Goal ${n}, ${SDG[n]}.</strong> ${bind(inline(g[2]))}</p></li>`;
+      });
+      out.push(`<ul class="sdgs">${items.join('')}</ul>`);
+      continue;
     }
     if ((m = line.match(/^:::(cards|steps|note|refs)\s*$/))) {
       const kind = m[1]; const inner: string[] = []; i++;
