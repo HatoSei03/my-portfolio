@@ -48,6 +48,83 @@
   "use": "avif",
   "w": 720
  },
+ "logit-club": {
+  "bytes": 61682,
+  "h": 562,
+  "p": "logit",
+  "use": "avif",
+  "w": 1000
+ },
+ "logit-demo-poster": {
+  "bytes": 14962,
+  "h": 582,
+  "p": "logit",
+  "use": "webp",
+  "w": 640
+ },
+ "logit-demo-video": {
+  "bytes": 165549,
+  "h": 582,
+  "p": "logit",
+  "use": "mp4",
+  "w": 640
+ },
+ "logit-login": {
+  "bytes": 15596,
+  "h": 610,
+  "p": "logit",
+  "use": "webp",
+  "w": 1100
+ },
+ "logit-logo": {
+  "bytes": 5840,
+  "h": 420,
+  "p": "logit",
+  "use": "webp",
+  "w": 420
+ },
+ "logit-s1": {
+  "bytes": 16228,
+  "h": 510,
+  "p": "logit",
+  "use": "webp",
+  "w": 560
+ },
+ "logit-s2": {
+  "bytes": 12762,
+  "h": 510,
+  "p": "logit",
+  "use": "webp",
+  "w": 560
+ },
+ "logit-s3": {
+  "bytes": 9732,
+  "h": 510,
+  "p": "logit",
+  "use": "webp",
+  "w": 560
+ },
+ "logit-s4": {
+  "bytes": 9698,
+  "h": 510,
+  "p": "logit",
+  "use": "webp",
+  "w": 560
+ },
+ "logit-s5": {
+  "bytes": 8454,
+  "h": 510,
+  "p": "logit",
+  "use": "webp",
+  "w": 560
+ },
+ "logit-s6": {
+  "bytes": 8134,
+  "h": 510,
+  "p": "logit",
+  "use": "webp",
+  "w": 560
+ },
  "miva-globe": {
   "bytes": 33173,
   "h": 560,
@@ -194,6 +271,20 @@
   "p": "hailin",
   "use": "webp",
   "w": 720
+ },
+ "sdg-11": {
+  "bytes": 5934,
+  "h": 112,
+  "p": "logit",
+  "use": "webp",
+  "w": 112
+ },
+ "sdg-3": {
+  "bytes": 6554,
+  "h": 112,
+  "p": "logit",
+  "use": "webp",
+  "w": 112
  },
  "state-machine": {
   "bytes": 35322,

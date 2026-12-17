@@ -125,8 +125,17 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 .shot.lg { width: min(100%, calc(var(--ar) * 30rem)); }
 /* several photos of one moment under one caption: stacked on narrow screens, in a row on wide ones */
 .shot.strip { width: min(100%, 46rem); }
-.shot.strip .reel { display: flex; flex-direction: column; gap: .35rem; }
-@media (min-width: 44rem) { .shot.strip .reel { flex-direction: row; } .shot.strip .reel img { flex: var(--ar) 1 0; min-width: 0; width: auto; } }
+.shot.strip .reel { display: flex; gap: .35rem; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 4px; -webkit-overflow-scrolling: touch; }
+.shot.strip .reel:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.shot.strip .reel img { flex: 0 0 78%; width: 78%; scroll-snap-align: center; }
+@media (min-width: 44rem) { .shot.strip .reel { overflow: visible; } .shot.strip .reel img { flex: var(--ar) 1 0; min-width: 0; width: auto; } }
+/* the Sustainable Development Goals: the official icon is shown whole and unaltered (square, no crop, no shadow) */
+.pbody ul.sdgs { list-style: none; padding: 0; margin: 1.2rem 0 1.4rem; max-width: none; display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+.pbody ul.sdgs li { display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: 1rem; align-items: center; margin: 0; padding: .75rem; background: var(--paper); border: 2px solid var(--earth-deep); border-radius: 18px 14px 20px 12px; }
+.pbody ul.sdgs li strong { display: block; font-family: var(--font-hand); font-weight: 400; font-size: 1.3rem; line-height: 1.2; color: var(--forest); margin-bottom: .2rem; }
+.pbody ul.sdgs img { display: block; width: 6.25rem; height: auto; }
+.pbody ul.sdgs p { margin: 0; font-size: .98rem; line-height: 1.45; }
+@media (max-width: 30rem) { .pbody ul.sdgs li { grid-template-columns: 4.75rem minmax(0, 1fr); gap: .8rem; } .pbody ul.sdgs img { width: 4.75rem; } }
 .nw { white-space: nowrap; }
 .gallery { display: flex; flex-wrap: wrap; gap: 1.4rem 1rem; justify-content: center; align-items: flex-start; margin: 1.6rem 0; }
 .gallery .shot { margin: 0; flex: 0 1 min(100%, calc(var(--ar) * 22rem)); width: auto; }

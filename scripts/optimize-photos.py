@@ -6,6 +6,7 @@ Run: python3 -I scripts/optimize-photos.py [project ...]     (default: every pro
 - AVIF or WebP, whichever is smaller; widths are about 2x the largest display size
 - diagrams and posters keep their text crisp (lossless WebP) and are never upscaled
 - the video is re-encoded once (H.264, faststart) and served only when the reader presses play
+- a project can also list stills and a silent clip of a video that is not in the repository (video_src), and the UN SDG icons (sdg)
 - src/data/photo-manifest.json is merged: only the entries of the projects named on the command line are replaced
 Sources are never modified or deployed. Anything the owner does not want public can be painted over in the copy with a `paint` entry in the project's config (none is used now).
 """
@@ -16,7 +17,7 @@ import sys
 import zipfile
 from io import BytesIO
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 
 MANIFEST = "src/data/photo-manifest.json"
 
@@ -63,6 +64,34 @@ PROJECTS = {
         "full": [("miva-poster-full", "Poster Design.png", 1125, 88)],
         "video": {"src": "Miva_outro.mp4", "name": "miva-outro", "poster": "miva-outro-poster", "poster_at": 9, "crf": 30, "scale": 960, "audio": "64k"},
     },
+    "logit": {
+        "src": "projects/LOGiT/visualization",
+        "photos": [
+            ("logit-logo", "LOGit.png", 420, 84, "RGBA"),
+            ("logit-club", "Take photo with GDSC-HCMUS.jpg", 1000, 74, "RGB"),
+        ],
+        # white background of a flat logo -> transparent, so it sits on the page paper
+        "cut": ["LOGit.png"],
+        # The UN SDG icons, resized only (lossless, square, whole icon, never upscaled). The first file that exists is used:
+        # the official download (E-WEB-Goal-NN.png, from the UN communications material page), else the 112 px copy from the owner's pitch deck.
+        "sdg": {
+            "sdg-3": ["projects/LOGiT/sdg/E-WEB-Goal-03.png", "projects/LOGiT/sdg/deck-goal-03.png"],
+            "sdg-11": ["projects/LOGiT/sdg/E-WEB-Goal-11.png", "projects/LOGiT/sdg/deck-goal-11.png"],
+        },
+        # Stills of the owner's demo video (4K, not in the repository: 200 MB). crop = x, y, w, h in source pixels.
+        "video_src": "projects/LOGiT/refs/finaloffinal.mp4",
+        "frames": [
+            ("logit-login", 40.0, (220, 20, 3540, 1964), 1100, 78),
+            ("logit-s1", 50.0, (840, 20, 2160, 1964), 560, 74),
+            ("logit-s2", 57.5, (840, 20, 2160, 1964), 560, 74),
+            ("logit-s3", 82.5, (840, 20, 2160, 1964), 560, 74),
+            ("logit-s4", 95.0, (840, 20, 2160, 1964), 560, 74),
+            ("logit-s5", 102.5, (840, 20, 2160, 1964), 560, 74),
+            ("logit-s6", 112.5, (840, 20, 2160, 1964), 560, 74),
+        ],
+        # a silent excerpt of the two phones, served only when the reader presses play
+        "clip": {"name": "logit-demo", "poster": "logit-demo-poster", "start": 57, "length": 24, "crop": (840, 20, 2160, 1964), "width": 640, "fps": 15, "crf": 32, "poster_at": 58},
+    },
 }
 
 
@@ -96,6 +125,9 @@ def opener(cfg):
         if f.startswith("pptx:"):
             return Image.open(BytesIO(deck.read(f[5:])))
         im = Image.open(os.path.join(cfg["src"], f))
+        if f in cfg.get("cut", []):
+            im = im.convert("RGBA")
+            ImageDraw.floodfill(im, (0, 0), (255, 255, 255, 0), thresh=40)
         for box, colour in cfg.get("paint", {}).get(f, []):
             im = im.convert("RGB")
             im.paste(colour, box)
@@ -119,6 +151,36 @@ def run(project, cfg, report):
         save(im, out, name, q, report, project)
     for name, (f, bg) in cfg.get("diagrams", {}).items():
         save_diagram(ImageOps.exif_transpose(open_src(f)), out, name, bg, report, project)
+    for name, files in cfg.get("sdg", {}).items():
+        f = next((x for x in files if os.path.exists(x)), None)
+        if not f:
+            print(f"skipped {name}: none of {files} found")
+            continue
+        print(f"{name}: from {f}")
+        im = Image.open(f).convert("RGBA")
+        if im.width > 320:
+            im = im.resize((320, round(im.height * 320 / im.width)), Image.LANCZOS)
+        p = os.path.join(out, name + ".webp")
+        im.save(p, "WEBP", lossless=True, method=6)
+        report[name] = {"p": project, "use": "webp", "w": im.width, "h": im.height, "bytes": os.path.getsize(p)}
+    vsrc = cfg.get("video_src")
+    if vsrc and os.path.exists(vsrc):
+        for name, at, (cx, cy, cw, ch), w, q in cfg.get("frames", []):
+            png = f"/tmp/{name}.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", vsrc, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={w}:-2", png], check=True)
+            save(Image.open(png).convert("RGB"), out, name, q, report, project)
+        c = cfg.get("clip")
+        if c:
+            cx, cy, cw, ch = c["crop"]
+            dst = os.path.join(out, c["name"] + ".mp4")
+            vf = f"crop={cw}:{ch}:{cx}:{cy},scale={c['width']}:-2,fps={c['fps']}"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["start"]), "-t", str(c["length"]), "-i", vsrc, "-an", "-vf", vf, "-c:v", "libx264", "-crf", str(c["crf"]), "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", dst], check=True)
+            poster = f"/tmp/{c['poster']}.png"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["poster_at"]), "-i", vsrc, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={c['width']}:-2", poster], check=True)
+            save(Image.open(poster).convert("RGB"), out, c["poster"], 74, report, project)
+            report[c["name"] + "-video"] = {"p": project, "use": "mp4", "bytes": os.path.getsize(dst), "w": c["width"], "h": round(c["width"] * ch / cw)}
+    elif vsrc:
+        print(f"skipped the video stills: {vsrc} not found")
     v = cfg.get("video")
     if v:
         mp4 = os.path.join(cfg["src"], v["src"])
