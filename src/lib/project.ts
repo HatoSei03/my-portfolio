@@ -11,7 +11,7 @@ import { u } from './url';
 type Photo = { use: string; w: number; h: number; bytes: number };
 const manifest = photos as unknown as Record<string, Photo>;
 
-export type Step = { label: string; state: 'done' | 'partial' | 'next'; note?: string };
+export type Step = { label: string; state: 'done' | 'partial' | 'next' | 'none'; note?: string };
 export type Project = {
   id: string; slug: string; kicker: string; title: string; subtitle: string; lede: string; tags: string[];
   facts: [string, string][]; status: Step[]; hero: string; href: string;
@@ -57,12 +57,14 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
   if (f.wide) extra += ' wide';
   if (f.size === 'lg') extra += ' lg';
   if (f.layout === 'side') extra += ' side';
+  if (f.size === 'xl') extra += ' xl';
+  if (f.transparent) extra += ' t';
   let tilt = `--tilt:${f.tilt ?? 0}deg`;
   if (f.video) {
     const p = photo(slug, f.poster);
     tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
     const v = manifest[`${f.video}-model-video`] ?? manifest[`${f.video}-video`];
-    return `<figure class="shot video ${extra}" style="${tilt}"><video controls muted playsinline preload="none" width="${p.w}" height="${p.h}" poster="${p.src}" aria-label="${esc(f.alt)}"><source src="${u(`projects/${slug}/${f.video}.mp4`)}" type="video/mp4" /></video><figcaption>${bind(inline(f.caption))}<span class="size">${f.note ? bind(inline(f.note)) + ' ' : ''}(${Math.round((v?.bytes ?? 0) / 1024)} KB)</span></figcaption></figure>`;
+    return `<figure class="shot video ${extra}" style="${tilt}"><video controls${f.sound ? '' : ' muted'} playsinline preload="none" width="${p.w}" height="${p.h}" poster="${p.src}" aria-label="${esc(f.alt)}"><source src="${u(`projects/${slug}/${f.video}.mp4`)}" type="video/mp4" /></video><figcaption>${bind(inline(f.caption))}<span class="size">${f.note ? bind(inline(f.note)) + ' ' : ''}(${Math.round((v?.bytes ?? 0) / 1024)} KB)</span></figcaption></figure>`;
   }
   const p = photo(slug, f.photo);
   tilt += `;--ar:${(p.w / p.h).toFixed(3)}`;
@@ -70,6 +72,11 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
     // A diagram too detailed for a narrow column: it pans sideways on small screens and opens at full size in a new tab.
     const kb = Math.round((manifest[f.photo]?.bytes ?? 0) / 1024);
     return `<figure class="shot diagram ${extra}" style="${tilt}"><div class="pan" role="region" tabindex="0" aria-label="${esc(f.label ?? 'Diagram')}. Scrolls sideways on small screens."><a href="${p.src}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /></a></div><figcaption>${bind(inline(f.caption))}<span class="size"><span class="swipe">Swipe sideways to move around. </span><a href="${p.src}" target="_blank" rel="noopener">Open the diagram at full size (new tab, ${kb} KB)</a></span></figcaption></figure>`;
+  }
+  if (f.open) {
+    // a picture with small print (a poster): a larger copy opens in a new tab, and only when asked for
+    const big = photo(slug, f.open); const kb = Math.round((manifest[f.open]?.bytes ?? 0) / 1024);
+    return `<figure class="shot ${extra}" style="${tilt}"><a href="${big.src}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" class="zoomlink"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /></a><figcaption>${bind(inline(f.caption))}<span class="size"><a href="${big.src}" target="_blank" rel="noopener">${esc(f.openLabel ?? 'Open at full size')} (new tab, ${kb} KB)</a></span></figcaption></figure>`;
   }
   return `<figure class="shot ${extra}" style="${tilt}"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /><figcaption>${bind(inline(f.caption))}</figcaption></figure>`;
 }

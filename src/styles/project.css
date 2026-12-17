@@ -34,8 +34,8 @@
 .st-done .dot { background: var(--forest); }
 .st-done .dot::after { content: ""; position: absolute; left: .34rem; top: .1rem; width: .36rem; height: .66rem; border: solid var(--cream); border-width: 0 2px 2px 0; transform: rotate(40deg); }
 .st-partial .dot { background: linear-gradient(90deg, var(--forest) 50%, var(--paper) 50%); }
-.st-next .dot { border-style: dashed; border-color: var(--earth); }
-.st-next .sl { color: var(--earth); }
+.st-next .dot, .st-none .dot { border-style: dashed; border-color: var(--earth); }
+.st-next .sl, .st-none .sl { color: var(--earth); }
 .st:not(:last-child)::before { content: ""; position: absolute; left: .82rem; top: 1.5rem; bottom: .15rem; border-left: 2px dashed var(--earth); }
 @media (min-width: 44rem) {
   .status { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 .5rem; }
@@ -119,6 +119,9 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 .shot.side figcaption { text-align: left; padding: .2rem .5rem .2rem .2rem; }
 @media (max-width: 30rem) { .shot.side { grid-template-columns: 1fr; width: min(100%, calc(var(--ar) * 19rem)); padding-bottom: 0; } .shot.side figcaption { text-align: center; padding: .45rem .3rem .55rem; } }
 .shot figcaption .size a { color: inherit; text-underline-offset: .2em; }
+.shot.t img { background: transparent; }
+.shot.xl { width: min(100%, calc(var(--ar) * 44rem)); }
+.shot a.zoomlink { display: block; cursor: zoom-in; }
 .shot.lg { width: min(100%, calc(var(--ar) * 30rem)); }
 .nw { white-space: nowrap; }
 .gallery { display: flex; flex-wrap: wrap; gap: 1.4rem 1rem; justify-content: center; align-items: flex-start; margin: 1.6rem 0; }

@@ -55,7 +55,7 @@
 
 /* the author walks in along the ground */
 .ex .ground { position: relative; }
-.ex .ground img.walker.rv { position: absolute; z-index: 2; left: 14%; bottom: 52%; width: clamp(3.6rem, 10vw, 6.5rem); height: auto; transition-duration: 1.8s, 1.8s; }
+.ex .ground img.walker.rv { position: absolute; z-index: 2; left: 16.8%; bottom: 52%; width: clamp(3.6rem, 10vw, 6.5rem); height: auto; transition-duration: 1.8s, 1.8s; }
 html.js:not([data-motion="off"]) .ex .ground img.walker.rv:not(.in) { transform: translateX(-10vw); }
 
 /* seed vault heading with the author by the shelf */
@@ -94,15 +94,15 @@ html[data-motion="off"] .ex .bot .sleep { display: block; }
 .ex .trunk .grid > .trunkcol.trunkcol { position: absolute; grid-area: auto; top: calc(1.5vw - 9.5vw - 1.5rem); bottom: -15.5vw; left: 0; width: 3.5rem; min-height: 0; margin: 0; z-index: 0; }
 .ex .trunk .grid > :not(.trunkcol) { position: relative; z-index: 2; }
 @media (min-width: 52rem) {
-  /* ends just below where the flare turns opaque (flare top + 28% of its height), fading out over its last 3.5rem; both measured from the grid bottom. The flare's grass sits in the green band of the ground art (bottom 42% of the ground, 4.19vw higher than the old 22%), so the column ends 4.19vw higher too */
-  .ex .trunk .grid > .trunkcol.trunkcol { left: 50%; width: 17rem; translate: -50% 0; bottom: calc(9.43rem - 12.19vw); -webkit-mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); }
+  /* ends just below where the flare turns opaque (flare top + 28% of its height), fading out over its last 3.5rem; both measured from the grid bottom. The flare's grass sits in the green band of the ground art (bottom 46% of the ground, 5.03vw higher than the old 22%), so the column ends 5.03vw higher too */
+  .ex .trunk .grid > .trunkcol.trunkcol { left: 50%; width: 17rem; translate: -50% 0; bottom: calc(9.43rem - 11.35vw); -webkit-mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); mask-image: linear-gradient(#000 calc(100% - 3.5rem), transparent); }
 }
 .ex #h-trunk { -webkit-text-stroke: .2em #fbf6e8; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 .04em .18em rgba(251, 246, 232, .9); }
 /* padding, not margin: a bottom margin would collapse out of the canopy and leave a bare band under it */
 .ex figure.city.city { padding-bottom: 3rem; }
 .ex .ground > img.flare.flare { display: none; }
 @media (min-width: 52rem) {
-  .ex .ground > img.flare.flare { display: block; position: absolute; left: 50%; bottom: 42%; width: 45rem; max-width: none; height: auto; translate: -50% 0; z-index: 1; -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); pointer-events: none; }
+  .ex .ground > img.flare.flare { display: block; position: absolute; left: 50%; bottom: 46%; width: 45rem; max-width: none; height: auto; translate: -50% 0; z-index: 1; -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); pointer-events: none; }
 }
 
 /* the whole tree follows the weather (hero buttons or the Weather button). Tints are flat layers whose opacity changes; nothing loops. */

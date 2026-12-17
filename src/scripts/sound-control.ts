@@ -26,6 +26,8 @@ let engine: Engine | null = null;
 let booting: Promise<Engine> | null = null;
 let armed = false;
 let inited = false;
+let ducked = false; // the music has stepped aside for a video that has sound
+let duckTimer = 0;
 
 const q = <T extends Element>(s: string) => Array.from(document.querySelectorAll<T>(s));
 
@@ -91,6 +93,7 @@ async function turnOn(by: 'user' | 'restore') {
 }
 
 async function turnOff() {
+  ducked = false; clearInterval(duckTimer);
   st.on = false; save(); disarm(); render('Sound off');
   await engine?.stop();
   document.dispatchEvent(new CustomEvent('soundchange', { detail: { on: false, by: 'user' } }));
@@ -144,6 +147,15 @@ export function initSound() {
     else if (st.on) void turnOn('restore');
     else void engine?.stop().then(() => render());
   });
+  // a video with sound that the reader starts: the music steps aside while it plays and returns when it stops.
+  // While ducked, a slow check also catches a video that was removed (the drawer closed) without a pause event.
+  const audible = () => q<HTMLVideoElement>('video').some((v) => !v.paused && !v.ended && !v.muted && v.volume > 0);
+  const duck = () => {
+    const a = audible();
+    if (a && !ducked && st.on && engine?.running) { ducked = true; engine.fadeOut(0.4); duckTimer = window.setInterval(duck, 500); }
+    else if (!a && ducked) { ducked = false; clearInterval(duckTimer); engine?.fadeIn(1); }
+  };
+  ['play', 'pause', 'ended', 'volumechange'].forEach((n) => document.addEventListener(n, (e) => { if ((e.target as Element).tagName === 'VIDEO') duck(); }, true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) engine?.pause(); else { void engine?.resume(); render(); } });
   let test = location.search.includes('soundtest');
   try { test = test || !!sessionStorage.getItem('soundtest'); } catch { /* no storage */ }

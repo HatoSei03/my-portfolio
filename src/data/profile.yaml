@@ -53,12 +53,12 @@ highlights:
     when: Sep – Dec 2025
     role: Project Lead, three-person team
     summary: >-
-      An embodied AI agent that speaks for Cat Tien National Park in collective environmental decisions.
+      A speculative AI character that speaks for Cát Tiên National Park when people decide about it. One of four
+      finalists, and the only team from outside Australia. Miva is a design provocation, not a working system.
     points:
-      - Led the team; defined the agent's character, functions and interaction scenarios.
-      - Conducted user research and speculative design with teammates; presented the concept through a poster and video.
-    tags: [ai, pd, sustain, empathy]
-    todo: Co-design details (who took part, what changed) to be added by the author.
+      - Led a team of three; designed the character Miva by hand and wrote the scenario of Miva at the decision table.
+      - Did desk research and speculative design (no user research); presented the concept through a poster, a video and a pitch at OzCHI in Sydney.
+    tags: [ai, sustain, empathy]
   - id: soict
     title: Text-driven 3D interior scene generation
     org: SOICT 2025, Springer (B.Sc. thesis, HCMUS)
@@ -74,7 +74,7 @@ highlights:
 
 participatory:
   - "Taijiang (NCKU): three formative interviews (two residents and a park officer who is also a boat captain) and a field observation form shaped the agent. They informed the design but did not co-design it. Next step: bring the consequence cards and scores back to them for review."
-  - Miva (OzCHI 2025): user research and speculative design with teammates, then a poster and video to carry the concept.
+  - "Miva (OzCHI 2025): desk research and speculative design with teammates. No community took part: we designed for Cát Tiên without asking its people, which is why I began the next project with fieldwork in Taijiang."
 participatory_todo: A concrete co-design account (participants, what they changed) will be added by the author.
 
 publications:
@@ -98,7 +98,7 @@ skills:
 roots:
   - { id: ncku, when: "May – Jun 2026", title: "Hai-Lin: a VR agent that speaks for a wetland", org: "TEEP research internship, NCKU Visual Cognition and Modeling Lab", kind: project, text: "A VR study that compares an agent speaking for a Taiwanese wetland with a text dashboard. Prototype built, partly piloted, no results yet." }
   - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
-  - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "Embodied AI agent speaking for Cat Tien National Park; user research and speculative design; poster and video." }
+  - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "A speculative AI character that speaks for Cát Tiên National Park; desk research and speculative design; poster, video and pitch." }
   - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation. PSNR +1.01 dB, SSIM +0.0193, processing time -35%." }
   - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
   - { id: juju, when: "2024", title: "JUJU: AI travel companion for sustainable tourism in Jeju", org: "Global AI Week Hackathon, finalist (top 15)", kind: award, text: "Led a four-person team; built the AI features (personalised itineraries, LLM assistant, Korean-to-English photo translation) in a Flutter/Firebase app." }
@@ -114,7 +114,7 @@ network:
   nodes:
     - { id: me, label: Thao, short: Thao, kind: me, x: 400, y: 270, lenses: [xr, ai, pd, sustain, empathy] }
     - { id: ncku, label: Hai-Lin VR study (NCKU), short: Hai-Lin VR study, kind: project, x: 630, y: 130, lenses: [xr, empathy, sustain] }
-    - { id: miva, label: Miva (OzCHI 2025), short: Miva, kind: project, x: 170, y: 130, lenses: [ai, pd, sustain, empathy] }
+    - { id: miva, label: Miva (OzCHI 2025), short: Miva, kind: project, x: 170, y: 130, lenses: [ai, sustain, empathy] }
     - { id: soict, label: SOICT 2025 paper, short: SOICT paper, kind: paper, x: 640, y: 400, lenses: [ai] }
     - { id: yang, label: Prof. Cheng-Ta Yang, short: Prof. Yang, kind: person, x: 730, y: 260, lenses: [xr, empathy] }
     - { id: ly, label: Assoc. Prof. Quoc-Ngoc Ly, short: Prof. Ly, kind: person, x: 520, y: 490, lenses: [ai] }

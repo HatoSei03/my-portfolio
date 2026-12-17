@@ -77,12 +77,6 @@ figures:
     caption: "With my supervisor, Distinguished Prof. Cheng-Ta Yang, at the 2026 APPA Summit & Conference."
     layout: side
     tilt: -1.2
-  certificate:
-    photo: certificate
-    wide: true
-    alt: "Certificate of Completion issued on 22 June 2026 by the Visual Cognition Modeling Lab (VCM Lab) at National Cheng Kung University. It certifies that Ngoc-Thao Le completed the Taiwan Experience Education Program (TEEP) at the VCM Lab, from 1 May to 30 June 2026. It is signed by Cheng-Ta Yang, Distinguished Professor, Department of Psychology."
-    caption: "My TEEP certificate of completion, issued on 22 June 2026 and signed by Distinguished Prof. Cheng-Ta Yang."
-    tilt: 0.5
   state-machine:
     photo: state-machine
     zoom: true
@@ -244,10 +238,6 @@ I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Explori
 @gallery appa-roundtable appa-group
 
 @fig appa-prof
-
-I completed the programme at the Visual Cognition and Modeling Lab from 1 May to 30 June 2026.
-
-@fig certificate
 
 ## Links to the themes of this portfolio
 

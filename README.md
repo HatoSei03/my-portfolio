@@ -14,7 +14,7 @@ scripts/lighthouse.sh   # Lighthouse per page -> src/data/lighthouse.json
 ```
 
 Content lives in `src/data/profile.yaml`. Items marked `todo` render as visible "Draft" notes.
-Each full case study is one Markdown file in `src/projects/` (see `hailin.md` for the allowed syntax). It becomes the Explorer drawer, the page `/projects/<slug>/` and the text-only notes in Low-carbon. To add one: copy the file, set `id` to the matching id in `profile.yaml`, put the photos in a folder, add them to `scripts/optimize-photos.py` and run `python3 -I scripts/optimize-photos.py <photo-folder>`. Photo originals stay out of the deployed site.
+Each full case study is one Markdown file in `src/projects/` (see `hailin.md` for the allowed syntax). It becomes the Explorer drawer, the page `/projects/<slug>/` and the text-only notes in Low-carbon. To add one: copy the file, set `id` to the matching id in `profile.yaml`, put the photos in `projects/<Name>/visualization`, add a block for the project in `PROJECTS` in `scripts/optimize-photos.py` and run `python3 -I scripts/optimize-photos.py <project>` (the manifest is merged, so other projects are not touched). Photo originals stay out of the deployed site.
 Deploy: Vercel (Hobby, free; framework preset Astro, no env vars needed: `VERCEL` makes the base path `/`). The old GitHub Pages workflow was removed because Pages is not used.
 Illustrations are AI-generated (Nano Banana 3, prompts by the author) and disclosed on the Design notes page.
 

@@ -2,72 +2,203 @@
  "appa-group": {
   "bytes": 46040,
   "h": 675,
+  "p": "hailin",
   "use": "webp",
   "w": 900
  },
  "appa-prof": {
   "bytes": 51262,
   "h": 949,
+  "p": "hailin",
   "use": "webp",
   "w": 720
  },
  "appa-roundtable": {
   "bytes": 56868,
   "h": 619,
+  "p": "hailin",
   "use": "webp",
   "w": 1100
- },
- "certificate": {
-  "bytes": 53180,
-  "h": 990,
-  "use": "avif",
-  "w": 1400
  },
  "hailin": {
   "bytes": 22976,
   "h": 600,
+  "p": "hailin",
   "use": "webp",
   "w": 620
  },
  "hailin-model-video": {
   "bytes": 498929,
   "h": 1024,
+  "p": "hailin",
   "use": "mp4",
   "w": 576
  },
  "hailin-poster": {
   "bytes": 8968,
   "h": 1024,
+  "p": "hailin",
   "use": "webp",
   "w": 576
  },
  "lab": {
   "bytes": 52025,
   "h": 960,
+  "p": "hailin",
   "use": "avif",
   "w": 720
+ },
+ "miva-globe": {
+  "bytes": 33173,
+  "h": 560,
+  "p": "miva",
+  "use": "avif",
+  "w": 560
+ },
+ "miva-half": {
+  "bytes": 46123,
+  "h": 815,
+  "p": "miva",
+  "use": "avif",
+  "w": 760
+ },
+ "miva-hero": {
+  "bytes": 11390,
+  "h": 484,
+  "p": "miva",
+  "use": "avif",
+  "w": 480
+ },
+ "miva-outro-poster": {
+  "bytes": 53092,
+  "h": 720,
+  "p": "miva",
+  "use": "webp",
+  "w": 1280
+ },
+ "miva-outro-video": {
+  "bytes": 1285559,
+  "h": 540,
+  "p": "miva",
+  "use": "mp4",
+  "w": 960
+ },
+ "miva-pitch-1": {
+  "bytes": 27026,
+  "h": 506,
+  "p": "miva",
+  "use": "webp",
+  "w": 900
+ },
+ "miva-pitch-2": {
+  "bytes": 23678,
+  "h": 506,
+  "p": "miva",
+  "use": "webp",
+  "w": 900
+ },
+ "miva-pitch-3": {
+  "bytes": 17668,
+  "h": 506,
+  "p": "miva",
+  "use": "webp",
+  "w": 900
+ },
+ "miva-poster": {
+  "bytes": 108676,
+  "h": 1244,
+  "p": "miva",
+  "use": "avif",
+  "w": 700
+ },
+ "miva-poster-full": {
+  "bytes": 197628,
+  "h": 2000,
+  "p": "miva",
+  "use": "avif",
+  "w": 1125
+ },
+ "miva-story-1": {
+  "bytes": 62948,
+  "h": 504,
+  "p": "miva",
+  "use": "avif",
+  "w": 900
+ },
+ "miva-story-2": {
+  "bytes": 27096,
+  "h": 505,
+  "p": "miva",
+  "use": "webp",
+  "w": 900
+ },
+ "miva-story-3": {
+  "bytes": 25706,
+  "h": 503,
+  "p": "miva",
+  "use": "avif",
+  "w": 900
+ },
+ "miva-story-4": {
+  "bytes": 27822,
+  "h": 506,
+  "p": "miva",
+  "use": "webp",
+  "w": 900
+ },
+ "miva-team": {
+  "bytes": 65556,
+  "h": 1067,
+  "p": "miva",
+  "use": "avif",
+  "w": 800
+ },
+ "miva-team-poster": {
+  "bytes": 77012,
+  "h": 1351,
+  "p": "miva",
+  "use": "webp",
+  "w": 760
+ },
+ "miva-teams": {
+  "bytes": 39228,
+  "h": 801,
+  "p": "miva",
+  "use": "webp",
+  "w": 800
+ },
+ "miva-usyd": {
+  "bytes": 103786,
+  "h": 1244,
+  "p": "miva",
+  "use": "avif",
+  "w": 700
  },
  "moodboard": {
   "bytes": 141400,
   "h": 788,
+  "p": "hailin",
   "use": "avif",
   "w": 1400
  },
  "presentation": {
   "bytes": 42372,
   "h": 720,
+  "p": "hailin",
   "use": "webp",
   "w": 960
  },
  "rigging": {
   "bytes": 41838,
   "h": 838,
+  "p": "hailin",
   "use": "webp",
   "w": 720
  },
  "state-machine": {
   "bytes": 35322,
   "h": 794,
+  "p": "hailin",
   "use": "webp",
   "w": 1920
  }

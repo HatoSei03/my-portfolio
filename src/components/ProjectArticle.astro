@@ -13,7 +13,7 @@ const prep = (html: string) => (text ? html.replace(/<div class="gallery"[\s\S]*
   .replace(/<(\/?)h3/g, `<$1h${level + 2}`);
 const hero = p.figures[p.hero];
 const heroPhoto = hero && !text ? photo(p.slug, hero.photo) : null;
-const stateWord = { done: 'Done', partial: 'Partly', next: 'Next' } as const;
+const stateWord = { done: 'Done', partial: 'Partly', next: 'Next', none: 'Not built' } as const;
 const id = (s: string) => `${p.slug}-${s}`;
 ---
 <article class="project" id={id('project')} aria-labelledby={id('title')} data-slug={p.slug}>
@@ -26,7 +26,7 @@ const id = (s: string) => `${p.slug}-${s}`;
       <p class="ptags enter" style="--i:4">{p.tags.map((t) => <span class="tag">{lens[t]}</span>)}</p>
     </div>
     {heroPhoto && (
-      <figure class="shot hero enter" style={`--tilt:${hero.tilt ?? 0}deg;--ar:${(heroPhoto.w / heroPhoto.h).toFixed(3)};--i:2`}>
+      <figure class={`shot hero enter${hero.transparent ? ' t' : ''}`} style={`--tilt:${hero.tilt ?? 0}deg;--ar:${(heroPhoto.w / heroPhoto.h).toFixed(3)};--i:2`}>
         <img src={heroPhoto.src} width={heroPhoto.w} height={heroPhoto.h} alt={hero.alt} decoding="async" fetchpriority="high" />
         <figcaption set:html={bind(hero.caption)} />
       </figure>
