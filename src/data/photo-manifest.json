@@ -48,6 +48,20 @@
   "use": "avif",
   "w": 720
  },
+ "logit-both-poster": {
+  "bytes": 18776,
+  "h": 728,
+  "p": "logit",
+  "use": "webp",
+  "w": 800
+ },
+ "logit-both-video": {
+  "bytes": 259312,
+  "h": 727,
+  "p": "logit",
+  "use": "mp4",
+  "w": 800
+ },
  "logit-club": {
   "bytes": 61682,
   "h": 562,
@@ -55,19 +69,19 @@
   "use": "avif",
   "w": 1000
  },
- "logit-demo-poster": {
-  "bytes": 14962,
-  "h": 582,
+ "logit-doctor-poster": {
+  "bytes": 18886,
+  "h": 728,
   "p": "logit",
   "use": "webp",
-  "w": 640
+  "w": 800
  },
- "logit-demo-video": {
-  "bytes": 165549,
-  "h": 582,
+ "logit-doctor-video": {
+  "bytes": 125012,
+  "h": 727,
   "p": "logit",
   "use": "mp4",
-  "w": 640
+  "w": 800
  },
  "logit-login": {
   "bytes": 15596,
@@ -83,47 +97,19 @@
   "use": "webp",
   "w": 420
  },
- "logit-s1": {
-  "bytes": 16228,
-  "h": 510,
+ "logit-patient-poster": {
+  "bytes": 23712,
+  "h": 728,
   "p": "logit",
   "use": "webp",
-  "w": 560
+  "w": 800
  },
- "logit-s2": {
-  "bytes": 12762,
-  "h": 510,
+ "logit-patient-video": {
+  "bytes": 244929,
+  "h": 727,
   "p": "logit",
-  "use": "webp",
-  "w": 560
- },
- "logit-s3": {
-  "bytes": 9732,
-  "h": 510,
-  "p": "logit",
-  "use": "webp",
-  "w": 560
- },
- "logit-s4": {
-  "bytes": 9698,
-  "h": 510,
-  "p": "logit",
-  "use": "webp",
-  "w": 560
- },
- "logit-s5": {
-  "bytes": 8454,
-  "h": 510,
-  "p": "logit",
-  "use": "webp",
-  "w": 560
- },
- "logit-s6": {
-  "bytes": 8134,
-  "h": 510,
-  "p": "logit",
-  "use": "webp",
-  "w": 560
+  "use": "mp4",
+  "w": 800
  },
  "miva-globe": {
   "bytes": 33173,

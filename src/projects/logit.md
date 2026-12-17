@@ -39,35 +39,30 @@ figures:
     alt: "The login screens of the two apps side by side. A yellow arrow points to the patient app on the left, and another points to the doctor app on the right."
     caption: "One app, two kinds of users: the patient sign-in on the left, the doctor sign-in on the right."
     tilt: -0.5
-  screens-1:
-    label: "Screens from the demo video, first set"
-    strip:
-      - photo: logit-s1
-        alt: "Two phones side by side. The left one shows a health blog with bookmarked and recommended articles about kidney disease. The right one shows a health diary with a list of current treatments."
-      - photo: logit-s2
-        alt: "Two phones side by side. A dialog on the left phone scans a QR code or takes a typed code. The right phone shows a QR code under the title Connect with patient."
-      - photo: logit-s3
-        alt: "Two phones side by side. The left one shows a full body figure on which a symptom can be marked, with buttons for the front, back, left and right views. The right one shows an empty list of notifications."
-    caption: "Screens from our demo video, with the patient app and the doctor app side by side: health articles and a diary, connecting by QR code, and marking a symptom on a body figure."
-    tilt: 0.5
-  screens-2:
-    label: "Screens from the demo video, second set"
-    strip:
-      - photo: logit-s4
-        alt: "Two phones side by side. The left one shows a list of notifications, including a message and an appointment request. The right one shows an in-app chat about making an appointment."
-      - photo: logit-s5
-        alt: "Two phones side by side. A dialog on the left phone books an appointment with a date and a time. The right one shows the chat."
-      - photo: logit-s6
-        alt: "Two phones side by side. The left one confirms that an appointment was requested and that the patient will be notified when the doctor confirms. The right one shows a reminder screen with a week of dates and an appointment."
-    caption: "Staying in touch: notifications and messages, booking an appointment, and reminders."
-    tilt: -0.5
-  demo:
-    video: logit-demo
-    poster: logit-demo-poster
-    alt: "A silent excerpt of the demo video. Two phones run the patient app and the doctor app side by side. They connect by QR code, and a treatment, a diagnosis and a medical record are created."
-    caption: "A 24-second excerpt of our two-minute demo video: connecting by QR code, then creating a treatment, a diagnosis and a record."
-    note: "No sound. It starts only when you press play."
+  demo-patient:
+    video: logit-patient
+    poster: logit-patient-poster
+    size: lg
+    alt: "A silent excerpt of the demo with two phones side by side. A health blog with articles, a body figure on which a symptom is logged, and a reminder screen."
+    caption: "The patient side in our demo: health articles, logging a symptom on a body figure, and reminders."
+    note: "20 seconds, no sound. It starts only when you press play."
     tilt: 0.6
+  demo-doctor:
+    video: logit-doctor
+    poster: logit-doctor-poster
+    size: lg
+    alt: "A silent excerpt of the demo with two phones side by side. A doctor creates a diagnosis and opens a medical record, then a notification list shows an alert about a patient's symptom."
+    caption: "The doctor side in our demo: a diagnosis and a medical record, and an alert about a patient's symptom."
+    note: "10 seconds, no sound. It starts only when you press play."
+    tilt: -0.6
+  demo-both:
+    video: logit-both
+    poster: logit-both-poster
+    size: lg
+    alt: "A silent excerpt of the demo with two phones side by side. They connect by QR code. Then an appointment request is sent, messages are exchanged and an appointment is booked."
+    caption: "Both sides in our demo: connecting by QR code, then an appointment request, messages and booking."
+    note: "24 seconds, no sound. It starts only when you press play."
+    tilt: 0.5
   club:
     photo: logit-club
     wide: true
@@ -116,18 +111,18 @@ For **patients**:
 - Reminders for medicine, appointments and other daily health tasks.
 - Health articles related to their condition, from trusted sources, which they can bookmark.
 
+@fig demo-patient
+
 For **doctors**:
 
 - An alert when a patient reports an unusual symptom, so they can give advice or book an appointment.
 - An archive of each patient's documents and the doctor's notes over time.
 
-For **both**: appointment booking and in-app messaging.
+@fig demo-doctor
 
-@fig screens-1
+For **both**: connecting by QR code or text code, appointment booking and in-app messaging. In the demo, a patient sends an appointment request from a symptom report, the two sides chat, and the patient is told when the doctor confirms.
 
-@fig screens-2
-
-@fig demo
+@fig demo-both
 
 ### Assumed personas
 
@@ -168,6 +163,6 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 
 **Credits.** Team LOGiT: Võ Minh Khôi (leader, full-stack), Nhâm Đức Huy (UI design, front end), Lê Ngọc Thảo (product manager, UI design, business analysis), Trần Thiên Phúc (back end). All of us tested the app. Built with Flutter and Firebase.
 
-**Images.** The screens and the excerpt are from our own demo video. The group photo is from the GDSC-HCMUS club (Google Developer Group on Campus, HCMUS). The result is from the club's post of 3 March 2024. The names, photos and numbers shown in the demo app are sample data.
+**Images.** The login screens and the three clips are from our own demo video (the screen recording of the app running on the Android emulator). The group photo is from the GDSC-HCMUS club (Google Developer Group on Campus, HCMUS). The result is from the club's post of 3 March 2024. The names, photos and numbers shown in the demo app are sample data.
 
 **Sustainable Development Goals.** The icons are from the United Nations, shown whole and unaltered, for information only. This page has not been approved by the United Nations and does not imply its endorsement.

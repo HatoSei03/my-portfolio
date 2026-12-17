@@ -80,17 +80,14 @@ PROJECTS = {
         },
         # Stills of the owner's demo video (4K, not in the repository: 200 MB). crop = x, y, w, h in source pixels.
         "video_src": "projects/LOGiT/refs/finaloffinal.mp4",
-        "frames": [
-            ("logit-login", 40.0, (220, 20, 3540, 1964), 1100, 78),
-            ("logit-s1", 50.0, (840, 20, 2160, 1964), 560, 74),
-            ("logit-s2", 57.5, (840, 20, 2160, 1964), 560, 74),
-            ("logit-s3", 82.5, (840, 20, 2160, 1964), 560, 74),
-            ("logit-s4", 95.0, (840, 20, 2160, 1964), 560, 74),
-            ("logit-s5", 102.5, (840, 20, 2160, 1964), 560, 74),
-            ("logit-s6", 112.5, (840, 20, 2160, 1964), 560, 74),
+        "frames": [("logit-login", 40.0, (220, 20, 3540, 1964), 1100, 78)],
+        # silent excerpts of the two phones, each from one or more stretches (seconds) of the demo; served only when the reader presses play
+        "clips": [
+            {"name": "logit-patient", "poster": "logit-patient-poster", "segments": [(47.5, 55.0), (77.0, 83.0), (110.0, 117.0)], "poster_at": 49.0},
+            {"name": "logit-doctor", "poster": "logit-doctor-poster", "segments": [(72.0, 78.0), (82.5, 87.0)], "poster_at": 73.0},
+            {"name": "logit-both", "poster": "logit-both-poster", "segments": [(57.0, 63.0), (90.0, 108.0)], "poster_at": 58.0},
         ],
-        # a silent excerpt of the two phones, served only when the reader presses play
-        "clip": {"name": "logit-demo", "poster": "logit-demo-poster", "start": 57, "length": 24, "crop": (840, 20, 2160, 1964), "width": 640, "fps": 15, "crf": 32, "poster_at": 58},
+        "clip_crop": (840, 20, 2160, 1964), "clip_width": 800, "clip_fps": 15, "clip_crf": 28,
     },
 }
 
@@ -169,16 +166,21 @@ def run(project, cfg, report):
             png = f"/tmp/{name}.png"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", vsrc, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={w}:-2", png], check=True)
             save(Image.open(png).convert("RGB"), out, name, q, report, project)
-        c = cfg.get("clip")
-        if c:
-            cx, cy, cw, ch = c["crop"]
+        cx, cy, cw, ch = cfg.get("clip_crop", (0, 0, 0, 0))
+        for c in cfg.get("clips", []):
             dst = os.path.join(out, c["name"] + ".mp4")
-            vf = f"crop={cw}:{ch}:{cx}:{cy},scale={c['width']}:-2,fps={c['fps']}"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["start"]), "-t", str(c["length"]), "-i", vsrc, "-an", "-vf", vf, "-c:v", "libx264", "-crf", str(c["crf"]), "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", dst], check=True)
+            args = ["ffmpeg", "-v", "error", "-y"]
+            for a0, b0 in c["segments"]:
+                args += ["-ss", str(a0), "-t", str(b0 - a0), "-i", vsrc]
+            n = len(c["segments"])
+            parts = [f"[{i}:v]crop={cw}:{ch}:{cx}:{cy},scale={cfg['clip_width']}:-2,fps={cfg['clip_fps']},setpts=PTS-STARTPTS[v{i}]" for i in range(n)]
+            parts.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v]")
+            args += ["-filter_complex", ";".join(parts), "-map", "[v]", "-c:v", "libx264", "-crf", str(cfg["clip_crf"]), "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", dst]
+            subprocess.run(args, check=True)
             poster = f"/tmp/{c['poster']}.png"
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["poster_at"]), "-i", vsrc, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={c['width']}:-2", poster], check=True)
-            save(Image.open(poster).convert("RGB"), out, c["poster"], 74, report, project)
-            report[c["name"] + "-video"] = {"p": project, "use": "mp4", "bytes": os.path.getsize(dst), "w": c["width"], "h": round(c["width"] * ch / cw)}
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["poster_at"]), "-i", vsrc, "-frames:v", "1", "-vf", f"crop={cw}:{ch}:{cx}:{cy},scale={cfg['clip_width']}:-2", poster], check=True)
+            save(Image.open(poster).convert("RGB"), out, c["poster"], 76, report, project)
+            report[c["name"] + "-video"] = {"p": project, "use": "mp4", "bytes": os.path.getsize(dst), "w": cfg["clip_width"], "h": round(cfg["clip_width"] * ch / cw)}
     elif vsrc:
         print(f"skipped the video stills: {vsrc} not found")
     v = cfg.get("video")
