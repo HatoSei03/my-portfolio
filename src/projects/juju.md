@@ -17,7 +17,7 @@ facts:
   - [Event, "Global AI Week AI Hackathon 2024, organised by Upstage with the Jeju Creative Economy Innovation Center"]
   - [Result, "Finalist, one of the top 15 teams and the only team from Vietnam"]
   - [Role, "Team leader, business analysis, prompt and retrieval design, UI design"]
-  - [Team, "Team HKKT: Võ Minh Khôi, Văn Tuấn Kiệt and Lê Ngọc Thảo in the final (four members in the qualifying rounds)"]
+  - [Team, "Team HKKT: Võ Minh Khôi, Văn Tuấn Kiệt and Lê Ngọc Thảo in the final; Bui Quoc Huy also took part in the qualifying rounds"]
   - [When, "Online rounds July – August 2024; final and demo day in Jeju, South Korea, 27 – 29 September 2024"]
 status:
   - { label: Problem and concept, state: done, note: "Independent travellers on Jeju: too many choices, Korean-only signs, little local culture" }
@@ -78,7 +78,7 @@ figures:
     photo: juju-pitch
     wide: true
     alt: "Two team members stand at a lectern, one speaking into a microphone, beside a large screen that shows the app's itinerary-planning screens under the title App Features. Other teams sit at tables in front, seen from behind."
-    caption: "Pitching JUJU at the final in Jeju. The slide shows the itinerary-planning screens."
+    caption: "Pitching JUJU at the final in Jeju. The slide shows the itinerary-planning screens. Photo: the organisers of the Global AI Week AI Hackathon."
     tilt: -0.6
   organisers:
     photo: juju-organisers
@@ -93,7 +93,7 @@ figures:
   group:
     photo: juju-group
     alt: "Dozens of people in dark team shirts pose in a hall under a Global AI Week banner. Some hold signs and make hand gestures."
-    caption: "A group photo at the final in Jeju."
+    caption: "A group photo at the final in Jeju. Photo: the organisers."
     tilt: 0.5
 ---
 
@@ -150,7 +150,7 @@ A home screen with places, local dishes and events. A short quiz about Jeju cult
 
 ### Marketplace and community
 
-- **Local marketplace.** Local sellers list Jeju products with clear origin information. Sellers who want to be promoted in the app offer vouchers to users instead of paying for ads. {{draft: the team's pitch deck lists an online souvenir shop under "Future plan". Please confirm that the marketplace was built, and what exists of it}}
+- **Local marketplace.** The app holds data on real local stores and on Jeju's specialty products, with clear origin information, and our demo shows some of it. In our design, sellers who want to be promoted in the app offer vouchers to users instead of paying for ads. The store data is real. The vouchers in the demo are samples.
 - **Travel community.** Travellers write reviews, share short videos and posts, and publish their own custom tours for others to follow.
 
 ## What we tested, and what we did not
@@ -188,6 +188,6 @@ The final hackathon and demo day took place in Jeju, South Korea, on 27 – 29 S
 - The Korea Times (15 March 2024). Jeju Island considers introducing eco-tourism tax. [koreatimes.co.kr](https://www.koreatimes.co.kr/southkorea/society/20240315/jeju-island-considers-introducing-eco-tourism-tax)
 :::
 
-**Credits.** Team HKKT: Võ Minh Khôi (full-stack development, photo translation), Văn Tuấn Kiệt (LLM chat assistant) and Lê Ngọc Thảo (team lead, business analysis, prompt and RAG design, UI design). All three of us built the personalised itinerary planner together. Huy, our fourth member in the qualifying rounds, helped shape the early AI direction and did not take part in the final. Built with Flutter, Firebase and Upstage Solar models (chat, document parsing, translation, embeddings).
+**Credits.** Team HKKT: Võ Minh Khôi (full-stack development, photo translation), Văn Tuấn Kiệt (LLM chat assistant) and Lê Ngọc Thảo (team lead, business analysis, prompt and RAG design, UI design). All three of us built the personalised itinerary planner together. Bui Quoc Huy, our fourth member in the qualifying rounds, helped shape the early AI direction and did not take part in the final. Built with Flutter, Firebase and Upstage Solar models (chat, document parsing, translation, embeddings).
 
-**Images.** The clips are cropped from our demo video, which also uses third-party background footage credited as "Mesmerizing Time". That footage is not used on this page. The maps in the app screens are Google Maps. {{draft: where the place photos in the app screens came from, whether the shops and vouchers in the demo are sample data, and who took the pitch and group photos (the pitch photo looks like an event photographer's work)}}
+**Images.** The clips are cropped from our demo video, which also uses third-party background footage credited as "Mesmerizing Time". That footage is not used on this page. The maps in the app screens are Google Maps. The pitch photo and the group photo were taken by the organisers of the Global AI Week AI Hackathon and are used here with credit. The store data in the app is real, and the vouchers shown in the demo are samples. {{draft: where the place photos in the app screens came from}}
