@@ -123,6 +123,10 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 .shot.xl { width: min(100%, calc(var(--ar) * 44rem)); }
 .shot a.zoomlink { display: block; cursor: zoom-in; }
 .shot.lg { width: min(100%, calc(var(--ar) * 30rem)); }
+/* A recording of a phone (portrait): the caption sits beside it on wider screens, so the clip is no taller than the text around it. */
+.shot.phone { width: min(100%, 36rem); display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: .3rem 1rem; padding: .45rem; }
+.shot.phone figcaption { text-align: left; padding: .2rem .6rem .2rem .2rem; }
+@media (max-width: 34rem) { .shot.phone { grid-template-columns: 1fr; width: min(100%, 17rem); padding-bottom: 0; } .shot.phone figcaption { text-align: center; padding: .45rem .3rem .55rem; } }
 /* several photos of one moment under one caption: stacked on narrow screens, in a row on wide ones */
 .shot.strip { width: min(100%, 46rem); }
 .shot.strip .reel { display: flex; gap: .35rem; overflow-x: auto; scroll-snap-type: x mandatory; border-radius: 4px; -webkit-overflow-scrolling: touch; }

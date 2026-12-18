@@ -89,6 +89,27 @@ PROJECTS = {
         ],
         "clip_crop": (840, 20, 2160, 1964), "clip_width": 800, "clip_fps": 15, "clip_crf": 28,
     },
+    "juju": {
+        "src": "projects/JUJU/visualization",
+        "photos": [
+            ("juju-logo", "JUJU.png", 440, 84, "RGBA"),
+            ("juju-pitch", "pitching.jpg", 1000, 72, "RGB"),
+            ("juju-organisers", "hackathon.jfif", 800, 72, "RGB"),
+            ("juju-table", "during_hackathon.jfif", 620, 72, "RGB"),
+            ("juju-group", "all team.jfif", 1000, 72, "RGB"),
+        ],
+        # The demo video (2560x1440, not in the repository: 364 MB) shows the app in a white portrait panel (x 956-1603, y 78-1320)
+        # over third-party aerial footage. Only the inside of the panel is cropped, so none of that footage is used.
+        "video_src": "projects/JUJU/refs/Demo_JUJU.mp4",
+        "clips": [
+            {"name": "juju-plan", "poster": "juju-plan-poster", "segments": [(65.0, 69.0), (77.0, 84.0), (88.0, 98.0)], "poster_at": 82.0},
+            {"name": "juju-explore", "poster": "juju-explore-poster", "segments": [(16.0, 20.0), (22.0, 27.0), (44.0, 49.0)], "poster_at": 23.0},
+            {"name": "juju-quiz", "poster": "juju-quiz-poster", "segments": [(52.5, 57.0), (57.5, 62.0)], "poster_at": 53.5},
+            {"name": "juju-chat", "poster": "juju-chat-poster", "segments": [(126.0, 131.0), (134.0, 143.0)], "poster_at": 141.0},
+            {"name": "juju-translate", "poster": "juju-translate-poster", "segments": [(146.0, 160.0)], "poster_at": 158.0},
+        ],
+        "clip_crop": (960, 84, 640, 1230), "clip_width": 420, "clip_fps": 10, "clip_crf": 33,
+    },
 }
 
 

@@ -41,6 +41,111 @@
   "use": "webp",
   "w": 576
  },
+ "juju-chat-poster": {
+  "bytes": 26582,
+  "h": 808,
+  "p": "juju",
+  "use": "webp",
+  "w": 420
+ },
+ "juju-chat-video": {
+  "bytes": 51258,
+  "h": 807,
+  "p": "juju",
+  "use": "mp4",
+  "w": 420
+ },
+ "juju-explore-poster": {
+  "bytes": 48368,
+  "h": 808,
+  "p": "juju",
+  "use": "avif",
+  "w": 420
+ },
+ "juju-explore-video": {
+  "bytes": 296179,
+  "h": 807,
+  "p": "juju",
+  "use": "mp4",
+  "w": 420
+ },
+ "juju-group": {
+  "bytes": 61197,
+  "h": 667,
+  "p": "juju",
+  "use": "avif",
+  "w": 1000
+ },
+ "juju-logo": {
+  "bytes": 13498,
+  "h": 440,
+  "p": "juju",
+  "use": "avif",
+  "w": 440
+ },
+ "juju-organisers": {
+  "bytes": 55520,
+  "h": 800,
+  "p": "juju",
+  "use": "webp",
+  "w": 800
+ },
+ "juju-pitch": {
+  "bytes": 57310,
+  "h": 666,
+  "p": "juju",
+  "use": "avif",
+  "w": 1000
+ },
+ "juju-plan-poster": {
+  "bytes": 28414,
+  "h": 808,
+  "p": "juju",
+  "use": "webp",
+  "w": 420
+ },
+ "juju-plan-video": {
+  "bytes": 329284,
+  "h": 807,
+  "p": "juju",
+  "use": "mp4",
+  "w": 420
+ },
+ "juju-quiz-poster": {
+  "bytes": 6274,
+  "h": 808,
+  "p": "juju",
+  "use": "webp",
+  "w": 420
+ },
+ "juju-quiz-video": {
+  "bytes": 76356,
+  "h": 807,
+  "p": "juju",
+  "use": "mp4",
+  "w": 420
+ },
+ "juju-table": {
+  "bytes": 66710,
+  "h": 1102,
+  "p": "juju",
+  "use": "webp",
+  "w": 620
+ },
+ "juju-translate-poster": {
+  "bytes": 8447,
+  "h": 808,
+  "p": "juju",
+  "use": "avif",
+  "w": 420
+ },
+ "juju-translate-video": {
+  "bytes": 57216,
+  "h": 807,
+  "p": "juju",
+  "use": "mp4",
+  "w": 420
+ },
  "lab": {
   "bytes": 52025,
   "h": 960,

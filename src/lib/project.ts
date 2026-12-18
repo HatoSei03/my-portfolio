@@ -57,6 +57,7 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
   if (f.wide) extra += ' wide';
   if (f.size === 'lg') extra += ' lg';
   if (f.layout === 'side') extra += ' side';
+  if (f.layout === 'phone') extra += ' phone';
   if (f.size === 'xl') extra += ' xl';
   if (f.transparent) extra += ' t';
   let tilt = `--tilt:${f.tilt ?? 0}deg`;
