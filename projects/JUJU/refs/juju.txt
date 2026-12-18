@@ -1,0 +1,21 @@
+our travel app JUJU có các tính năng nổi bật sau: 
+- Cung cấp thông tin về các sự kiện, lễ hội, địa điểm văn hóa, và cuisines của Jeju.
+- Tạo lịch trình theo yêu cầu của người dùng( ngày, budget, time, số lượng người đi) dựa trên AI, sau đó người dùng có thể thủ công chỉnh sửa lịch trình cho hoàn hảo nhất với mình, hỗ trợ AI cho lời khuyên về lịch trình với điều kiện thời tiết theo mùa ở Jeju để người dùng có trảii nghiệm tốt nhất.
+- Hỗ trợ photo và voice translation giữa English và Korean, giành cho người nước ngoài khi du lịch Jeju.
+- Nền tảng thương mại các mặt hàng địa phương chất lượng, đảm bảo xuất xứ và thông tin cho người tiêu dùng, và giúp người dân địa phương ở Jeju có thể thúc đẩy kinh doanh, bảo vệ nền kinh tế địa phương. Nếu người bán muốn được quảng cáo thì họ sẽ trao đổi bằng voucher cho người dùng app của chúng tôi.
+- cộng đồng các travellers có hai mode là shorts video và post, họ có thể reviews, chia sẻ kinh nghiệm đi du lịch, chia sẻ lịch trình. Mục tiêu xa là phát triển hệ thống KOC, hỗ trợ KOC trong việc quảng bá thương hiệu cá nhân bằng tool AI về việc giúp học cải thiện nội dung đăng tải khiến chúng đặc sắc và thu hút người xem hơn
+JUJU is a travel app designed specifically for Jeju Island, offering a comprehensive range of features to enhance the visitor experience. Here's a breakdown of its key functionalities:
+
+Personalized Itinerary Planning:
+Users can input their preferences (e.g., budget, duration, activities) and the app will generate a tailored itinerary using AI.
+The AI can also suggest adjustments based on real-time weather conditions and seasonal trends.
+Language Translation:
+To cater to international travelers, JUJU provides on-the-go translation services for both photos and voice recordings between English and Korean.
+Local Marketplace:
+The app connects tourists with local businesses, offering a platform to purchase authentic Jeju products.
+Sellers can use the app to advertise their goods and offer special deals to attract customers.
+Social Travel Community:
+JUJU fosters a community of travelers where users can share their experiences, tips, and itineraries through short videos and posts.
+The app aims to develop a system for Key Opinion Consumers (KOCs) to promote their personal brands using AI-powered content creation tools.
+Comprehensive Jeju Information:
+The app provides a wealth of information about Jeju, including upcoming events, cultural attractions, and local cuisine.
