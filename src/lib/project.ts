@@ -80,7 +80,7 @@ function figure(slug: string, figs: Record<string, any>, key: string, extra = ''
   if (f.zoom) {
     // A diagram too detailed for a narrow column: it pans sideways on small screens and opens at full size in a new tab.
     const kb = Math.round((manifest[f.photo]?.bytes ?? 0) / 1024);
-    return `<figure class="shot diagram ${extra}" style="${tilt}"><div class="pan" role="region" tabindex="0" aria-label="${esc(f.label ?? 'Diagram')}. Scrolls sideways on small screens."><a href="${p.src}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /></a></div><figcaption>${bind(inline(f.caption))}<span class="size"><span class="swipe">Swipe sideways to move around. </span><a href="${p.src}" target="_blank" rel="noopener">Open the diagram at full size (new tab, ${kb} KB)</a></span></figcaption></figure>`;
+    return `<figure class="shot diagram ${extra}" style="${tilt}"><div class="pan" role="region" tabindex="0" aria-label="${esc(f.label ?? 'Diagram')}. Scrolls sideways on small screens."><a href="${p.src}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${p.src}" width="${p.w}" height="${p.h}" alt="${esc(f.alt)}" loading="lazy" decoding="async" /></a></div><figcaption>${bind(inline(f.caption))}<span class="size"><span class="swipe">Swipe sideways to move around. </span><a href="${p.src}" target="_blank" rel="noopener">${esc(f.openLabel ?? 'Open the diagram at full size')} (new tab, ${kb} KB)</a></span></figcaption></figure>`;
   }
   if (f.open) {
     // a picture with small print (a poster): a larger copy opens in a new tab, and only when asked for
