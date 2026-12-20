@@ -229,6 +229,8 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
       </div>
     </section>
 
+    {/* HIDDEN at the owner's request (2026-12-20): "The mushroom network" and "The seed vault".
+       To bring them back, delete this line and the line with the closing marker below. Their scripts already work whenever the sections exist.
     <!-- 4. MYCELIUM -->
     <section class="mycel" id="mycelium" data-line={bot.mycelium} data-face="3" aria-labelledby="h-mycel" data-lens="all">
       <div class="wide">
@@ -294,6 +296,8 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
         </div>
       </div>
     </section>
+
+    END OF HIDDEN SECTIONS */}
 
     <!-- 6. END -->
     <section class="end" id="end" data-line={bot.end} data-line-rain={bot.weather.rain.end} data-line-dry={bot.weather.dry.end} data-face="5" aria-labelledby="h-end">
@@ -478,10 +482,10 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   if (getMood() !== 'sun') setWeather(getMood(), true);
 
   // Mycelium: the network condenses toward the centre when a lens is picked
-  const mycel = $<HTMLElement>('#mycelium')!;
-  const gnodes = $$<SVGGElement>('.node', mycel), gedges = $$<SVGPathElement>('.edge', mycel);
-  const status = $<HTMLElement>('#lens-status')!;
-  $$<HTMLButtonElement>('[data-lens-set]').forEach((b) => b.addEventListener('click', () => {
+  const mycel = $<HTMLElement>('#mycelium');
+  const gnodes = mycel ? $$<SVGGElement>('.node', mycel) : [], gedges = mycel ? $$<SVGPathElement>('.edge', mycel) : [];
+  const status = $<HTMLElement>('#lens-status');
+  if (mycel && status) $$<HTMLButtonElement>('[data-lens-set]').forEach((b) => b.addEventListener('click', () => {
     const l = b.dataset.lensSet!;
     mycel.dataset.lens = l;
     $$<HTMLButtonElement>('[data-lens-set]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
@@ -492,8 +496,8 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
   }));
 
   // Seeds: open one on the shelf
-  const stage = $<HTMLElement>('.seedstage')!;
-  $$<HTMLButtonElement>('.seedbtn').forEach((b) => b.addEventListener('click', () => {
+  const stage = $<HTMLElement>('.seedstage');
+  if (stage) $$<HTMLButtonElement>('.seedbtn').forEach((b) => b.addEventListener('click', () => {
     $$('.seedbtn').forEach((x) => x.classList.remove('opened')); b.classList.add('opened');
     stage.classList.remove('play'); void stage.offsetWidth; stage.classList.add('play');
     $('#seed-msg')!.textContent = `Seed ${b.dataset.seed} is still asleep. The author has not planted a memory in it yet.`;

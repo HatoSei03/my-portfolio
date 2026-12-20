@@ -95,22 +95,23 @@ skills:
   technical: Python, C#, C++, Dart/Flutter, PyTorch, OpenCV, Unity, Figma, Firebase, Git
   languages: Vietnamese (native); English (IELTS Academic 6.5)
 
-# Roots: newest first. `weather` only where the owner confirms a real challenge (none yet).
+# Roots: newest first. Only the five main projects are shown (owner's request, 2026-12-20). The other entries are commented out
+# below with '  # '; remove that prefix to show one again. `weather` only where the owner confirms a real challenge (none yet).
 roots:
   - { id: ncku, when: "May – Jun 2026", title: "Hai-Lin: a VR agent that speaks for a wetland", org: "TEEP research internship, NCKU Visual Cognition and Modeling Lab", kind: project, text: "A VR study that compares an agent speaking for a Taiwanese wetland with a text dashboard. Prototype built, partly piloted, no results yet." }
-  - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
+  # - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
   - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "An imagined AI character that speaks for Cát Tiên National Park; speculative design based on desk research; poster, video and pitch." }
   - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation: panorama selection, depth-guided 3D Gaussian Splatting, and an inpainting step that is 35% faster. Machine scores only; no users took part." }
-  - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
+  # - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
   - { id: juju, when: "2024", title: "JUJU: an AI travel companion for Jeju", org: "Global AI Week AI Hackathon 2024, finalist (top 15), the only team from Vietnam", kind: award, text: "Team leader (four members in the qualifying rounds, three in the final); designed the prompts and the retrieval system for the itinerary planner and chatbot, and the interface, of a Flutter/Firebase travel app for Jeju. Not tested with other travellers." }
   - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens of a two-sided app (symptom diary, medication reminders, patient–doctor messaging) aimed at reducing avoidable visits to overcrowded hospitals." }
-  - { id: film, when: "2024", title: Science Film Festival Ambassador, org: "Goethe-Institut, HCMUS", kind: experience, text: "Hosted screenings and recycling role-play for 100+ attendees on net-zero and the circular economy." }
-  - { id: scholar, when: "2022 – 2026", title: Scholarships and training, org: "TEEP (2026); JST Sakura Science (2024); KMS Back2School (2024); Bosch Activator (2023); Female Developer Innovation Tournament, Champion (2022)", kind: award, text: "" }
-  - { id: stour, when: "2023", title: "S:Tour: heritage and artisan tourism", org: "WebDev Adventure, First Prize", kind: award, text: "Led a five-person team; designed the UI and built itinerary and coupon features promoting local heritage and artisans." }
-  - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Led a five-person team linking text-generated room images to IKEA product retrieval." }
-  - { id: sab, when: "2021 – 2024", title: "Vice President, Student Activities Board", org: HCMUS, kind: experience, text: "Co-planned activities for about 70 members; founded the event-host department." }
+  # - { id: film, when: "2024", title: Science Film Festival Ambassador, org: "Goethe-Institut, HCMUS", kind: experience, text: "Hosted screenings and recycling role-play for 100+ attendees on net-zero and the circular economy." }
+  # - { id: scholar, when: "2022 – 2026", title: Scholarships and training, org: "TEEP (2026); JST Sakura Science (2024); KMS Back2School (2024); Bosch Activator (2023); Female Developer Innovation Tournament, Champion (2022)", kind: award, text: "" }
+  # - { id: stour, when: "2023", title: "S:Tour: heritage and artisan tourism", org: "WebDev Adventure, First Prize", kind: award, text: "Led a five-person team; designed the UI and built itinerary and coupon features promoting local heritage and artisans." }
+  # - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Led a five-person team linking text-generated room images to IKEA product retrieval." }
+  # - { id: sab, when: "2021 – 2024", title: "Vice President, Student Activities Board", org: HCMUS, kind: experience, text: "Co-planned activities for about 70 members; founded the event-host department." }
 
-# Mycelium graph. Positions are in a 800x520 viewBox. kind: person | project | paper | community | me
+# Mycelium graph ("The mushroom network"). Hidden on the pages for now (see explorer.astro and low-carbon.astro); the data stays here. Positions are in a 800x520 viewBox. kind: person | project | paper | community | me
 network:
   nodes:
     - { id: me, label: Thao, short: Thao, kind: me, x: 400, y: 270, lenses: [xr, ai, pd, sustain, empathy] }
@@ -138,7 +139,7 @@ network:
     - [me, asean]
     - [me, goethe]
 
-# Seed bank: no real memories supplied yet, so nothing is invented.
+# Seed bank ("The seed vault"). Hidden on the pages for now. No real memories supplied yet, so nothing is invented.
 seedbank_todo: Earliest memories, the origin of the research passion and the seeds that did not sprout will be added by the author.
 
 # Companion bot: scripted, warm, lightly funny, and makes no claims about the author.

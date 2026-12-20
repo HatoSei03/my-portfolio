@@ -49,6 +49,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
       ))}
     </ul>
 
+    {/* HIDDEN at the owner's request (2026-12-20): "Network" (the mushroom network). Delete this line and the closing marker to bring it back.
     <h2>Network</h2>
     <p>People, projects and places around the work:</p>
     <ul>
@@ -56,14 +57,17 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
         <li>{nodes[e[0]].label} is connected to {nodes[e[1]].label}.</li>
       ))}
     </ul>
+    END OF HIDDEN SECTION */}
 
     <h2>Publication</h2>
     {profile.publications.map((p: any) => (
       <p>{p.authors}. “{p.title}.” {p.venue}. <a href={`https://doi.org/${p.doi}`}>doi:{p.doi}</a>. {p.note}</p>
     ))}
 
+    {/* HIDDEN at the owner's request (2026-12-20): "Seed bank" (the seed vault). Delete this line and the closing marker to bring it back.
     <h2>Seed bank</h2>
     <p>Draft: {profile.seedbank_todo}</p>
+    END OF HIDDEN SECTION */}
 
     <h2>Contact</h2>
     <p><a href={`mailto:${profile.person.email}`}>{profile.person.email}</a> · <a href={profile.person.linkedin}>LinkedIn</a> · <a href={profile.person.github}>GitHub</a> · <a href={u(profile.site.cv_href)}>CV (PDF)</a></p>
