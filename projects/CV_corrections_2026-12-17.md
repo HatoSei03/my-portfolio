@@ -28,7 +28,11 @@ Applies to `gradstudy/aiss/CV_LeNgocThao_AISS_2026-12-13.tex`. Each item was con
 
 **5. Smart Interior Consultant (lines 101–103):** "Led a five-person team… fine-tuned the generation model and designed the UI". The 2023 proposal's task table assigns you the performance-metrics and limitations sections and the submission, with methodology by Khôi and Kiệt. Your role in SIC was not confirmed in the thread. Check "Led" and "fine-tuned" before sending the CV.
 
-**6. JUJU and S:Tour ("Led…"):** not yet reviewed. JUJU will be checked when its portfolio page is written.
+**6. JUJU (lines 91–93), checked 2026-12-18.** "Led" is correct. "Built the AI features (personalised itineraries, LLM assistant, Korean-to-English photo translation)" is not: photo translation was built by Khôi and the LLM assistant by Kiệt.
+- Suggested: "Led the team; designed the prompts and retrieval (RAG) for the AI itinerary planner and chatbot, and the app's UI. Finalist (top 15) and the only Vietnamese team at the Jeju final, Global AI Week AI Hackathon 2024 (Upstage)."
+- Check the team size: the CV says four people, but the owner named three.
+
+**7. S:Tour ("Led…"):** not yet reviewed.
 
 ## Already applied to the site
 `src/data/profile.yaml`, 2026-12-17: items 2 and 3. Item 1 had already been fixed on the site by the site-code thread.
