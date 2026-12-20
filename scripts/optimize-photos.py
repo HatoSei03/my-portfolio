@@ -6,6 +6,7 @@ Run: python3 -I scripts/optimize-photos.py [project ...]     (default: every pro
 - AVIF or WebP, whichever is smaller; widths are about 2x the largest display size
 - diagrams and posters keep their text crisp (lossless WebP) and are never upscaled
 - the video is re-encoded once (H.264, faststart) and served only when the reader presses play
+- slides exported with white margins can be listed in `trim`: the margins are cut away (a small border is kept), and a source written "left:<file>" or "right:<file>" is one picture of a side-by-side pair, split at its white gap
 - a project can also list stills and a silent clip of a video that is not in the repository (video_src), and the UN SDG icons (sdg)
 - src/data/photo-manifest.json is merged: only the entries of the projects named on the command line are replaced
 Sources are never modified or deployed. Anything the owner does not want public can be painted over in the copy with a `paint` entry in the project's config (none is used now).
@@ -17,7 +18,7 @@ import sys
 import zipfile
 from io import BytesIO
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageOps
 
 MANIFEST = "src/data/photo-manifest.json"
 
@@ -89,6 +90,23 @@ PROJECTS = {
         ],
         "clip_crop": (840, 20, 2160, 1964), "clip_width": 800, "clip_fps": 15, "clip_crf": 28,
     },
+    "3dgs": {
+        # Figures of the thesis and the SOICT 2025 paper (the owner's slides and exports, 1920x1080 with white margins).
+        # The source folder is projects/3DGS/figures (not deployed); every picture is shown as an AI-generated room, never as a photograph.
+        "src": "projects/3DGS/figures",
+        "trim": ["fig1_pipeline.png", "fig2_panorama_comparison.png", "thesis_spa_baseline_vs_depth.png", "thesis_playroom_baseline_vs_depth.png", "thesis_laundry_baseline_vs_depth.png"],
+        "photos": [
+            # the right-hand picture of a baseline | depth-guided pair, used on its own as the page picture
+            ("3dgs-hero", "right:thesis_spa_baseline_vs_depth.png", 640, 74, "RGB"),
+            ("3dgs-pipeline", "fig1_pipeline.png", 1200, 84, "RGB"),
+            ("3dgs-mismatch", "thesis_object_mismatch_oneshot.png", 1024, 72, "RGB"),
+            ("3dgs-panoramas", "fig2_panorama_comparison.png", 1300, 80, "RGB"),
+            ("3dgs-spa", "thesis_spa_baseline_vs_depth.png", 1100, 70, "RGB"),
+            ("3dgs-playroom", "thesis_playroom_baseline_vs_depth.png", 1100, 70, "RGB"),
+            ("3dgs-laundry", "thesis_laundry_baseline_vs_depth.png", 1100, 70, "RGB"),
+        ],
+        "video": {"src": "clip_baseline_vs_ours.mp4", "name": "3dgs-compare", "poster": "3dgs-compare-poster", "poster_at": 8, "crf": 28, "scale": None, "audio": "40k"},
+    },
     "juju": {
         "src": "projects/JUJU/visualization",
         "photos": [
@@ -136,13 +154,47 @@ def save_diagram(im, out, name, bg, report, project):
     report[name] = {"p": project, "use": "webp", "w": flat.width, "h": flat.height, "bytes": os.path.getsize(p)}
 
 
+def trim_white(im, pad=10):
+    """Cut the white margins around the content (anything that differs from white by more than 12 levels)."""
+    im = im.convert("RGB")
+    box = ImageChops.difference(im, Image.new("RGB", im.size, (255, 255, 255))).convert("L").point(lambda v: 255 if v > 12 else 0).getbbox()
+    if not box:
+        return im
+    return im.crop((max(box[0] - pad, 0), max(box[1] - pad, 0), min(box[2] + pad, im.width), min(box[3] + pad, im.height)))
+
+
+def split_pair(im, side, pad=6):
+    """Split a trimmed side-by-side pair at the widest white gap in its middle third and return the left or the right picture."""
+    im = trim_white(im, 0)
+    g = im.convert("L").point(lambda v: 255 if v < 243 else 0)
+    cols = [g.crop((x, 0, x + 1, im.height)).getbbox() is None for x in range(im.width)]
+    best, run, start = (0, 0), 0, 0
+    for x in range(im.width // 3, 2 * im.width // 3):
+        if cols[x]:
+            if run == 0:
+                start = x
+            run += 1
+            if run > best[0]:
+                best = (run, start)
+        else:
+            run = 0
+    mid = best[1] + best[0] // 2
+    half = im.crop((0, 0, mid, im.height)) if side == "left" else im.crop((mid, 0, im.width, im.height))
+    return trim_white(half, pad)
+
+
 def opener(cfg):
     deck = zipfile.ZipFile(cfg["pptx"]) if cfg.get("pptx") else None
 
     def open_src(f):
         if f.startswith("pptx:"):
             return Image.open(BytesIO(deck.read(f[5:])))
+        if f.startswith(("left:", "right:")):
+            side, name = f.split(":", 1)
+            return split_pair(Image.open(os.path.join(cfg["src"], name)), side)
         im = Image.open(os.path.join(cfg["src"], f))
+        if f in cfg.get("trim", []):
+            im = trim_white(im)
         if f in cfg.get("cut", []):
             im = im.convert("RGBA")
             ImageDraw.floodfill(im, (0, 0), (255, 255, 255, 0), thresh=40)

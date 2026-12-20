@@ -64,14 +64,14 @@ highlights:
     title: Text-driven 3D interior scene generation
     org: SOICT 2025, Springer (B.Sc. thesis, HCMUS)
     when: 2024 – 2025
-    role: "First and corresponding author; led a team of two (supervisor: Assoc. Prof. Quoc-Ngoc Ly)"
+    role: "First and corresponding author; main contributor, working with one teammate (supervisor: Assoc. Prof. Quoc-Ngoc Ly)"
     summary: >-
       Panorama selection, depth-regularised 3D Gaussian Splatting and inpainting optimisations,
       evaluated on 50 English/Vietnamese prompts covering 34 room types.
     points:
-      - Improved reconstruction quality (PSNR +1.01 dB; SSIM +0.0193) and cut processing time by 35% (122 to 80 s) against the baselines.
+      - "Better panorama choice (CLIP 55.69 to 60.03; discontinuity 111.48 to 45.24) and a closer 3D fit to the input views (PSNR +1.01 dB, SSIM +0.019; LPIPS slightly worse). The inpainting step is 35% faster (122 to 80 s), which offsets the extra time of Best-of-N."
+      - "No users took part. The project showed me the limits of judging a system only by machine scores, which led me to human-centred studies such as Hai-Lin."
     tags: [ai]
-    todo: Why this matters for sustainable interaction, to be added by the author.
 
 participatory:
   - "Taijiang (NCKU): three formative interviews (two residents and a park officer who is also a boat captain) and a field observation form shaped the agent. They informed the design but did not co-design it. Next step: bring the consequence cards and scores back to them for review."
@@ -100,7 +100,7 @@ roots:
   - { id: ncku, when: "May – Jun 2026", title: "Hai-Lin: a VR agent that speaks for a wetland", org: "TEEP research internship, NCKU Visual Cognition and Modeling Lab", kind: project, text: "A VR study that compares an agent speaking for a Taiwanese wetland with a text dashboard. Prototype built, partly piloted, no results yet." }
   - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
   - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "An imagined AI character that speaks for Cát Tiên National Park; speculative design based on desk research; poster, video and pitch." }
-  - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation. PSNR +1.01 dB, SSIM +0.0193, processing time -35%." }
+  - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation: panorama selection, depth-guided 3D Gaussian Splatting, and an inpainting step that is 35% faster. Machine scores only; no users took part." }
   - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
   - { id: juju, when: "2024", title: "JUJU: an AI travel companion for Jeju", org: "Global AI Week AI Hackathon 2024, finalist (top 15), the only team from Vietnam", kind: award, text: "Team leader (four members in the qualifying rounds, three in the final); designed the prompts and the retrieval system for the itinerary planner and chatbot, and the interface, of a Flutter/Firebase travel app for Jeju. Not tested with other travellers." }
   - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens of a two-sided app (symptom diary, medication reminders, patient–doctor messaging) aimed at reducing avoidable visits to overcrowded hospitals." }

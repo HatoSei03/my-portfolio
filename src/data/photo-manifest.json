@@ -1,4 +1,67 @@
 {
+ "3dgs-compare-poster": {
+  "bytes": 19572,
+  "h": 360,
+  "p": "3dgs",
+  "use": "webp",
+  "w": 1280
+ },
+ "3dgs-compare-video": {
+  "bytes": 247388,
+  "h": 360,
+  "p": "3dgs",
+  "use": "mp4",
+  "w": 1280
+ },
+ "3dgs-hero": {
+  "bytes": 10090,
+  "h": 635,
+  "p": "3dgs",
+  "use": "webp",
+  "w": 640
+ },
+ "3dgs-laundry": {
+  "bytes": 18734,
+  "h": 493,
+  "p": "3dgs",
+  "use": "webp",
+  "w": 1100
+ },
+ "3dgs-mismatch": {
+  "bytes": 21592,
+  "h": 512,
+  "p": "3dgs",
+  "use": "webp",
+  "w": 1024
+ },
+ "3dgs-panoramas": {
+  "bytes": 59596,
+  "h": 545,
+  "p": "3dgs",
+  "use": "avif",
+  "w": 1300
+ },
+ "3dgs-pipeline": {
+  "bytes": 34405,
+  "h": 516,
+  "p": "3dgs",
+  "use": "avif",
+  "w": 1200
+ },
+ "3dgs-playroom": {
+  "bytes": 21844,
+  "h": 499,
+  "p": "3dgs",
+  "use": "webp",
+  "w": 1100
+ },
+ "3dgs-spa": {
+  "bytes": 16720,
+  "h": 499,
+  "p": "3dgs",
+  "use": "webp",
+  "w": 1100
+ },
  "appa-group": {
   "bytes": 46040,
   "h": 675,
