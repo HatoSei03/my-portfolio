@@ -25,29 +25,35 @@
 .ex .city .has-rain .tint-rain, .ex .city .has-dry .tint-dry { display: none; }
 .ex .glint { position: absolute; left: var(--x); top: var(--y); width: clamp(12px, 1.7vw, 24px); aspect-ratio: 48 / 56; overflow: hidden; opacity: 0; pointer-events: none; }
 .ex .city .glint img { display: block; width: 300%; max-width: none; height: 100%; }
-@keyframes glint-a { 0% { opacity: .1; transform: scale(.4) rotate(-20deg); } 45% { opacity: 1; transform: scale(1.4) rotate(10deg); } 100% { opacity: .85; transform: scale(1) rotate(0); } }
-@keyframes glint-b { 0% { opacity: .1; transform: scale(.4) rotate(-20deg); } 45% { opacity: 1; transform: scale(1.4) rotate(10deg); } 100% { opacity: .85; transform: scale(1) rotate(0); } }
-.ex .city.in .glint { animation: glint-a 1.5s var(--ease) var(--d) 1 both; }
-.ex .city.in.tw2 .glint { animation-name: glint-b; }
+/* The city keeps moving for as long as it is on screen (.live is set by the script and removed when it scrolls away, so it costs nothing elsewhere).
+   Every part runs in a loop, on transform and opacity only. The four sparkles share one 2.8 s cycle, spaced evenly (the negative delay makes each start mid-cycle). */
+@keyframes glint-a { 0% { opacity: 0; transform: scale(.4) rotate(-20deg); } 40% { opacity: 1; transform: scale(1.3) rotate(10deg); } 100% { opacity: 0; transform: scale(.4) rotate(40deg); } }
+@keyframes glint-b { 0% { opacity: 0; transform: scale(.4) rotate(-20deg); } 40% { opacity: 1; transform: scale(1.3) rotate(10deg); } 100% { opacity: 0; transform: scale(.4) rotate(40deg); } }
+.ex .city.live .glint { animation: glint-a 2.8s ease-in-out calc(var(--d) * -1) infinite both; }
+.ex .city.live.tw2 .glint { animation-name: glint-b; }
 .ex [data-weather="rain"] .glint { display: none; }
-/* skyline overlays (see explorer.astro): shown for their weather only, finite loops, and only after the skyline has scrolled into view */
+/* skyline overlays (see explorer.astro): each is shown for its weather only; they move while the skyline is on screen (.live) */
 .ex .city .cityimg { overflow: hidden; overflow: clip; }
 .ex .fx { position: absolute; left: var(--x); top: var(--y); width: var(--fxw); display: none; pointer-events: none; }
 .ex .fx .fxr { display: block; }
 .ex .fx .sprite { --w: 100%; }
 .ex [data-weather="sun"] .fx.w-sun, .ex [data-weather="rain"] .fx.w-rain, .ex [data-weather="dry"] .fx.w-dry { display: block; }
 .ex [data-weather="rain"] .has-rain .fx.spin, .ex [data-weather="dry"] .has-dry .fx.spin { display: none; } /* a drawn variant already carries its own pinwheel */
-@keyframes strip-loop-b { to { transform: translateX(-100%); } }
-@keyframes fly-across { to { transform: translateX(var(--travel)); } }
-@keyframes fly-across-b { to { transform: translateX(var(--travel)); } }
-.ex [data-weather="rain"] .fx.spin { --spd: 1.3s; } .ex [data-weather="dry"] .fx.spin { --spd: .45s; }
-.ex .city.in .fx.spin .sprite img { animation: strip-loop var(--spd, .8s) steps(4) 5; }
-.ex .city.in.tw2 .fx.spin .sprite img { animation-name: strip-loop-b; }
-.ex .city.in .fx.fly .fxr { animation: fly-across var(--dur, 5s) linear var(--wait, 0s) 1 both; }
-.ex .city.in.tw2 .fx.fly .fxr { animation-name: fly-across-b; }
-.ex .city.in .fx.fly .sprite img { animation: strip-loop .5s steps(4) var(--wait, 0s) 10; }
-.ex .city.in .fx.fly.slow .sprite img { animation-duration: .7s; animation-iteration-count: 7; }
-.ex .city.in .fx.ripple .sprite img { animation: strip-loop 1s steps(4) var(--wait, 0s) 5; }
+/* a flight: across in the first 60% of the cycle (fading in and out), then out of sight until the next pass */
+@keyframes fly-across { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 54% { opacity: 1; } 60%, 100% { transform: translateX(var(--travel)); opacity: 0; } }
+@keyframes fly-across-b { 0% { transform: translateX(0); opacity: 0; } 6% { opacity: 1; } 54% { opacity: 1; } 60%, 100% { transform: translateX(var(--travel)); opacity: 0; } }
+@keyframes bob { from { transform: translateY(-10%); } to { transform: translateY(10%); } }
+@keyframes whirl { to { transform: rotate(360deg); } }
+/* the pinwheel turns smoothly (one picture, rotated) instead of stepping through four; faster in the dry wind, slower in the rain */
+.ex .fx.spin { --rev: 3.2s; }
+.ex [data-weather="rain"] .fx.spin { --rev: 5.2s; } .ex [data-weather="dry"] .fx.spin { --rev: 1.8s; }
+.ex .city.live .fx.spin .sprite { animation: whirl var(--rev) linear infinite; }
+/* birds, butterflies and dust: one 12 s cycle each (so they are spread evenly), already under way when the city appears; wings at one steady 8 frames a second */
+.ex .city.live .fx.fly .fxr { animation: fly-across 12s linear calc(var(--wait, 0s) * -1) infinite both; }
+.ex .city.live.tw2 .fx.fly .fxr { animation-name: fly-across-b; }
+.ex .city.live .fx.fly { animation: bob 3.2s ease-in-out calc(var(--wait, 0s) * -1) infinite alternate; }
+.ex .city.live .fx.fly .sprite img { animation: strip-loop .5s steps(4) infinite; }
+.ex .city.live .fx.ripple .sprite img { animation: strip-loop 1s steps(4) calc(var(--wait, 0s) * -1) infinite; }
 .ex .cityrain { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .ex .cityrain::before { content: ""; position: absolute; left: 0; right: 0; top: -300px; bottom: 0; background: var(--rain) repeat; background-size: 120px 120px; opacity: .5; }
 .ex [data-weather="rain"] .cityrain { display: block; }
@@ -99,7 +105,8 @@ html[data-motion="off"] .ex .bot .sleep { display: block; }
 }
 .ex #h-trunk { -webkit-text-stroke: .2em #fbf6e8; paint-order: stroke fill; stroke-linejoin: round; text-shadow: 0 .04em .18em rgba(251, 246, 232, .9); }
 /* padding, not margin: a bottom margin would collapse out of the canopy and leave a bare band under it */
-.ex figure.city.city { padding-bottom: 3rem; }
+/* the grass of the ground art reaches up over this figure; the trunk used to sit in between (hidden 2026-12-20), so the caption needs room of its own */
+.ex figure.city.city { padding-bottom: clamp(6.5rem, 13vw, 11rem); }
 .ex .ground > img.flare.flare { display: none; }
 @media (min-width: 52rem) {
   .ex .ground > img.flare.flare { display: block; position: absolute; left: 50%; bottom: 46%; width: 45rem; max-width: none; height: auto; translate: -50% 0; z-index: 1; -webkit-mask-image: linear-gradient(transparent, #000 28%); mask-image: linear-gradient(transparent, #000 28%); pointer-events: none; }

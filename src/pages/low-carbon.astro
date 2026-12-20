@@ -36,11 +36,13 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <ul>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
     <p>Draft: {profile.participatory_todo}</p>
 
+    <p>Research interests: {profile.site.research_interests}</p>
+    {/* HIDDEN at the owner's request (2026-12-20): "Research question", skills and values (the trunk). Delete this line and the closing marker to bring it back.
     <h2>Research question</h2>
     <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
-    <p>Research interests: {profile.site.research_interests}</p>
     <p>Methods: {profile.skills.methods}.<br />Technical: {profile.skills.technical}.<br />Languages: {profile.skills.languages}.</p>
     <p>Draft: {profile.site.statement_todo} {profile.values_todo}</p>
+    END OF HIDDEN SECTION */}
 
     <h2>Timeline, newest first</h2>
     <ul>

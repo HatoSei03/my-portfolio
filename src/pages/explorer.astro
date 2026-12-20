@@ -150,6 +150,7 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
       </figure>
     </section>
 
+    {/* HIDDEN at the owner's request (2026-12-20): "The trunk: questions, values, skills". To bring it back, delete this line and the closing marker below.
     <!-- 2. TRUNK -->
     <section class="trunk" id="trunk" data-line={bot.trunk} data-line-rain={bot.weather.rain.trunk} data-line-dry={bot.weather.dry.trunk} data-face="3" aria-labelledby="h-trunk" style={`--trunk:url(${trunk.small});--trunk-l:url(${trunk.src})`}>
       {skirt && <img class="skirt" src={skirt.src} srcset={skirt.srcset} sizes="100vw" width={skirt.w} height={skirt.h} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
@@ -176,11 +177,15 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
       </div>
     </section>
 
+    END OF HIDDEN SECTION */}
+
     <div class="ground" id="ground" data-line={bot.ground} data-line-rain={bot.weather.rain.ground} data-line-dry={bot.weather.dry.ground} data-face="1">
       <img class="fade" src={ground.src} srcset={ground.srcset} sizes="100vw" width={ground.w} height={ground.h} alt="" loading="lazy" decoding="async" aria-hidden="true" />
       <span class="tint tint-rain" style={`--m-s:url(${ground.small ?? ground.src});--m-l:url(${ground.src})`} aria-hidden="true"></span>
       <span class="tint tint-dry" style={`--m-s:url(${ground.small ?? ground.src});--m-l:url(${ground.src})`} aria-hidden="true"></span>
+      {/* HIDDEN with the trunk (2026-12-20): the trunk's foot. Restore together with the trunk section above.
       {flare && <img class="flare" src={flare.src} width={flare.w} height={flare.h} alt="" aria-hidden="true" loading="lazy" decoding="async" />}
+      */}
       <img class="walker rv" src={av2.src} width={av2.w} height={av2.h} alt="Illustration of Thao walking along the ground with a backpack" loading="lazy" decoding="async" />
     </div>
 
@@ -431,6 +436,8 @@ const sparkImg = { src: c.spark.src, w: c.spark.fw * c.spark.n, h: c.spark.fh };
     canopy.classList.add('windy'); clearTimeout(windTimer); windTimer = window.setTimeout(() => canopy.classList.remove('windy'), 8000);
   }
   function twinkle() { canopy.classList.toggle('tw2'); city.classList.toggle('tw2'); }
+  // The skyline keeps moving for as long as it is on screen, and only then (the class is removed when it scrolls away)
+  new IntersectionObserver(([e]) => city.classList.toggle('live', e.isIntersecting), { rootMargin: '80px 0px' }).observe(city);
   function peek(on: boolean, ms = 0) {
     if (on && !motionOn()) return;
     canopy.classList.toggle('peek', on);
