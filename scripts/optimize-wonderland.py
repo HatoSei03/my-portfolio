@@ -158,7 +158,7 @@ def main():
     wide(load("B01a.png"), "hills", crop=(0, 255, 1672, 941))
     wide(load("B01b.png"), "meadow", crop=(0, 689, 1672, 941))
     # the tree alone (cut above the hills), to stand up from the book's page like a pop-up
-    save(fit(trim(load("B01a.png").crop((740, 240, 1222, 728))), box=(420, 420)), "tree")
+    save(fit(trim(load("B06.png")), box=(420, 420)), "tree")  # B06: the tree as a pop-up with its paper tab
     save(fit(trim(load("K04.png")), box=(320, 320)), "sun")
     save(fit(trim(load("B05a.png")), w=1400), "book", 80)
     save(fit(trim(load("B05a.png")), w=700), "book-s", 78)
@@ -238,10 +238,35 @@ def main():
     sq.resize((180, 180), Image.LANCZOS).save("public/apple-touch-icon.png", optimize=True)
     sq.resize((64, 64), Image.LANCZOS).save("public/favicon.png", optimize=True)
 
+    extras()
+
     total = sum(v[v["use"]] for v in report.values())
     report["_total_bytes"] = total
     json.dump(report, open("src/data/wl-manifest.json", "w"), indent=1, sort_keys=True)
     print(f"{len(report) - 1} files, total {total / 1024:.0f} KB")
 
 
-main()
+def extras():
+    """the second batch (2026-12-21): endpaper, landing, talking Thao, pop frames, the hole's rim, the hall arch, five more growths"""
+    save(fit(load("B05c.png"), h=900), "endpaper", 74)                 # inside of the cover, seen as it turns
+    kb = cells(load("K02b.png"))                                       # lilac row then peach row: ball, cracking, burst
+    sprite(kb[:3], "qb-pop-lilac", box=(220, 220))
+    sprite(kb[3:], "qb-pop-peach", box=(220, 220))
+    save(fit(trim(load("R05.png")), box=(640, 640)), "rim", 72)         # the hole seen from above, start of the fall
+    wide(load("R06.png"), "arch")                                      # the walls bending into the hall's roof
+    sprite(cells(load("S11.png")), "bot-land", box=(220, 240))         # stretch, squash, stand
+    sprite(cells(load("T05.png")), "thao-talk", box=(300, 420))        # pointing up, explaining, talking
+    for i, f in enumerate(["V03b.png", "V03c.png", "V03d.png", "V03e.png", "V03f.png"], start=2):
+        sprite(cells(load(f)), f"grow-{i}", box=(240, 300))             # same frames as "grow", one per seed colour
+
+
+if __name__ == "__main__" and os.environ.get("WL_ONLY") == "extras":
+    # quick run of the second batch only, merged into the existing manifest
+    report.update(json.load(open("src/data/wl-manifest.json")))
+    save(fit(trim(load("B06.png")), box=(420, 420)), "tree")
+    extras()
+    report["_total_bytes"] = sum(v[v["use"]] for k, v in report.items() if k != "_total_bytes")
+    json.dump(report, open("src/data/wl-manifest.json", "w"), indent=1, sort_keys=True)
+    print({k: report[k] for k in ["tree", "endpaper", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
+else:
+    main()

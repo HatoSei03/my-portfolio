@@ -35,6 +35,9 @@ const ncl = [1, 2].map((i) => img(`ncloud-${i}`));
 const seeds = [1, 2, 3, 4, 5, 6].map((i) => img(`seed-${i}`));
 const seedNames = ['lilac drop', 'mint pebble', 'butter coin', 'peach almond', 'sky heart', 'leaf swirl'];
 const qb = ['qb-blue', 'qb-lilac', 'qb-peach'].map(img);
+const pops = ['qb-pop', 'qb-pop-lilac', 'qb-pop-peach'];
+const endpaper = img('endpaper'), rim = img('rim'), arch = img('arch');
+const grows = ['grow', 'grow-2', 'grow-3', 'grow-4', 'grow-5', 'grow-6'];
 const pouch = [1, 2, 3, 4, 5].map((i) => img(`pouch-${i}`));
 const book = img('book'), bookS = img('book-s'), cover = img('cover'), hills = img('hills'), meadow = img('meadow'), sun = img('sun');
 const cbk = img('canopy-back'), cmid = img('canopy-mid'), cfr = img('canopy-front'), city = img('city'), thaoSit = img('thao-sit');
@@ -75,6 +78,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         </div>
         <div class="bookwrap" id="book">
           <div class="book">
+            <div class="half left" aria-hidden="true"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" /></div>
             <div class="half right" aria-hidden="true"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" fetchpriority="high" /></div>
             <div class="pages">
               <div class="pu tree"><img src={tree.src} width={tree.w} height={tree.h} alt="" /></div>
@@ -84,7 +88,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             </div>
             <div class="flip" aria-hidden="true">
               <img class="face front" src={cover.src} width={cover.w} height={cover.h} alt="" />
-              <div class="face back"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" /></div>
+              <div class="face back"><img src={endpaper.src} width={endpaper.w} height={endpaper.h} alt="" /></div>
             </div>
           </div>
         </div>
@@ -110,6 +114,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
               <li class={`b${i + 1}`} style={`--bc:${['#9cc9ea', '#c9b6f2', '#ffc2ad'][i]}`}>
                 <button type="button" class="qb" data-q={q} data-i={i} aria-controls="q-out">
                   <img class="ball" src={qb[i].src} width={qb[i].w} height={qb[i].h} alt="" loading="lazy" decoding="async" />
+                  <WlSprite name={pops[i]} class="popf" />
                   <span class="burst" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((k) => <img src={stars[k % 3].src} width="28" height="28" alt="" style={`--a:${k * 60 + 15}deg`} loading="lazy" decoding="async" />)}</span>
                   <span class="vh">Pop question bubble {i + 1}</span>
                 </button>
@@ -117,7 +122,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             ))}
           </ul>
           <p class="say ask" id="q-out" role="status" aria-live="polite" data-c="0"><span>Pop a bubble above my head.</span></p>
-          <img class="sit" src={thaoSit.src} width={thaoSit.w} height={thaoSit.h} alt="Thao sitting cross-legged, looking up at the bubbles" loading="lazy" decoding="async" />
+          <WlSprite name="thao-talk" class="sit" label="Thao pointing up at the bubbles above her head" />
         </div>
         <div class="stumpwrap">
           <p class="hint" id="stump-hint">{W.bot.canopy}</p>
@@ -139,6 +144,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
       <h2 class="vh" id="wl-fall">Falling down the little door</h2>
       <div class="shaft">
         <div class="fsky" aria-hidden="true"></div>
+        <img class="rim" src={rim.src} width={rim.w} height={rim.h} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="wall l" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
         <div class="wall r" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
         <ul class="things" role="list" aria-label="Things from my projects">
@@ -153,7 +159,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         </ul>
         <div class="faller" aria-hidden="true">
           <WlSprite name="bot-fall" class="spin" />
-          <img class="landed" src={botNight.src} width={botNight.w} height={botNight.h} alt="" loading="lazy" decoding="async" />
+          <WlSprite name="bot-land" class="landed" />
         </div>
         {W.fall.map((l: string, i: number) => <p class={`line l${i + 1}`}>{l}</p>)}
         <p class="say small landing" aria-hidden="true">{W.bot.hall}</p>
@@ -163,6 +169,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
 
     <!-- 3. THE HALL OF DOORS: five roots, each with a door and the seed it grew from -->
     <section class="hall" id="hall" aria-labelledby="wl-hall">
+      <img class="arch" src={arch.src} srcset={arch.srcset} sizes="100vw" width={arch.w} height={arch.h} alt="" aria-hidden="true" loading="lazy" decoding="async" />
       <div class="glow" aria-hidden="true"></div>
       <div class="flies" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--fx:${(i * 37) % 100}%;--fy:${(i * 53) % 90}%;--fd:${4 + (i % 5)}s;--fw:${-(i * 0.7).toFixed(1)}s`}></i>)}</div>
       <div class="wrap">
@@ -232,7 +239,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         </ul>
         <ul class="mine" id="mine" role="list" aria-label="Questions you planted"></ul>
         <div class="waterer" id="waterer" aria-hidden="true"><WlSprite name="bot-water" /></div>
-        <div class="growing" id="growing" aria-hidden="true"><WlSprite name="grow" /></div>
+        <div class="growing" id="growing" aria-hidden="true">{grows.map((g, i) => <WlSprite name={g} class={`g${i + 1}`} />)}</div>
       </div>
       <div class="bye">
         <img class="thao-bye" src={thaoBye.src} width={thaoBye.w} height={thaoBye.h} alt="Thao waving goodbye" loading="lazy" decoding="async" />
@@ -283,6 +290,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
 
   // 1. bubbles: pop one and Thao says the question inside, in a speech bubble of the same colour; the bubble forms again a moment later
   const out = $<HTMLElement>('#q-out');
+  const sit = $<HTMLElement>('.thinker .sit');
   $$<HTMLButtonElement>('.qb').forEach((b, i) => b.addEventListener('click', () => {
     if (b.classList.contains('popped')) return;
     const span = document.createElement('span'); span.textContent = b.dataset.q || '';
@@ -290,6 +298,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     out.style.setProperty('--qc', getComputedStyle(b.parentElement!).getPropertyValue('--bc') || '#c9b6f2');
     out.classList.remove('said'); void out.offsetWidth; if (motion()) out.classList.add('said');
     chime(700 + i * 120, 0.04);
+    sit.classList.remove('talking'); void sit.offsetWidth; sit.style.setProperty('--f', '1'); if (motion()) sit.classList.add('talking');
     b.classList.remove('regrow'); b.classList.add('popped');
     setTimeout(() => { b.classList.remove('popped'); if (motion()) b.classList.add('regrow'); }, motion() ? 2600 : 900);
   }));
@@ -361,13 +370,14 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   const load = (): Seed[] => { try { const j = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(j) ? j.slice(-8) : []; } catch (e) { return []; } };
   const mine = $<HTMLUListElement>('#mine');
   const seedSrc = $$<HTMLImageElement>('.seed img').map((i) => i.currentSrc || i.src);
+  const growSpr = $$<HTMLElement>('#growing .spr');
   function draw() {
     mine.replaceChildren(...load().map((s, i) => {
       const li = document.createElement('li');
       li.style.setProperty('--i', String(i));
-      const pic = document.createElement('img');
-      pic.src = $<HTMLImageElement>('#growing img').src; pic.alt = ''; pic.className = 'grown';
-      const box = document.createElement('span'); box.className = 'spr'; box.style.cssText = '--n:5;--f:4;aspect-ratio:240/288'; box.append(pic);
+      // the grown sprout in the colour of the seed that was planted (its last frame)
+      const box = growSpr[(s.s - 1) % growSpr.length].cloneNode(true) as HTMLElement;
+      box.className = 'spr'; box.style.setProperty('--f', '4');
       const tip = document.createElement('span'); tip.className = 'tip'; tip.textContent = s.q;
       const seed = document.createElement('img'); seed.src = seedSrc[(s.s - 1) % seedSrc.length]; seed.alt = ''; seed.className = 'tag';
       li.append(box, seed, tip);
@@ -387,6 +397,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     $('#planted').hidden = false;
     chime(523, 0.05); setTimeout(() => chime(784, 0.04), 220);
     const w = $<HTMLElement>('#waterer'), g = $<HTMLElement>('#growing');
+    g.dataset.s = String(((s - 1) % 6) + 1);
     if (motion()) {
       w.classList.add('go'); g.classList.add('go');
       await wait(1900);
@@ -490,6 +501,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .book::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(62, 53, 82, .25), transparent); z-index: -1; }
   .wl .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
   .wl .half.right { left: 50%; }
+  .wl .half.left { left: 0; opacity: 0; transition: opacity 0s .6s; }
+  .wl .open .half.left { opacity: 1; }
+  .wl .half.left img { left: 0; }
   .wl .half img, .wl .face.back img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; }
   .wl .half.right img { left: -100%; }
   .wl .flip { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45, 0, .2, 1); z-index: 3; }
@@ -497,7 +511,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .wl .face.front { width: 100%; height: 100%; object-fit: fill; }
   .wl .face.back { overflow: hidden; transform: rotateY(180deg); }
-  .wl .face.back img { left: 0; }
+  .wl .face.back img { left: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* the endpaper is seen while the cover turns; once it lies flat, the left page with Thao shows */
+  .wl .open .face.back { opacity: 0; transition: opacity .45s 1.15s; }
   /* pop-ups: they lie flat on the page, then stand up after the cover has turned; a soft shadow and a paper tab hold them to the page */
   .wl .pages { position: absolute; inset: 8% 6% 14%; perspective: 900px; z-index: 2; transition: z-index 0s 1.1s; }
   .wl .open .pages { z-index: 4; }
@@ -548,13 +564,22 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .qb:hover .ball, .wl .qb:focus-visible .ball { transform: scale(1.1) rotate(-6deg); }
   /* popping: the bubble swells and vanishes, six sparkles fly out (any colour), then it slowly forms again */
   .wl .burst { position: absolute; inset: 0; pointer-events: none; }
+  /* the owner's pop frames for each colour: round, cracking, burst; shown for a moment in place of the bubble */
+  .wl .qb .popf { position: absolute; left: -6%; top: -6%; width: 112%; opacity: 0; pointer-events: none; }
+  .wl .qb.popped .popf { animation: popfade .7s ease-out both; }
+  .wl .qb.popped .popf img { animation: popf .3s steps(2) both; }
+  @keyframes popf { from { transform: translateX(0); } to { transform: translateX(calc(-100% * 2 / 3)); } }
+  @keyframes popfade { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
   .wl .burst img { position: absolute; left: 50%; top: 50%; width: 30%; height: auto; margin: -15% 0 0 -15%; opacity: 0; }
-  .wl .qb.popped .ball { transform: scale(1.4); opacity: 0; transition: transform .25s ease-out, opacity .25s ease-out; }
+  .wl .qb.popped .ball { opacity: 0; transition: none; }
   .wl .qb.popped .burst img { animation: burst .7s cubic-bezier(.2, .8, .3, 1) forwards; }
   @keyframes burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(.4); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-170%) scale(1); } }
   .wl .qb.regrow .ball { animation: regrow .6s var(--spring) both; }
   @keyframes regrow { from { transform: scale(.2); opacity: 0; } to { transform: none; opacity: 1; } }
-  .wl .sit { grid-column: 1; grid-row: 2; width: clamp(9rem, 20vw, 14rem); height: auto; justify-self: center; }
+  .wl .sit { grid-column: 1; grid-row: 2; width: clamp(8rem, 17vw, 11.5rem); height: auto; justify-self: center; }
+  /* Thao talks: frames 2 and 3 of T05 in turn, a few times, then she rests on frame 2 */
+  .wl .sit.talking img { animation: talk .5s steps(1) 4; }
+  @keyframes talk { 0% { transform: translateX(calc(-100% / 3)); } 50% { transform: translateX(calc(-200% / 3)); } }
   /* what Thao says: next to her head, with a tail pointing at her, in the colour of the bubble she popped */
   .wl .ask { grid-column: 2; grid-row: 1 / 3; align-self: center; position: relative; width: clamp(11rem, 26vw, 17rem); min-height: 6.5rem; display: grid; place-items: center; font-size: clamp(.95rem, 1.8vw, 1.15rem); transition: transform .4s var(--spring); }
   .wl .ask::before { content: ""; position: absolute; left: -.55rem; bottom: 34%; width: 1.4rem; height: 1.4rem; background: #f7efe1; border-left: 3px solid var(--qc, #c9b6f2); border-bottom: 3px solid var(--qc, #c9b6f2); transform: rotate(45deg); border-radius: 0 0 0 4px; }
@@ -578,6 +603,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .fall { position: relative; height: 320vh; }
   .wl .shaft { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .wl .fsky { position: absolute; inset: 0; background: var(--sky); }
+  /* the hole seen from above: you fall through it in the first moments of the fall */
+  .wl .rim { position: absolute; left: 50%; top: 52%; width: min(78vw, 30rem); height: auto; translate: -50% -50%; z-index: 1; pointer-events: none; transform: scale(calc(1 + var(--p) * 14)); opacity: clamp(0, calc(1 - var(--p) * 9), 1); }
   .wl .wall { position: absolute; top: 0; bottom: 0; width: clamp(3rem, 14vw, 12rem); overflow: hidden; }
   .wl .wall.l { left: 0; } .wl .wall.r { right: 0; }
   .wl .wall i { position: absolute; inset: 0 0 auto; height: 400%; background-repeat: repeat-y; background-size: 100% auto; transform: translateY(calc(var(--p) * -70%)); }
@@ -598,9 +625,10 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .faller { position: absolute; left: 50%; top: 30%; width: clamp(5rem, 11vw, 7rem); translate: -50% 0; z-index: 3; transform: translateY(calc(clamp(0, (var(--p) - .82) * 5.5, 1) * 42svh)); }
   .wl .faller .spin { animation: sway-fall 2.4s ease-in-out infinite alternate; opacity: calc(1 - clamp(0, (var(--p) - .93) * 20, 1)); }
   .wl .faller .spin img { animation: play .5s steps(4) infinite; }
-  .wl .faller .landed { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; opacity: clamp(0, (var(--p) - .93) * 20, 1); transform-origin: 50% 100%; }
-  .wl .faller.landed-now .landed { animation: squash .5s var(--spring); }
-  @keyframes squash { 0% { transform: scale(1.15, .8); } 100% { transform: none; } }
+  .wl .faller .landed { position: absolute; left: 0; bottom: 0; width: 100%; opacity: clamp(0, (var(--p) - .93) * 20, 1); --f: 2; }
+  /* landing (S11): stretched, squashed, standing */
+  .wl .faller.landed-now .landed img { animation: land .6s steps(1) both; }
+  @keyframes land { 0% { transform: translateX(0); } 33% { transform: translateX(calc(-100% / 3)); } 66%, 100% { transform: translateX(calc(-200% / 3)); } }
   @keyframes sway-fall { from { transform: translateX(-1.2rem) rotate(-8deg); } to { transform: translateX(1.2rem) rotate(8deg); } }
   .wl .line { position: absolute; left: 50%; width: min(70vw, 30rem); translate: -50% 0; margin: 0; text-align: center; font-family: var(--disp); font-weight: 700; font-size: clamp(1.4rem, 4.2vw, 2.4rem); line-height: 1.15; z-index: 1; }
   .wl .l1 { top: 14%; color: #3e3552; opacity: clamp(0, calc(1.2 - var(--p) * 5), 1); }
@@ -615,7 +643,10 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .glow { position: absolute; left: 0; top: 0; width: 34rem; height: 34rem; margin: -17rem 0 0 -17rem; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(201, 182, 242, .32), rgba(201, 182, 242, 0) 65%); transform: translate(50vw, 30rem); transition: transform .25s ease-out; }
   .wl .flies i { position: absolute; left: var(--fx); top: var(--fy); width: 7px; height: 7px; border-radius: 50%; background: #fff0b3; box-shadow: 0 0 10px 3px rgba(255, 240, 179, .6); opacity: 0; animation: firefly var(--fd) ease-in-out var(--fw) infinite; }
   @keyframes firefly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 1; } 50% { transform: translate(1.4rem, -1rem); } 70% { opacity: .8; } }
-  .wl .hallhead { text-align: center; margin-bottom: 2rem; }
+  .wl .hallhead { position: relative; text-align: center; margin-bottom: 2rem; }
+  /* the fall's walls bend into the hall's roof (R06), so the hole opens into the hall */
+  .wl .arch { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; z-index: 0; filter: brightness(.62) saturate(.85); -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 45%, transparent 85%); mask-image: linear-gradient(transparent, #000 14%, #000 45%, transparent 85%); }
+  .wl .hall > .wrap { position: relative; z-index: 1; }
   .wl .doors { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 2.4rem 1.2rem; }
   .wl .room { flex: 1 1 14rem; max-width: 19rem; scroll-margin-top: 5rem; }
   @media (min-width: 64rem) { .wl .room { flex-basis: 0; } }
@@ -684,6 +715,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .waterer.go, .wl .growing.go { opacity: 1; }
   .wl .waterer.go img { animation: play-once 1.6s steps(4) forwards; }
   .wl .growing.go img { animation: play-once 1.6s steps(4) .3s both; }
+  .wl .growing .spr { display: none; }
+  .wl .growing[data-s="1"] .g1, .wl .growing[data-s="2"] .g2, .wl .growing[data-s="3"] .g3, .wl .growing[data-s="4"] .g4, .wl .growing[data-s="5"] .g5, .wl .growing[data-s="6"] .g6 { display: block; }
   .wl .bye { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1rem 2rem; padding: 1rem 1rem 2rem; background: #ffe9dc; }
   .wl .thao-bye { width: clamp(7rem, 16vw, 10rem); height: auto; }
   .wl .keep { display: grid; justify-items: center; gap: .2rem; min-width: 44px; color: #3e3552; font-weight: 800; text-decoration: none; }
@@ -735,7 +768,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   html[data-motion="off"] .wl .flip { display: none; }
   html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transform: none; opacity: 1; }
   html[data-motion="off"] .wl .qb.popped .ball { transform: none; opacity: .35; }
-  html[data-motion="off"] .wl .burst { display: none; }
+  html[data-motion="off"] .wl .burst, html[data-motion="off"] .wl .popf { display: none; }
+  html[data-motion="off"] .wl .rim { position: relative; left: auto; top: auto; translate: none; transform: none; opacity: 1; width: 12rem; order: -1; }
+  html[data-motion="off"] .wl .face.back { display: none; }
   html[data-motion="off"] .wl .fall { height: auto; }
   html[data-motion="off"] .wl .shaft { position: relative; height: auto; min-height: 70vh; padding: 3rem 1rem 6rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
   html[data-motion="off"] .wl .fsky { background: linear-gradient(#ffdcc8, #c9b6f2 55%, #2a2540); }

@@ -237,3 +237,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Low-carbon: same palette and rounded shapes with CSS only; still no images, scripts or web fonts (checked: only the CSS file and favicon load).
 - Fixes found on the way: "In a hurry? The 60-second version" pointed to Low-carbon, now to Reviewer; two highlight bullets showed "[object Object]" because of an unquoted colon in profile.yaml; long links on the Hai-Lin page overflowed at 320 px.
 - Checked in Chromium at 1280, 390 and 320 on every page: no horizontal overflow, no console errors. Not re-measured (Lighthouse/measure.mjs), as asked earlier.
+
+## 2026-12-21 · v0.6.1 (second art batch in the Explorer)
+- New owner art cut by scripts/optimize-wonderland.py (new `extras()` step, also runnable alone with WL_ONLY=extras): B05c endpaper (19 KB), B06 pop-up tree (13 KB), K02b lilac and peach pop frames (21 KB each), R05 rim of the hole (31 KB), R06 arch (64 KB + 800 px variant), S11 Seed bot landing (17 KB), T05 Thao talking (47 KB), V03b-f five more growths (about 27 KB each).
+- Gate: the cover shows the endpaper while it turns, then fades so the left page with Thao shows; the tree is the new pop-up with its paper tab.
+- Canopy: each bubble pops with its own colour frames (blue, lilac, peach) plus the sparkles; Thao (T05) points up at rest and talks for two seconds after a pop.
+- Fall: the first moments fall through the rim of the hole; Seed bot lands with the three S11 frames.
+- Hall: the arch (darkened to the night palette, faded at both ends) carries the fall's walls into the hall's roof.
+- Garden: each planted question grows in the colour of its seed, during the planting and in the bed afterwards.
+- Checked in Chromium at 968x578, 1280, 768, 390, 320 and reduced motion: no horizontal overflow, no console errors. Not re-measured, as asked earlier.

@@ -1,5 +1,17 @@
 {
- "_total_bytes": 1703033,
+ "_total_bytes": 2078370,
+ "arch": {
+  "avif": 63876,
+  "h": 1200,
+  "use": "avif",
+  "w": 1800
+ },
+ "arch-s": {
+  "avif": 18361,
+  "h": 533,
+  "use": "avif",
+  "w": 800
+ },
  "bed": {
   "avif": 36863,
   "h": 338,
@@ -68,6 +80,15 @@
   "h": 220,
   "use": "avif",
   "w": 534
+ },
+ "bot-land": {
+  "avif": 17309,
+  "frame_h": 240,
+  "frame_w": 188,
+  "frames": 3,
+  "h": 240,
+  "use": "avif",
+  "w": 564
  },
  "bot-night": {
   "avif": 9143,
@@ -309,12 +330,63 @@
   "w": 55,
   "webp": 1478
  },
+ "endpaper": {
+  "h": 900,
+  "use": "webp",
+  "w": 720,
+  "webp": 19470
+ },
  "grow": {
   "avif": 32971,
   "frame_h": 289,
   "frame_w": 240,
   "frames": 5,
   "h": 289,
+  "use": "avif",
+  "w": 1200
+ },
+ "grow-2": {
+  "avif": 26615,
+  "frame_h": 254,
+  "frame_w": 240,
+  "frames": 5,
+  "h": 254,
+  "use": "avif",
+  "w": 1200
+ },
+ "grow-3": {
+  "avif": 27775,
+  "frame_h": 256,
+  "frame_w": 240,
+  "frames": 5,
+  "h": 256,
+  "use": "avif",
+  "w": 1200
+ },
+ "grow-4": {
+  "avif": 27914,
+  "frame_h": 256,
+  "frame_w": 240,
+  "frames": 5,
+  "h": 256,
+  "use": "avif",
+  "w": 1200
+ },
+ "grow-5": {
+  "avif": 28015,
+  "frame_h": 259,
+  "frame_w": 240,
+  "frames": 5,
+  "h": 259,
+  "use": "avif",
+  "w": 1200
+ },
+ "grow-6": {
+  "avif": 26694,
+  "frame_h": 227,
+  "frame_w": 240,
+  "frames": 5,
+  "h": 227,
   "use": "avif",
   "w": 1200
  },
@@ -543,6 +615,30 @@
   "use": "avif",
   "w": 660
  },
+ "qb-pop-lilac": {
+  "avif": 20787,
+  "frame_h": 197,
+  "frame_w": 220,
+  "frames": 3,
+  "h": 197,
+  "use": "avif",
+  "w": 660
+ },
+ "qb-pop-peach": {
+  "avif": 20631,
+  "frame_h": 197,
+  "frame_w": 220,
+  "frames": 3,
+  "h": 197,
+  "use": "avif",
+  "w": 660
+ },
+ "rim": {
+  "h": 640,
+  "use": "webp",
+  "w": 636,
+  "webp": 30748
+ },
  "room-3dgs": {
   "avif": 23730,
   "h": 329,
@@ -726,6 +822,15 @@
   "use": "avif",
   "w": 344
  },
+ "thao-talk": {
+  "avif": 47441,
+  "frame_h": 420,
+  "frame_w": 295,
+  "frames": 3,
+  "h": 420,
+  "use": "avif",
+  "w": 885
+ },
  "thao-wave": {
   "avif": 64168,
   "frame_h": 418,
@@ -784,10 +889,10 @@
   "w": 900
  },
  "tree": {
-  "avif": 13564,
-  "h": 412,
+  "avif": 13265,
+  "h": 420,
   "use": "avif",
-  "w": 420
+  "w": 343
  },
  "wall-l": {
   "h": 1528,
