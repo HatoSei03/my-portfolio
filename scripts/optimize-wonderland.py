@@ -157,6 +157,8 @@ def main():
     # 0. the gate: a pop-up book in a pastel morning
     wide(load("B01a.png"), "hills", crop=(0, 255, 1672, 941))
     wide(load("B01b.png"), "meadow", crop=(0, 689, 1672, 941))
+    # the tree alone (cut above the hills), to stand up from the book's page like a pop-up
+    save(fit(trim(load("B01a.png").crop((740, 240, 1222, 728))), box=(420, 420)), "tree")
     save(fit(trim(load("K04.png")), box=(320, 320)), "sun")
     save(fit(trim(load("B05a.png")), w=1400), "book", 80)
     save(fit(trim(load("B05a.png")), w=700), "book-s", 78)
