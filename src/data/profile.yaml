@@ -166,3 +166,28 @@ bot:
       roots: Dry spell. The side roots stretch further for water, like any long project.
       vault: Dry air, calm seeds. They keep well.
       end: Dry up here too. Bring water for the climb.
+
+# "Thao in Wonderland" Explorer (2026-12-21). Every line here is a DRAFT the owner will rewrite in their own voice.
+wonderland:
+  hello: "Hi, I'm Thao. I collect questions."
+  canopy:
+    - "Why do we design for nature without asking nature?"
+    - "Who speaks for a place that cannot speak?"
+    - "What should a good interface leave behind?"
+  fall:
+    - "Down the little door we go."
+    - "Every project began as a question."
+    - "It gets dark down here. The roots glow."
+  # one question per door, by project slug
+  doors:
+    hailin: "What if a wetland could speak for itself?"
+    miva: "What if an ecosystem had a representative?"
+    3dgs: "Can a sentence become a room?"
+    juju: "Can a travel app lead visitors to local hands, not only famous sights?"
+    logit: "What happens to patients after they leave hospital?"
+  bot:
+    gate: "Psst. Bring a question."
+    canopy: "Pop a bubble, then follow me through the little door."
+    hall: "Every door grew from a question. Pick one."
+    garden: "Your turn. Plant a question, I'll water it."
+    bye: "See you next season."
