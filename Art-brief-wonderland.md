@@ -4,7 +4,7 @@ Dec 21, 2026 @HatoSei
 
 ## Tổng quan
 
-Brief gồm 52 asset (31 P0, 17 P1, 4 P2) và khoảng 60 khung hoạt hình cho bản Explorer mới "Thao in Wonderland". Mục tiêu sau tối ưu: toàn bộ tranh của Explorer khoảng 2,2 MB, trang đầu dưới 500 KB.
+Brief gồm 54 asset (31 P0, 19 P1, 4 P2) và khoảng 60 khung hoạt hình cho bản Explorer mới "Thao in Wonderland". Mục tiêu sau tối ưu: toàn bộ tranh của Explorer khoảng 2,2 MB, trang đầu dưới 500 KB.
 
 Câu chuyện: Thảo chào người xem ở cổng, Seed bot ôm một hạt giống câu hỏi chạy vào cánh cửa nhỏ ở gốc cây, người xem rơi xuống lòng đất, gặp năm gốc rễ có cửa (năm project), rồi tới vườn hạt giống để gieo câu hỏi của chính mình. Trời đi từ sáng sớm pastel, qua hoàng hôn, vào đêm tím, rồi hửng bình minh ở vườn.
 
@@ -19,13 +19,18 @@ Cách dùng:
 
 Sách tranh bìa cứng làm bằng giấy cắt: mỗi vật là một mảnh giấy tô màu pastel, có viền giấy kem mỏng, xếp chồng thành nhiều lớp và chuyển động kiểu stop-motion.
 
-Tham khảo: [The Silly Bunny](https://thesillybunny.co/) (Noomo). Lấy từ đó:
+Tham khảo: [The Silly Bunny](https://thesillybunny.co/) (Noomo), đã xem trực tiếp ngày 21/12. Lấy từ đó:
 
 - Cảm giác sách tranh nhiều màu, nhân vật và vật như được cắt ra từ trang sách.
 - Hoạt hình 2D kiểu stop-motion đơn giản, ít khung.
 - Chuyển cảnh bằng mây: cảnh cũ lùi sau lớp mây, cảnh mới hiện ra từ mây.
 - Nhân vật mời bấm: rê chuột vào Seed bot thì con trỏ đổi thành nhãn "click on me".
-- Không lấy phần 3D và AR của site đó, vì vượt ngân sách dung lượng của mình.
+- **Sách pop-up:** cuốn sách mở ra khi cuộn, nhân vật và cây nấm đứng bật lên từ trang. Mình làm bản 2D: các mảnh giấy dựng lên bằng CSS 3D transform (chỉ transform và opacity), không dùng three.js.
+- **Sticker viền trắng:** mây, mặt trời, nhãn chữ đều như sticker cắt có viền trắng dày. Mặt trời có khuôn mặt, ló lên sau đám mây.
+- **Nút hình vé:** nút mua sách hình tấm vé vàng có răng cưa hai đầu, dán nghiêng nhẹ.
+- **Vật nhỏ bay quanh:** bướm, chim nhỏ lượn ở mép màn hình.
+- **Chữ:** tiêu đề in hoa đậm, xen một chữ nghiêng mềm màu khác (như "silly"). Mình làm tương tự bằng Fraunces đậm và Fraunces nghiêng.
+- Không lấy: mô hình 3D, AR, nền tím xanh đậm bão hoà (mình giữ pastel), và các tracker như Google Tag Manager và Hotjar mà site đó tải.
 
 Đặc điểm cần giữ:
 
@@ -172,7 +177,7 @@ Tiền tố ID: G dùng chung, S Seed bot, T Thảo, B cổng, K tán cây, R c�
 | S08 | Seed bot | Gieo hạt và tưới nước, chạy một lần | 160×160 | 5 · 8 fps |
 | S09 | Seed bot | Nhãn "click on me" dạng mảnh giấy treo | 120×48 | 1 |
 | T04 | Thảo | Vẫy tay tạm biệt ở vườn (bản tĩnh) | 240×320 | 1 |
-| K04 | Tán cây | Mặt trời giấy cắt và tia nắng | 220×220 | 1 |
+| K04 | Tán cây | Mặt trời có khuôn mặt ngủ hoặc cười, ló lên sau đám mây, viền sticker | 220×220 | 1 |
 | K05 | Tán cây | Thành phố tương lai vẽ lại theo phong cách giấy cắt pastel (thay đường chân trời cũ) | 1200×200 | 1 |
 | R03 | Cú rơi | Lá và cánh hoa trôi ×4 | 48×48 mỗi hình | 1 |
 | H05 | Phòng | Tranh đầu phòng ×5, mỗi phòng một màu rễ: đước và lau sậy (Hai-Lin), hội đồng sinh vật (Miva), câu chữ biến thành căn phòng (3DGS), quầy hàng địa phương Jeju (JUJU), con đường từ bệnh viện về nhà (LOGiT) | 600×280 mỗi tranh | 1 |
@@ -182,6 +187,8 @@ Tiền tố ID: G dùng chung, S Seed bot, T Thảo, B cổng, K tán cây, R c�
 | V06 | Vườn | Thư lá (email) và lá CV vẽ lại theo phong cách mới | 160×160 mỗi vật | 1 |
 | V07 | Vườn | Bình tưới nhỏ màu tím | 64×64 | 1 |
 | B04 | Cổng | Nhãn gỗ nhỏ cho dòng "60-second version" | 200×60 | 1 |
+| B05 | Cổng | Sách pop-up: bìa sách và trang mở đôi, để Thảo và Seed bot bật lên từ trang ở cổng | 900×560 trang mở, 450×560 bìa | 1 |
+| G10 | Dùng chung | Nút hình tấm vé, răng cưa hai đầu, màu vàng bơ và oải hương, co giãn được | 9-slice | 1 |
 
 ### P2: chỉ làm nếu còn thời gian (4 mục)
 
