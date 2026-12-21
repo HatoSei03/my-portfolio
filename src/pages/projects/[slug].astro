@@ -12,7 +12,7 @@ const { project } = Astro.props;
 ---
 <Base title={`${project.title}: ${project.subtitle}`} mode="project" description={project.lede}>
   <div class="ppage">
-    <p class="pback"><a href={u('reviewer/')}>← Reviewer view</a> · <a href={u(`explorer/#project-${project.slug}`)}>See it among the roots</a> · <a href={u('low-carbon/')}>Text only</a></p>
+    <p class="pback"><a href={u('reviewer/')}>← Reviewer view</a> · <a href={u(`explorer/#door-${project.slug}`)}>See its door in Wonderland</a> · <a href={u('low-carbon/')}>Text only</a></p>
     <ProjectArticle project={project} />
   </div>
 </Base>

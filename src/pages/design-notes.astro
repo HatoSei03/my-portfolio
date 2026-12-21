@@ -19,7 +19,7 @@ const kb = (b: number) => (b / 1024).toFixed(1);
 const ph = photoManifest as unknown as Record<string, any>;
 const photosKB = kb(Object.entries(ph).filter(([k]) => !k.endsWith('-video')).reduce((s, [, v]) => s + v.bytes, 0));
 const videoKB = kb(ph['hailin-model-video'].bytes);
-const fontKB = kb(statSync(join(process.cwd(), 'src/assets/patrick-hand-subset.woff2')).size);
+const fontKB = kb(['fraunces-soft.woff2', 'fraunces-soft-italic.woff2', 'nunito.woff2'].reduce((t, f) => t + statSync(join(process.cwd(), 'public/fonts', f)).size, 0));
 const grainKB = kb(statSync(join(process.cwd(), 'src/assets/grain.png')).size);
 const botKB = kb(m['bot-faces'][m['bot-faces'].use] + m['bot-walk'][m['bot-walk'].use]);
 const inv: any = (meas as any).motionInventory;
@@ -34,7 +34,7 @@ const modes: [string, string][] = [['gate', 'Gate (choose a mode)'], ['reviewer'
 const aaFail = ((meas as any).contrast as any[]).filter((c) => !c.AA).length;
 const decisions = [
   { f: 'AVIF for all illustration (WebP only where it was smaller)', cost: `${kb(chosenTotal)} KB for ${entries.length} art files, against ${kb(webpTotal)} KB as WebP and ${(facts.artSourceBytes / 1048576).toFixed(1)} MB of delivered source PNGs`, why: 'Flat colour art compresses very well; the biggest single saving.', dropped: 'PNG/WebP as primary (larger); needs a browser with AVIF support (see limits)' },
-  { f: 'Self-hosted handwritten font, Latin + Vietnamese subset', cost: `${fontKB} KB WOFF2 (the full TTF is ${kb(facts.fullFontTtfBytes)} KB)`, why: 'Gives the hand-drawn voice at the cost of one small request, and no third-party font host.', dropped: 'Google Fonts CDN (tracks, extra connections); system-font-only headings in Low-carbon, which is exactly what that mode does' },
+  { f: 'Self-hosted fairy-tale heading font (Fraunces, one soft instance plus italic) and a rounded text font (Nunito)', cost: `${fontKB} KB WOFF2 in total, loaded only when used`, why: 'Gives the picture-book voice the owner chose (font pair A) with no third-party font host.', dropped: 'Google Fonts CDN (tracks, extra connections); system-font-only headings in Low-carbon, which is exactly what that mode does' },
   { f: 'No framework JavaScript; a few small inline scripts, none on Low-carbon', cost: `${P.explorer.jsGzipKB} KB gzip JS on Explorer; ${P.reviewer.jsGzipKB} KB on Reviewer; ${P['low-carbon'].jsGzipKB} KB on Low-carbon`, why: 'Reviewer and Low-carbon read fine with no script; Explorer uses script for the bot, the depth rail, weather and the network filter.', dropped: 'React/Vue islands, smooth-scroll libraries, Three.js/WebGL, physics engines' },
   { f: 'Content appears on arrival (time-based), not tied to the scroll position', cost: `an IntersectionObserver adds one class once per element; each reveal is a 0.7 to 0.9 s CSS transition on transform and opacity; ${inv ? inv.timeBasedRunningAfterSettle : 'n/a'} time-based animations still running ${inv ? inv.settleSeconds : 'n/a'} s after load`, why: 'Version 0 tied reveals to the scroll position, so a half-shown block froze when scrolling paused and felt stuck. Now a block finishes by itself.', dropped: 'Scroll-linked reveals (animation-timeline: view()) for content' },
   { f: 'Depth parallax is the only scroll-linked effect (CSS, transform only)', cost: `0 JS; ${inv ? inv.scrollLinkedAnimations : 'n/a'} scroll-linked animations; scrolling the Explorer end to end: ${sc.cpu1x.over33} of ${sc.cpu1x.frames} frames over 33 ms at normal CPU, ${sc.cpu4x.over33} of ${sc.cpu4x.frames} at 4x CPU slowdown (headless, no GPU)`, why: 'Runs off the main thread where supported; plain static layout where not or when motion is off.', dropped: 'JS scroll listeners for parallax, scroll-jacking' },
@@ -120,7 +120,7 @@ const decisions = [
     <h2>Credits</h2>
     <ul>
       <li><strong>Illustrations:</strong> generated with Google's Nano Banana 3 image model from prompts written by Le Ngoc Thao, then selected and post-processed (cropped, resized, converted to AVIF) with a script in this repository. They are AI-generated images, not hand-drawn. Character, layout and selection are the author's.</li>
-      <li><strong>Font:</strong> Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1, subset and self-hosted.</li>
+      <li><strong>Fonts:</strong> Fraunces by The Fraunces Project Authors (Undercase Type) and Nunito by The Nunito Project Authors, both SIL Open Font License 1.1, instanced and self-hosted. The low-carbon page uses system fonts only.</li>
       <li><strong>Code:</strong> <a href="https://astro.build">Astro</a> (MIT), <a href="https://github.com/eemeli/yaml">yaml</a> (ISC), <a href="https://github.com/thegreenwebfoundation/co2.js">CO2.js</a> (Apache-2.0) for estimates, Playwright and Lighthouse for measurement.</li>
       <li><strong>Agent skills used during the build:</strong> <a href="https://github.com/addyosmani/web-quality-skills">web-quality-skills</a> by Addy Osmani (MIT).</li>
       <li><strong>Built with:</strong> Claude (Anthropic) as a coding assistant, working from the author's brief.</li>

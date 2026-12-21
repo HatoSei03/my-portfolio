@@ -227,3 +227,13 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Hall: roots laid out as a column (shell, thread at least 2.5 rem, door) so doors never touch the shell; doors wrap centred.
 - Hidden cases: motion off shows the open book, a static row of labelled things and the landed bot; pouch smaller on mobile with a tooltip; page links clear the pouch.
 - Checked in Chromium at 968x578, 1280, 768, 390, 320 and reduced motion: no horizontal overflow, no console errors. Not re-measured (Lighthouse/measure.mjs), as asked earlier.
+
+## 2026-12-21 · v0.6.0 (Wonderland becomes the Explorer, one look for the whole site)
+- Routes: the Wonderland page is now /explorer/. The previous Explorer is kept as src/pages/_explorer-v1.astro (underscore: not built) until the owner decides to delete it. Project pages link to their door (#door-slug).
+- Header: one line at every width (the name shortens to "Thao" under 23 rem); lilac active state; the old weather and bot controls are gone with the old Explorer.
+- Theme: site tokens moved to the Wonderland palette (paper #fffbf5, plum ink #3e3552, lilac accents, link violet #5a3fb0 at about 7:1); Fraunces Soft for headings and Nunito for text on all pages; pill buttons with a pressed shadow; plum footer. Patrick Hand is no longer loaded.
+- Reviewer: picture-book hero (Thao sitting, Seed bot, meadow), cards in each project's door colour with its room picture, leaf bullets, CV and letter end links. Still plain HTML that works without script or motion.
+- Gate: Seed bot greets, the three cards use the sign, the big door and the leaf door.
+- Low-carbon: same palette and rounded shapes with CSS only; still no images, scripts or web fonts (checked: only the CSS file and favicon load).
+- Fixes found on the way: "In a hurry? The 60-second version" pointed to Low-carbon, now to Reviewer; two highlight bullets showed "[object Object]" because of an unquoted colon in profile.yaml; long links on the Hai-Lin page overflowed at 320 px.
+- Checked in Chromium at 1280, 390 and 320 on every page: no horizontal overflow, no console errors. Not re-measured (Lighthouse/measure.mjs), as asked earlier.

@@ -22,7 +22,7 @@ const modes = [
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" content="#f4ecd8" />
+    <meta name="theme-color" content="#fffbf5" />
     <link rel="icon" type="image/png" href={u('favicon.png')} />
     <link rel="apple-touch-icon" href={u('apple-touch-icon.png')} />
     {!lowCarbon && <meta property="og:image" content={new URL(u('art/og.jpg'), site).href} />}
@@ -43,7 +43,7 @@ const modes = [
   <body data-mode={mode}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
-      <a class="brand" href={u()}>Le Ngoc Thao</a>
+      <a class="brand" href={u()}><span class="l">Le Ngoc Thao</span><span class="s" aria-hidden="true">Thao</span></a>
       <nav aria-label="Viewing mode">
         {modes.map((m) => (
           <a class="mode" href={m.href} data-mode-link={m.id} aria-current={mode === m.id ? 'page' : undefined}>{m.label}</a>
@@ -52,11 +52,9 @@ const modes = [
     </header>
     <main id="main"><slot /></main>
     {mode !== 'low-carbon' && (
-      <div class="ctls" role="group" aria-label={mode === 'explorer' ? 'Motion, sound and companion controls' : 'Sound control'}>
+      <div class="ctls" role="group" aria-label={mode === 'explorer' ? 'Motion and sound controls' : 'Sound control'}>
         {mode === 'explorer' && <button class="ctl" type="button" id="pause-motion" aria-pressed="false"><Icon i={0} /><span class="lbl">Pause motion</span></button>}
         <SoundControl />
-        {mode === 'explorer' && <button class="ctl" type="button" id="cycle-weather"><span class="lbl">Weather: Sunny</span><span class="short" aria-hidden="true">Sun</span></button>}
-        {mode === 'explorer' && <button class="ctl" type="button" id="toggle-bot" aria-pressed="false"><span class="lbl">Hide bot</span><span class="short" aria-hidden="true">Bot</span></button>}
         <p class="sr" id="sound-live" role="status" aria-live="polite"></p>
       </div>
     )}

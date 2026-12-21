@@ -9,10 +9,11 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
 ---
 <Base title="Low-carbon view: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
   <div class="wrap">
+    <p class="kick">The light path: text only</p>
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
     <p>{profile.site.goal}</p>
-    <p>This is the text-only edition: same content as the Explorer, no images, no animation, no scripts.</p>
+    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href={u('reviewer/')}>The 60-second version</a></p>
 
     <h2>Three pieces of evidence</h2>
     {profile.highlights.map((h: any) => (
@@ -76,15 +77,22 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   </div>
 </Base>
 <style>
+  /* Same palette and shapes as Wonderland, drawn only with CSS (no images, system fonts). */
   div.wrap { padding: 1.5rem 0 2rem; }
-  article { margin-bottom: 1.5rem; }
-  details { margin: 0 0 1.5rem; }
-  summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; }
+  .kick { margin: 0; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #5a4d9a; }
+  h1 { margin-top: .2rem; }
+  h2 { margin-top: 2rem; padding-bottom: .2rem; border-bottom: 3px dotted var(--lilac); }
+  .why { padding: .8rem 1rem; border-radius: 18px; background: #f4eeff; }
+  article { margin-bottom: 1.2rem; padding: 1rem 1.2rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
+  article h3 { margin-top: 0; }
+  details { margin: 0 0 1rem; padding: 0 1rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
+  details[open] { padding-bottom: 1rem; }
+  summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; color: var(--forest); }
 </style>
 <style is:global>
   .project table { border-collapse: collapse; margin: 1rem 0; }
-  .project th, .project td { border: 1px solid #6b4a38; padding: .3rem .5rem; text-align: left; vertical-align: top; }
-  .project blockquote { margin-left: 0; padding-left: 1rem; border-left: 4px solid #a9c27e; }
+  .project th, .project td { border: 1px solid #c9b6f2; padding: .3rem .5rem; text-align: left; vertical-align: top; }
+  .project blockquote { margin-left: 0; padding-left: 1rem; border-left: 4px solid #c9b6f2; }
   .project ol.status { list-style: none; padding: 0; }
   .project ol.status li { margin-bottom: .5rem; }
   .project .sw, .project .sl { margin-right: .4rem; }

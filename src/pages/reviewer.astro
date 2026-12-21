@@ -1,62 +1,96 @@
 ---
+// The 60-second version, in the same picture-book world as the Explorer: plain semantic HTML, works with no script and no motion.
 import Base from '../layouts/Base.astro';
 import Highlights from '../components/Highlights.astro';
-import { art } from '../lib/art';
+import WlSprite from '../components/WlSprite.astro';
+import { wl } from '../lib/wl';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
-const tree = art('tree');
 const pub = profile.publications[0];
+const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf = wl('leaf-a'), letter = wl('letter'), cv = wl('cv');
 ---
 <Base title="Reviewer view: Le Ngoc Thao, Sustainable HCI" mode="reviewer" description={profile.site.goal}>
-  <div class="wrap page">
-    <header class="top">
-      <img class="enter lift" src={tree.src} width={tree.w} height={tree.h} alt="A large green tree with a small seed-shaped bot sitting at its foot" fetchpriority="high" />
-      <div>
-        <h1 class="enter" style="--i:0">{profile.person.name}</h1>
-        <p class="tagline enter" style="--i:1">{profile.site.tagline}</p>
-        <p class="enter" style="--i:2">{profile.site.intro}</p>
+  <div class="rvw">
+    <header class="hero">
+      <img class="cl" src={cloud.src} width={cloud.w} height={cloud.h} alt="" aria-hidden="true" />
+      <div class="wrap top">
+        <div class="who enter lift">
+          <img class="thao" src={thao.src} width={thao.w} height={thao.h} alt="Thao, the author, drawn as a paper-cut girl in a lilac jumper, sitting" fetchpriority="high" />
+          <WlSprite name="bot-faces" class="bot" f={0} eager label="Seed bot, a little seed with lilac leaves" />
+        </div>
+        <div class="words">
+          <p class="kick enter" style="--i:0">The 60-second version</p>
+          <h1 class="enter" style="--i:1">{profile.person.name}</h1>
+          <p class="tagline enter" style="--i:2">{profile.site.tagline}</p>
+          <p class="enter" style="--i:3">{profile.site.intro}</p>
+          <p class="actions enter" style="--i:4">
+            <a class="btn" href={u(profile.site.cv_href)}>Open my CV (PDF)</a>
+            <a class="btn alt" href={u('explorer/')}>Take the long way</a>
+          </p>
+        </div>
       </div>
+      <img class="meadow" src={meadow.src} srcset={meadow.srcset} sizes="100vw" width={meadow.w} height={meadow.h} alt="" aria-hidden="true" />
     </header>
 
-    <section class="rv" aria-labelledby="goal">
-      <h2 id="goal">Why this page</h2>
-      <p>{profile.site.goal}</p>
-      <p class="edu">B.Sc. in Information Technology (Computer Vision), HCMUS, 2025. GPA 8.36/10 (3.64/4.0); thesis 9.8/10. Research interests: {profile.site.research_interests}</p>
-    </section>
+    <div class="wrap page">
+      <section class="note rv" aria-labelledby="goal">
+        <h2 id="goal">Why this page</h2>
+        <p>{profile.site.goal}</p>
+        <p class="edu">B.Sc. in Information Technology (Computer Vision), HCMUS, 2025. GPA 8.36/10 (3.64/4.0); thesis 9.8/10. Research interests: {profile.site.research_interests}</p>
+      </section>
 
-    <section class="rv" aria-labelledby="three">
-      <h2 id="three">Three pieces of evidence</h2>
-      <Highlights />
-    </section>
+      <section aria-labelledby="three">
+        <h2 id="three" class="rv">Three pieces of evidence</h2>
+        <Highlights />
+      </section>
 
-    <section class="rv" aria-labelledby="how">
-      <h2 id="how">How I work with people</h2>
-      <ul>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
-      <p><span class="draft">Draft: {profile.participatory_todo}</span></p>
-    </section>
+      <section class="note rv" aria-labelledby="how">
+        <h2 id="how">How I work with people</h2>
+        <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
+        <p><span class="draft">Draft: {profile.participatory_todo}</span></p>
+      </section>
 
-    <section class="rv" aria-labelledby="pub">
-      <h2 id="pub">Publication</h2>
-      <p>{pub.authors}. “{pub.title}.” <em>{pub.venue}</em>. <a href={`https://doi.org/${pub.doi}`}>doi:{pub.doi}</a>. {pub.note}</p>
-    </section>
+      <section class="note rv" aria-labelledby="pub">
+        <h2 id="pub">Publication</h2>
+        <p>{pub.authors}. “{pub.title}.” <em>{pub.venue}</em>. <a href={`https://doi.org/${pub.doi}`}>doi:{pub.doi}</a>. {pub.note}</p>
+      </section>
 
-    <section class="rv" aria-labelledby="next">
-      <h2 id="next">Next step</h2>
-      <p class="actions">
-        <a class="btn" href={u(profile.site.cv_href)}>Open my CV (PDF)</a>
-        <a class="btn alt" href={`mailto:${profile.person.email}`}>Email me</a>
-        <a class="btn alt" href={u('explorer/')}>Explore the roots</a>
-      </p>
-    </section>
+      <section class="next rv" aria-labelledby="next">
+        <h2 id="next">Next step</h2>
+        <ul class="ends">
+          <li><a href={u(profile.site.cv_href)}><img src={cv.src} width={cv.w} height={cv.h} alt="" loading="lazy" /><span>Open my CV (PDF)</span></a></li>
+          <li><a href={`mailto:${profile.person.email}`}><img src={letter.src} width={letter.w} height={letter.h} alt="" loading="lazy" /><span>Write to me</span></a></li>
+        </ul>
+        <p class="alt">Have more time? <a href={u('explorer/')}>Walk through Wonderland</a>, one door per project. Want it lighter? <a href={u('low-carbon/')}>The text-only page</a>.</p>
+      </section>
+    </div>
   </div>
 </Base>
 <style>
-  .page { padding: 1.5rem 0 2rem; }
-  .top { display: grid; gap: 1rem; align-items: center; margin-bottom: 1.5rem; }
-  .top img { width: min(100%, 22rem); justify-self: center; }
-  @media (min-width: 40rem) { .top { grid-template-columns: 18rem 1fr; } }
-  .tagline { font-family: var(--font-hand); font-size: 1.5rem; color: var(--earth); margin: 0 0 .5rem; }
-  section { margin-bottom: 2rem; }
-  .edu { font-size: .95rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .hero { position: relative; overflow: hidden; padding: 2rem 0 0; background: linear-gradient(#d9eeff, #eaf4ff 45%, #fff6e6 85%, #e6f6dc); }
+  .cl { position: absolute; top: 1.2rem; right: 6%; width: clamp(6rem, 14vw, 10rem); opacity: .9; }
+  .top { position: relative; display: grid; gap: 1rem; align-items: end; width: min(100% - 2rem, 60rem); }
+  @media (min-width: 44rem) { .top { grid-template-columns: 15rem 1fr; gap: 2rem; } }
+  .who { position: relative; justify-self: center; width: min(62vw, 15rem); }
+  .thao { display: block; width: 82%; }
+  .who :global(.bot) { position: absolute; right: 0; bottom: 2%; width: 34%; }
+  .words { padding-bottom: 1rem; }
+  .kick { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; color: #5a4d9a; }
+  h1 { margin: .2rem 0; font-size: clamp(2.2rem, 6vw, 3.6rem); text-shadow: 0 3px 0 #fffbf5; }
+  .tagline { margin: 0 0 .6rem; font-family: var(--font-hand); font-style: italic; font-weight: 600; font-size: 1.45rem; color: var(--forest); }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+  .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -1.5rem; }
+  .page { padding: 2rem 0 3rem; display: grid; gap: 2.2rem; }
+  .note { padding: 1.2rem 1.4rem; background: var(--paper); border-radius: 26px; box-shadow: 0 0 0 4px #efe8ff, 0 10px 24px rgba(62, 53, 82, .08); }
+  .note p:last-child { margin-bottom: 0; }
+  .edu { font-size: .95rem; color: #554a6e; }
+  .leafy { list-style: none; padding: 0; margin: 0 0 1rem; }
+  .leafy li { position: relative; padding-left: 2rem; margin-bottom: .5rem; }
+  .leafy li::before { content: ""; position: absolute; left: 0; top: .2rem; width: 1.3rem; height: 1.3rem; background: var(--leaf) center / contain no-repeat; }
+  .next { text-align: center; }
+  .ends { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+  .ends a { display: grid; justify-items: center; gap: .3rem; min-width: 8rem; padding: .4rem; color: var(--ink); font-family: var(--font-hand); font-weight: 700; font-size: 1.1rem; text-decoration: none; border-radius: 18px; }
+  .ends img { width: 5.5rem; transition: transform .35s var(--spring); }
+  .ends a:hover img, .ends a:focus-visible img { transform: translateY(-4px) rotate(-4deg); }
+  .alt { max-width: 34rem; margin-inline: auto; }
 </style>

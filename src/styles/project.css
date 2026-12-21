@@ -192,3 +192,4 @@ html:not([data-motion="off"]) .dscroll { scroll-behavior: smooth; }
 .casebtn svg { width: 1.1rem; height: 1.1rem; transition: transform .25s var(--spring); }
 .casebtn:hover { background: #fff; color: var(--earth); }
 .casebtn:hover svg { transform: translateX(3px); }
+.ppage a, .project a { overflow-wrap: anywhere; } /* long URLs must wrap at 320 px */

@@ -1,30 +1,44 @@
 ---
+// The three pieces of evidence, as picture-book cards: each wears the colour and the room picture of its door in the Explorer.
 import { profile } from '../lib/data';
 import { projectById } from '../lib/project';
+import { wl } from '../lib/wl';
 const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
+const door: Record<string, string> = { ncku: 'hailin', miva: 'miva', soict: '3dgs' };
+const tint: Record<string, string> = { hailin: '#bfebd9', miva: '#d7f2b0', '3dgs': '#fff0b3', juju: '#bfe3ff', logit: '#ffd3c2' };
 ---
 <ol class="hl">
-  {profile.highlights.map((h: any, i: number) => (
-    <li class="rv" style={`--i:${i}`}>
-      <article>
-        <p class="meta"><span class="n" aria-hidden="true">{i + 1}</span> {h.when}</p>
-        <h3>{h.title}</h3>
-        <p class="org">{h.org}<br /><em>{h.role}</em></p>
-        <p>{h.summary}</p>
-        <ul>{h.points.map((p: string) => <li>{p}</li>)}</ul>
-        <p>{h.tags.map((t: string) => <span class="tag">{lens[t]}</span>)} {h.todo && <span class="draft">Draft: {h.todo}</span>}</p>
-        {projectById(h.id) && <p class="more"><a class="btn alt" href={projectById(h.id)!.href}>Read the full project</a></p>}
-      </article>
-    </li>
-  ))}
+  {profile.highlights.map((h: any, i: number) => {
+    const d = door[h.id];
+    const pic = d ? wl(`room-${d}`) : null;
+    return (
+      <li class="rv" style={`--i:${i};--c:${d ? tint[d] : '#e7dcff'}`}>
+        <article>
+          {pic && <img class="pic" src={pic.src} width={pic.w} height={pic.h} alt="" loading="lazy" decoding="async" />}
+          <div class="body">
+            <p class="meta"><span class="n" aria-hidden="true">{i + 1}</span> {h.when}</p>
+            <h3>{h.title}</h3>
+            <p class="org">{h.org}<br /><em>{h.role}</em></p>
+            <p>{h.summary}</p>
+            <ul>{h.points.map((p: string) => <li>{p}</li>)}</ul>
+            <p class="tags">{h.tags.map((t: string) => <span class="tag">{lens[t]}</span>)} {h.todo && <span class="draft">Draft: {h.todo}</span>}</p>
+            {projectById(h.id) && <p class="more"><a class="btn alt" href={projectById(h.id)!.href}>Read the full project</a></p>}
+          </div>
+        </article>
+      </li>
+    );
+  })}
 </ol>
 <style>
-  .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-  .hl article { background: var(--paper); border: 2px solid var(--earth-deep); border-radius: 18px 14px 20px 12px; padding: 1rem 1.1rem; transition: translate .3s var(--spring); }
-  .hl article:hover { translate: 0 -3px; }
-  .meta { margin: 0 0 .2rem; color: var(--earth); font-size: .95rem; }
-  .n { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--forest); color: var(--cream); font-family: var(--font-hand); }
+  .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.4rem; }
+  .hl article { overflow: hidden; background: var(--paper); border-radius: 26px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 85%, #fff), 0 10px 24px rgba(62, 53, 82, .1); transition: transform .35s var(--spring); }
+  .hl article:hover { transform: translateY(-3px) rotate(-.3deg); }
+  .pic { display: block; width: 100%; height: auto; max-height: 13rem; object-fit: cover; background: color-mix(in srgb, var(--c) 45%, #fff); }
+  .body { padding: 1rem 1.2rem 1.2rem; }
+  .meta { margin: 0 0 .3rem; color: var(--earth); font-size: .95rem; font-weight: 700; }
+  .n { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; margin-right: .2rem; border-radius: 50%; background: var(--c); color: var(--ink); font-family: var(--font-hand); font-weight: 800; }
   .org { margin-bottom: .6rem; }
   article ul { padding-left: 1.2rem; margin: 0 0 .8rem; }
+  article ul li::marker { color: var(--lilac-d); }
   .more { margin: .4rem 0 0; }
 </style>

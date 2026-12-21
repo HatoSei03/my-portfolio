@@ -1,39 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import { art } from '../lib/art';
+import WlSprite from '../components/WlSprite.astro';
+import { wl } from '../lib/wl';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
 
 const cards = [
-  { id: 'reviewer', img: 'gate-1', title: 'Reviewer', time: '60 seconds', text: 'A short, plain page: goal, three highlights, how I work, publication, CV, contact. Best if you are short on time.', href: u('reviewer/'), alt: 'A leaf with a clock on it' },
+  { id: 'reviewer', art: 'sign-1', title: 'Reviewer', time: '60 seconds', text: 'A short, plain page: goal, three highlights, how I work, publication, CV, contact. Best if you are short on time.', href: u('reviewer/') },
   // The gate text once also named "the mushroom network and the seed vault"; restore it together with those sections (hidden 2026-12-20).
-  { id: 'explorer', img: 'gate-2', title: 'Explorer', time: '5 to 10 minutes', text: 'Scroll down from the treetop to the roots, with a small bot for company.', href: u('explorer/'), alt: 'A wooden door set into a tree trunk' },
-  { id: 'low-carbon', img: 'gate-3', title: 'Low-carbon', time: 'lightest', text: 'The same content as text only: no images, no animation, no scripts.', href: u('low-carbon/'), alt: 'A seedling under a small sun' },
+  { id: 'explorer', art: 'door-big', title: 'Explorer', time: '5 to 10 minutes', text: 'Thao in Wonderland: a pop-up picture book. Pop a question, fall through the roots, open one door per project, plant a question of your own.', href: u('explorer/') },
+  { id: 'low-carbon', art: 'door-leaf', title: 'Low-carbon', time: 'lightest', text: 'The same content as text only: no images, no animation, no scripts.', href: u('low-carbon/') },
 ];
+const meadow = wl('meadow'), sun = wl('sun');
 ---
 <Base title="Le Ngoc Thao: Sustainable HCI portfolio" mode="gate">
-  <section class="gate wide">
-    <h1 class="enter" style="--i:0">{profile.person.name}</h1>
-    <p class="tagline enter" style="--i:1">{profile.site.tagline}</p>
-    <p class="lead enter" style="--i:2">{profile.site.intro}</p>
-    <h2 id="choose" class="enter" style="--i:3">Choose how to read this site</h2>
-    <p class="enter" style="--i:3">You can switch at any time from the bar at the top. <span id="last" hidden></span></p>
-    <ul class="cards" aria-labelledby="choose">
-      {cards.map((c, n) => {
-        const a = art(c.img);
-        return (
+  <section class="gate">
+    <img class="sun" src={sun.src} width={sun.w} height={sun.h} alt="" aria-hidden="true" />
+    <div class="wide in">
+      <WlSprite name="bot-wave" class="bot enter lift" f={2} eager label="Seed bot, a little seed with lilac leaves, waving hello" />
+      <h1 class="enter" style="--i:0">{profile.person.name}</h1>
+      <p class="tagline enter" style="--i:1">{profile.site.tagline}</p>
+      <p class="lead enter" style="--i:2">{profile.site.intro}</p>
+      <h2 id="choose" class="enter" style="--i:3">Choose how to read this site</h2>
+      <p class="enter" style="--i:3">You can switch at any time from the bar at the top. <span id="last" hidden></span></p>
+      <ul class="cards" aria-labelledby="choose">
+        {cards.map((c, n) => (
           <li class="enter" style={`--i:${n + 4}`}>
             <a class="card" href={c.href} data-mode-link={c.id}>
-              <img src={a.src} width={a.w} height={a.h} alt={c.alt} decoding="async" />
+              <span class="pic"><WlSprite name={c.art} class="art" /></span>
               <span class="t">{c.title}</span>
               <span class="time">{c.time}</span>
               <span class="x">{c.text}</span>
             </a>
           </li>
-        );
-      })}
-    </ul>
-    <p class="note enter" style="--i:7">This site is itself a small piece of sustainable interaction design. <a href={u('design-notes/')}>Design notes</a> explain what it costs and what I traded off.</p>
+        ))}
+      </ul>
+      <p class="note enter" style="--i:7">This site is itself a small piece of sustainable interaction design. <a href={u('design-notes/')}>Design notes</a> explain what it costs and what I traded off.</p>
+    </div>
+    <img class="meadow" src={meadow.src} srcset={meadow.srcset} sizes="100vw" width={meadow.w} height={meadow.h} alt="" aria-hidden="true" />
   </section>
 </Base>
 <script>
@@ -45,18 +49,25 @@ const cards = [
   } catch (e) {}
 </script>
 <style>
-  .gate { padding: 2.5rem 0 3rem; text-align: center; }
-  .tagline { font-family: var(--font-hand); font-size: 1.6rem; color: var(--earth); margin: 0 0 .5rem; }
+  .gate { position: relative; overflow: hidden; padding: 2rem 0 0; text-align: center; background: linear-gradient(#d9eeff, #eaf4ff 35%, #fff6e6 80%, #e6f6dc); }
+  .sun { position: absolute; right: 4%; top: 1rem; width: clamp(4rem, 9vw, 7rem); }
+  .in { position: relative; }
+  .gate :global(.bot) { width: 5rem; margin: 0 auto .4rem; }
+  h1 { text-shadow: 0 3px 0 #fffbf5, 0 6px 0 rgba(165, 139, 224, .35); }
+  .tagline { font-family: var(--font-hand); font-style: italic; font-weight: 600; font-size: 1.5rem; color: var(--forest); margin: 0 0 .5rem; }
   .lead { max-width: 36rem; margin-inline: auto; }
-  .cards { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); text-align: left; }
-  .card { display: grid; gap: .25rem; justify-items: start; height: 100%; padding: 1rem; background: var(--paper); border: 2px solid var(--earth-deep); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
-  .card { border-radius: 20px 14px 22px 12px; transition: translate .3s var(--spring), rotate .3s var(--spring); }
-  .card:hover, .card:focus-visible { background: #fff; translate: 0 -5px; rotate: -.6deg; }
-  li:nth-child(even) .card:hover { rotate: .6deg; }
-  .card img { transition: transform .4s var(--spring); }
-  .card:hover img { transform: scale(1.07) rotate(3deg); }
-  .card img { width: 8rem; height: auto; justify-self: center; margin-bottom: .5rem; }
-  .card .t { font-family: var(--font-hand); font-size: 1.7rem; color: var(--forest); line-height: 1.1; }
-  .card .time { font-size: .9rem; color: var(--earth); }
+  .cards { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); text-align: left; }
+  .card { display: grid; gap: .25rem; justify-items: start; height: 100%; padding: 1.1rem 1.2rem 1.3rem; background: var(--paper); border-radius: 26px; box-shadow: 0 0 0 4px #efe8ff, 0 10px 24px rgba(62, 53, 82, .1); text-decoration: none; color: var(--ink); transition: transform .35s var(--spring), box-shadow .2s; }
+  .card:hover, .card:focus-visible { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 0 0 4px var(--lilac), 0 14px 28px rgba(62, 53, 82, .14); }
+  li:nth-child(even) .card:hover { transform: translateY(-5px) rotate(.6deg); }
+  .pic { display: grid; place-items: end center; justify-self: center; height: 8.5rem; margin-bottom: .4rem; }
+  .pic :global(.art) { height: 100%; width: auto; transition: transform .4s var(--spring); }
+  .pic :global(.art img) { transition: transform 0s; }
+  .card:hover .pic :global(.art), .card:focus-visible .pic :global(.art) { transform: scale(1.06); }
+  li:not(:first-child) .card:hover .pic :global(.art img), li:not(:first-child) .card:focus-visible .pic :global(.art img) { transform: translateX(calc(-100% / var(--n))); }
+  li:first-child .pic :global(.art) { height: 62%; margin-bottom: 1rem; }
+  .card .t { font-family: var(--font-hand); font-weight: 700; font-size: 1.7rem; color: var(--ink); line-height: 1.1; }
+  .card .time { font-size: .9rem; font-weight: 800; color: var(--earth); }
   .note { max-width: 36rem; margin-inline: auto; font-size: .95rem; }
+  .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -1rem; }
 </style>

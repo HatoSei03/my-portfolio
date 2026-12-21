@@ -45,7 +45,7 @@ highlights:
     points:
       - Interviewed two local residents and a national park officer, and ran a field observation form, so the agent's scenarios start from local views. These informed the design; they did not co-design it.
       - Built the Unity prototype (scenario flow, dialogue state machine, animation, eye tracking, choice logging) and gave both conditions the same facts, options and consequence cards, so the only difference is how they are delivered.
-      - Chose the measures and the sample (adapted state empathy as the main outcome, N = 36) and states the limits plainly: eye tracking is not yet accurate, and the main study needs ethics approval.
+      - 'Chose the measures and the sample (adapted state empathy as the main outcome, N = 36) and states the limits plainly: eye tracking is not yet accurate, and the main study needs ethics approval.'
     tags: [xr, empathy, sustain, ai]
   - id: miva
     title: "Miva: an ecological representative for planetary futures"
@@ -58,7 +58,7 @@ highlights:
       it was not built or tested as a system.
     points:
       - Led a team of three; designed the character Miva by hand, with feedback from my teammates, and wrote the scenario of Miva at the decision table.
-      - Method: desk research and speculative design, so the concept has not been tested with users. Presented it through a poster, a video and a pitch at OzCHI in Sydney.
+      - 'Method: desk research and speculative design, so the concept has not been tested with users. Presented it through a poster, a video and a pitch at OzCHI in Sydney.'
     tags: [ai, sustain, empathy]
   - id: soict
     title: Text-driven 3D interior scene generation
