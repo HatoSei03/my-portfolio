@@ -208,7 +208,7 @@ bot:
 
 # "Thao in Wonderland" Explorer (2026-12-21). Every line here is a DRAFT the owner will rewrite in their own voice.
 wonderland:
-  hello: "Hi, I'm Thao. I\u00a0wonder\u00a0a\u00a0lot."
+  hello: ["Nice to meet you,", "I'm Thao.", "I wonder a lot…"] # one line each, printed on the book page
   canopy:
     - "Why do we design for nature without asking nature?"
     - "Who speaks for a place that cannot speak?"

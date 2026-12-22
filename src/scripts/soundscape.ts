@@ -101,6 +101,7 @@ export function createSoundscape() {
       const AC = window.AudioContext || (window as any).webkitAudioContext;
       if (!AC) throw new Error('Web Audio is not available');
       ctx = new AC() as AudioContext;
+      for (const k in last) delete last[k]; // a new audio clock starts at 0: old times would keep every effect silent until it caught up
       onState = o.onState ?? null;
       const changed = () => onState?.();
       ctx.addEventListener('statechange', changed);

@@ -27,7 +27,7 @@ const meadow = wl('meadow'), sun = wl('sun');
       <ul class="cards" aria-labelledby="choose">
         {cards.map((c, n) => (
           <li class="enter" style={`--i:${n + 4}`}>
-            <a class="card" href={c.href} data-mode-link={c.id} data-hover={{ reviewer: 'tick', explorer: 'door:0', 'low-carbon': 'leaf' }[c.id]}>
+            <a class="card" href={c.href} data-mode-link={c.id} data-sfx="tap" data-hover={{ reviewer: 'tick', explorer: 'door:0', 'low-carbon': 'leaf' }[c.id]}>
               <span class="pic">{c.art === "clock" ? <ClockDoor class="art" /> : <WlSprite name={c.art} class="art" />}</span>
               <span class="t">{c.title}</span>
               <span class="time">{c.time}</span>

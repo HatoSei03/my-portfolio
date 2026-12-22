@@ -133,12 +133,12 @@ export function initSound() {
     if (typing) return;
     toggle();
   });
-  // Small sounds for the whole site. Every link and button gives a soft tap, unless it has a sound of its own (data-sfx="...", or
-  // "none" when the page's script plays one). data-hover="name:number" gives a sound when a mouse arrives; touch and keys do not trigger it.
+  // Small sounds, only for things that move: data-sfx="name:number" plays on click ("none" when the page's script plays one).
+  // data-hover="name:number" plays when a mouse arrives; only the doors, the letter and the CV have it, so moving the mouse stays quiet.
   document.addEventListener('click', (e) => {
-    const el = (e.target as Element).closest?.<HTMLElement>('a[href], button, summary');
-    if (!el || el.hasAttribute('data-sound-toggle')) return;
-    const [name, i] = (el.dataset.sfx ?? 'tap').split(':');
+    const el = (e.target as Element).closest?.<HTMLElement>('[data-sfx]');
+    if (!el) return;
+    const [name, i] = el.dataset.sfx!.split(':');
     if (name !== 'none') sfx(name as Sfx, Number(i) || 0);
   }, true);
   document.addEventListener('pointerover', (e) => {

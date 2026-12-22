@@ -325,3 +325,11 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Mode page at 375 px: the header was 5 px too wide; fixed.
 - `measure.mjs`: its sound part follows the new player, but has not been run.
 - Checked in Chromium: loop, volume, on and off, page change, every effect gives output, full volume peaks at about -2 dBFS, also with reduced motion; no page errors. Not checked: Safari, Firefox, and how it sounds to a listener. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.11 (title, greeting, quieter effects)
+- Title: "Wonderland" hangs like a garland, letter by letter, "Thao in" sits in its dip and a leafy vine follows below (drawn in code, no download, no motion). More air between the lines; the clouds behind the words are fainter. Screen readers get the plain title.
+- Greeting: printed straight on the left page in three lines, sized with the book, no box. Text as the owner wrote it: "Nice to meet you, I'm Thao. I wonder a lot…"
+- Falling things: only the picture turns; its label stays level and is larger.
+- Fix: after sound was switched off and on again, effects stayed silent. The "not twice in a row" check compared times with the old audio clock; a new clock starts at 0. The times are now cleared.
+- Effects play on click, only for things that move. Hover sounds are left on the doors, the letter and the CV; Seed bot's run, fall and landing keep theirs.
+- Checked in Chromium at 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no page errors; every tested effect sounds after off and on, also when switched quickly. Not re-measured, as asked earlier.
