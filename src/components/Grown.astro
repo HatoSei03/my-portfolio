@@ -1,0 +1,140 @@
+---
+// What the five projects grew into, between the hall of doors and the seed garden: how the author's way of working changed, how the work
+// meets AISS, what comes next, and skills with the project that shows each one. All words come from profile.yaml, shared with Low-carbon.
+import { wl } from '../lib/wl';
+import { profile } from '../lib/data';
+interface Props { tint: Record<string, string> }
+const { tint } = Astro.props;
+const names: Record<string, string> = { 'Hai-Lin': 'hailin', Miva: 'miva', '3DGS': '3dgs', JUJU: 'juju', LOGiT: 'logit' };
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+// "LOGiT (2024): we designed..." becomes a step with its project's sprout; "Next" is a seed that is not planted yet
+const steps = profile.participatory.map((line: string) => {
+  const [, name, year, text] = line.match(/^(.+?)(?: \((\d{4})\))?: ([\s\S]+)$/)!;
+  const slug = names[name];
+  return { name, year, text: cap(text), c: slug ? tint[slug] : '#c9b6f2', art: wl(slug ? `sprout-${slug}` : 'seed-1'), next: !slug };
+});
+const fit = profile.fit.map((f: any, i: number) => ({ ...f, next: cap(f.next), leaf: wl(['leaf-a', 'leaf-b', 'leaf-c', 'leaf-a'][i % 4]) }));
+// "interviews (Hai-Lin)": the project in brackets becomes a coloured label; other brackets stay in the sentence
+const skills = profile.skills_by_evidence.map((s: any) => ({
+  group: s.group,
+  items: s.text.split('; ').map((t: string) => {
+    const m = t.match(/^(.*) \(([^()]+)\)$/), from = m ? m[2].split(', ') : [];
+    return m && from.every((n) => names[n]) ? { text: cap(m[1]), from } : { text: cap(t), from: [] };
+  }),
+}));
+const thao = wl('thao-sit'), key = wl('key');
+---
+<section class="grown" id="grown" aria-label="What the projects taught me, and what comes next">
+  <div class="wrap">
+    <h2 id="wl-pd">How I am learning participatory design</h2>
+    <p class="sub">{profile.participatory_intro}</p>
+    <div class="path">
+      <svg class="stem" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 100C8 104 14 94 20 88S34 78 40 72S54 54 60 50S74 32 80 26S92 6 98 0" /></svg>
+      <ol class="steps" role="list">
+        {steps.map((s: any, i: number) => (
+          <li class:list={['step rv', { next: s.next }]} style={`--c:${s.c};--i:${i};--k:${i}`}>
+            <img src={s.art.src} width={s.art.w} height={s.art.h} alt="" loading="lazy" decoding="async" />
+            <div class="slip"><h3>{s.name}{s.year && <span> {s.year}</span>}</h3><p>{s.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <h2 id="wl-fit">Where my work meets AISS</h2>
+    <ul class="fits" role="list">
+      {fit.map((f: any, i: number) => (
+        <li class="fit rv" style={`--i:${i % 2}`}>
+          <h3><img src={f.leaf.src} width={f.leaf.w} height={f.leaf.h} alt="" loading="lazy" decoding="async" />{f.theme}</h3>
+          <div class="have"><h4>What I have done</h4><p>{f.have}</p></div>
+          <div class="learn"><h4>Still to learn</h4><p>{f.next}</p></div>
+        </li>
+      ))}
+    </ul>
+
+    <h2 id="wl-next">What I want to study next</h2>
+    <div class="letter rv">
+      <img class="me" src={thao.src} width={thao.w} height={thao.h} alt="Thao sitting cross-legged, looking up and thinking" loading="lazy" decoding="async" />
+      <div class="sheet">
+        {profile.direction.text.map((p: string) => <p>{p}</p>)}
+        <img class="key" src={key.src} width={key.w} height={key.h} alt="" loading="lazy" decoding="async" />
+      </div>
+    </div>
+
+    <h2 id="wl-skills">Skills, and where I used them</h2>
+    <ul class="skills" role="list">
+      {skills.map((s: any, i: number) => (
+        <li class="skill rv" style={`--i:${i}`}>
+          <h3>{s.group}</h3>
+          <ul role="list">{s.items.map((t: any) => <li>{t.text}{t.from.length > 0 && <span class="from"><span class="vh"> in </span>{t.from.map((n: string) => <a href={`#door-${names[n]}`} style={`--c:${tint[names[n]]}`}>{n}</a>)}</span>}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .grown { position: relative; padding: 1.5rem 0 5rem; color: #f4eeff; background: linear-gradient(#2a2540, #3b3263 30%, #3b3263 70%, #2a2540); }
+  .grown h2 { color: #f4eeff; font-size: clamp(1.8rem, 4.4vw, 2.9rem); text-wrap: balance; scroll-margin-top: 5rem; }
+  .grown h2:not(:first-child) { margin-top: clamp(4rem, 9vw, 6.5rem); margin-bottom: 1.8rem; }
+  .grown h3, .grown h4 { color: #3e3552; margin: 0; }
+  .grown p { margin: 0; }
+  .grown .sub { color: #e2d8ff; margin: 0 auto 2rem; }
+
+  /* the path: every project grows a little higher than the one before; the last step is still a seed */
+  .path { position: relative; }
+  .stem { position: absolute; left: 2.2rem; top: 2rem; width: 6px; height: calc(100% - 6rem); background: #8fb07c; border-radius: 6px; }
+  .stem path { display: none; }
+  .steps { position: relative; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+  .step { display: grid; grid-template-columns: 4.8rem 1fr; gap: .8rem; align-items: center; }
+  .step > img { width: 100%; height: auto; }
+  .step.next > img { width: 3.2rem; justify-self: center; }
+  .slip { padding: .9rem 1.1rem 1rem; border-radius: 20px; background: #fffbf5; color: #3e3552; box-shadow: 0 0 0 4px var(--c), 0 10px 22px rgba(0, 0, 0, .22); }
+  .slip h3 { font-size: 1.25rem; }
+  .slip h3 span { font-family: var(--font-body, inherit); font-size: .85rem; font-weight: 800; color: #6b5aa6; }
+  .slip p { margin-top: .25rem; line-height: 1.45; }
+  .next .slip { background: #4a3f78; color: #fffbf5; box-shadow: none; outline: 3px dashed var(--c); outline-offset: 0; }
+  .next .slip h3 { color: #ffe7a6; }
+  @media (min-width: 64rem) {
+    .stem { left: 0; top: 4.6rem; width: 100%; height: 8rem; background: none; overflow: visible; }
+    .stem path { display: block; fill: none; stroke: #8fb07c; stroke-width: 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .steps { grid-template-columns: repeat(5, 1fr); gap: 1rem; align-items: start; }
+    .step { grid-template-columns: 1fr; justify-items: center; gap: .7rem; margin-top: calc((4 - var(--k)) * 2rem); }
+    .step > img { width: 6rem; height: 5.3rem; object-fit: contain; object-position: 50% 100%; }
+    .step.next > img { width: 4rem; }
+    .slip { width: 100%; }
+  }
+
+  /* each area of AISS: the filled half is done, the dashed half is still open */
+  .fits, .skills, .skill ul { list-style: none; margin: 0; padding: 0; }
+  .fits { display: grid; gap: 1.4rem; }
+  .fit { display: grid; gap: .8rem; align-content: start; padding: 1.2rem 1.3rem 1.3rem; border-radius: 26px; background: #fffbf5; color: #3e3552; box-shadow: 0 0 0 4px #c9b6f2, 0 12px 26px rgba(0, 0, 0, .22); }
+  .fit h3 { display: flex; align-items: center; gap: .6rem; font-size: 1.3rem; line-height: 1.2; }
+  .fit h3 img { width: 2.3rem; height: auto; flex: none; }
+  .fit h4 { font-family: inherit; font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: #5a4d9a; }
+  .fit .have, .fit .learn { padding: .8rem 1rem .9rem; border-radius: 18px; line-height: 1.45; }
+  .fit .have { background: #e4f3dc; }
+  .fit .learn { border: 3px dashed #b39be6; }
+  @media (min-width: 52rem) { .fits { grid-template-columns: 1fr 1fr; } .fit { grid-template-rows: auto 1fr auto; } }
+
+  /* a letter from Thao, with the key it speaks about */
+  .letter { display: grid; justify-items: center; }
+  .letter .me { position: relative; z-index: 1; width: 9rem; height: auto; margin-bottom: -1.4rem; }
+  .sheet { position: relative; display: grid; gap: 1rem; padding: 2.2rem 1.4rem 1.6rem; border-radius: 26px; background: #fff6e0; color: #3e3552; font-size: 1.06rem; line-height: 1.6; box-shadow: 0 0 0 4px #ffe7a6, 0 14px 30px rgba(0, 0, 0, .25); }
+  .key { width: 3.6rem; height: auto; justify-self: center; transform: rotate(14deg); }
+  @media (min-width: 52rem) {
+    .letter { grid-template-columns: 15rem minmax(0, 42rem); justify-content: center; align-items: end; }
+    .letter .me { width: 15rem; margin: 0 -1.8rem -1rem 0; justify-self: end; }
+    .sheet { padding: 2rem 5.5rem 2rem 3rem; }
+    .key { position: absolute; right: 1.2rem; bottom: 1.4rem; }
+  }
+
+  .skills { display: grid; gap: 1.2rem; }
+  .skill { padding: 1.1rem 1.2rem 1.2rem; border-radius: 22px; background: #fffbf5; color: #3e3552; box-shadow: 0 0 0 4px #c9b6f2, 0 10px 22px rgba(0, 0, 0, .22); }
+  .skill h3 { font-size: 1.25rem; margin-bottom: .5rem; }
+  .skill ul { display: grid; gap: .8rem; line-height: 1.4; }
+  .from { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .3rem; }
+  .from a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 99px; background: var(--c); color: #2a2540; font-size: .88rem; font-weight: 800; text-decoration: none; }
+  .from a:hover { text-decoration: underline; }
+  @media (min-width: 40rem) { .skills { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .skills { grid-template-columns: repeat(3, 1fr); } }
+</style>

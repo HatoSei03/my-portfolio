@@ -9,7 +9,7 @@ import { co2 } from '@tgwf/co2';
 
 const SETTLE_MS = 14000; // every one-off animation on the Explorer has ended by then (the breeze, started at 5.6 s, is the last)
 const base = process.argv[2] || 'http://127.0.0.1:4321/';
-const pages = { gate: '', reviewer: 'reviewer/', explorer: 'explorer/', 'low-carbon': 'low-carbon/', 'design-notes': 'design-notes/' };
+const pages = { gate: '', explorer: 'explorer/', 'low-carbon': 'low-carbon/', 'design-notes': 'design-notes/' };
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const swd = new co2({ model: 'swd', version: 4 });
 const isText = (t = '') => /(html|css|javascript|json|svg|xml|text)/.test(t);
@@ -132,7 +132,6 @@ out.settleCpuPercent = { 'explorer first 8 s (motion on)': await settleCpu('expl
 console.log('settling CPU %', out.settleCpuPercent);
 
 out.idleCpuPercent = {
-  reviewer: await idleCpu('reviewer/', 'on'),
   'low-carbon': await idleCpu('low-carbon/', 'on'),
   'explorer (motion on)': await idleCpu('explorer/', 'on'),
   'explorer (motion paused)': await idleCpu('explorer/', 'off'),
@@ -156,25 +155,18 @@ async function frames(throttle) {
 out.explorerScroll = { cpu1x: await frames(1), cpu4x: await frames(4) };
 console.log('scroll frames', JSON.stringify(out.explorerScroll));
 
-// Generated soundscape: output level of each weather mood, read from an AnalyserNode on the master bus (page exposes window.__sound only with ?soundtest).
+// Sound: output level of the music at the starting volume and of one effect (page exposes window.__sound only with ?soundtest).
 // Levels say "is it audible and not clipping"; they do not say whether it sounds good, which only a listener can judge.
 async function soundLevels() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const page = await ctx.newPage();
   await page.goto(base + 'explorer/?soundtest', { waitUntil: 'load' });
-  await page.click('#toggle-sound');
+  await page.click('[data-sound-toggle]');
   await page.waitForTimeout(3500);
   const dbfs = (v) => +(20 * Math.log10(Math.max(v, 1e-6))).toFixed(1);
-  const res = {};
-  for (const [mood, label] of [['sun', null], ['rain', 'Rain'], ['dry', 'Dry spell']]) {
-    if (label) { await page.click(`button[data-weather-set="${mood}"]`); await page.waitForTimeout(3500); }
-    const r = await page.evaluate(() => window.__sound.probe());
-    res[mood] = { peakDbfs: dbfs(r.peak), rmsDbfs: dbfs(r.rms) };
-  }
-  const label = await page.textContent('#toggle-sound .lbl');
-  await page.click('#toggle-sound');
+  const r = await page.evaluate(() => { const p = window.__sound.probe(); window.__sound.sfx('pop'); return p; });
   await ctx.close();
-  return { moods: res, buttonLabelWhenOn: label };
+  return { music: { peakDbfs: dbfs(r.music.peak), rmsDbfs: dbfs(r.music.rms) }, effect: { peakDbfs: dbfs(r.fx.peak), rmsDbfs: dbfs(r.fx.rms) } };
 }
 out.sound = await soundLevels();
 console.log('sound levels', JSON.stringify(out.sound));

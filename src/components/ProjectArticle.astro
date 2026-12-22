@@ -2,11 +2,11 @@
 import { profile } from '../lib/data';
 import { bind, photo, type Project } from '../lib/project';
 
-interface Props { project: Project; variant?: 'page' | 'text'; level?: 1 | 2 }
+interface Props { project: Project; variant?: 'page' | 'text'; level?: 1 | 2 | 3 }
 const { project: p, variant = 'page', level = 1 } = Astro.props;
 const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
-const H = (`h${level}`) as 'h1' | 'h2';
-const S = (`h${level + 1}`) as 'h2' | 'h3';
+const H = (`h${level}`) as 'h1' | 'h2' | 'h3';
+const S = (`h${level + 1}`) as 'h2' | 'h3' | 'h4';
 const text = variant === 'text';
 // the text edition has no pictures: drop figures and galleries, and push sub-headings one level down
 const prep = (html: string) => (text ? html.replace(/<div class="gallery"[\s\S]*?<\/figure><\/div>/g, '').replace(/<figure[\s\S]*?<\/figure>/g, '').replace(/<img [^>]*>/g, '') : html)

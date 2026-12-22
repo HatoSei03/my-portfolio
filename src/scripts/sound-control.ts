@@ -1,22 +1,23 @@
 // One sound control for the whole visit. Sound is off until the reader switches it on; after that the choice (on, volume,
-// weather mood, which chord is playing) is kept in sessionStorage, so it follows the reader from page to page in this tab
+// place in the track) is kept in sessionStorage, so it follows the reader from page to page in this tab
 // and is gone when the tab is closed. Nothing is stored for a later visit, and nothing is sent anywhere.
-// The synthesiser (soundscape.ts) is a separate chunk that is downloaded only when sound is switched on.
+// The music and the small sound effects (soundscape.ts) are a separate chunk; it and the music file are downloaded only when sound is on.
 // Low-carbon pages do not load this file: that mode is silent on purpose.
-import type { Mood } from './soundscape';
+import type { Mood, Sfx } from './soundscape';
 
-type Saved = { on: boolean; vol: number; mood: Mood; chord: number };
+type Saved = { on: boolean; vol: number; mood: Mood; at: number };
 type Engine = ReturnType<typeof import('./soundscape').createSoundscape>;
 
-const KEY = 'sound';
+const KEY = 'sound2'; // new name: the old music had another volume scale
+const VOL = 0.5; // the starting volume: moderate, behind the reading
 const MOODS: Mood[] = ['sun', 'rain', 'dry'];
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 function load(): Saved {
   try {
     const j = JSON.parse(sessionStorage.getItem(KEY) || '{}');
-    return { on: !!j.on, vol: clamp(typeof j.vol === 'number' ? j.vol : 0.75), mood: MOODS.includes(j.mood) ? j.mood : 'sun', chord: Number.isFinite(j.chord) ? j.chord : -1 };
-  } catch { return { on: false, vol: 0.75, mood: 'sun', chord: -1 }; }
+    return { on: !!j.on, vol: clamp(typeof j.vol === 'number' ? j.vol : VOL), mood: MOODS.includes(j.mood) ? j.mood : 'sun', at: Number.isFinite(j.at) ? j.at : 0 };
+  } catch { return { on: false, vol: VOL, mood: 'sun', at: 0 }; }
 }
 
 let st = load();
@@ -73,10 +74,9 @@ function disarm() {
 
 async function begin() {
   const e = await getEngine();
-  if (!st.on) return; // switched off while the synthesiser was loading
-  await e.start(st.mood, {
-    vol: st.vol, chord: st.chord,
-    onChord: (n) => { st.chord = n; save(); },
+  if (!st.on) return; // switched off while the music was loading
+  await e.start({
+    vol: st.vol, at: st.at,
     onState: () => { if (engine?.running) disarm(); render(); },
   });
   // if the browser has not let audio start yet, the first tap or key on this page does it
@@ -89,10 +89,12 @@ async function turnOn(by: 'user' | 'restore') {
   render();
   try { await begin(); } catch { st.on = false; save(); q('[data-sound-toggle] .lbl').forEach((l) => (l.textContent = 'Sound unavailable')); return; }
   render(by === 'user' ? 'Sound on' : '');
+  if (by === 'user') window.setTimeout(() => sfx('hello'), 60);
   document.dispatchEvent(new CustomEvent('soundchange', { detail: { on: true, by } }));
 }
 
 async function turnOff() {
+  st.at = engine?.position ?? st.at; // switched on again, the music goes on from here
   ducked = false; clearInterval(duckTimer);
   st.on = false; save(); disarm(); render('Sound off');
   await engine?.stop();
@@ -105,9 +107,13 @@ function toggle() {
   if (m === 'off') void turnOn('user'); else void turnOff();
 }
 
-export function setMood(m: Mood) { st.mood = m; save(); engine?.setMood(m); }
+export function setMood(m: Mood) { st.mood = m; save(); }
 export function getMood(): Mood { return st.mood; }
 export function soundOn() { return st.on; }
+// lowers the music just before a page script opens another page
+export function dip() { if (st.on) { engine?.fadeOut(0.22); window.setTimeout(() => engine?.fadeIn(), 3000); } }
+// one small sound effect; silent unless the reader has switched sound on
+export function sfx(name: Sfx, i = 0) { if (st.on) engine?.sfx(name, i); }
 
 export function initSound() {
   if (inited) return; inited = true;
@@ -127,6 +133,23 @@ export function initSound() {
     if (typing) return;
     toggle();
   });
+  // Small sounds, only for things that move: data-sfx="name:number" plays on click ("none" when the page's script plays one).
+  // data-hover="name:number" plays when a mouse arrives; only the doors, the letter and the CV have it, so moving the mouse stays quiet.
+  document.addEventListener('click', (e) => {
+    const el = (e.target as Element).closest?.<HTMLElement>('[data-sfx]');
+    if (!el) return;
+    const [name, i] = el.dataset.sfx!.split(':');
+    if (name !== 'none') sfx(name as Sfx, Number(i) || 0);
+  }, true);
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse' || !st.on) return;
+    const el = (e.target as Element).closest?.<HTMLElement>('[data-hover]');
+    if (!el || (e.relatedTarget as Element | null) && el.contains(e.relatedTarget as Element)) return;
+    const [name, i] = el.dataset.hover!.split(':');
+    sfx(name as Sfx, Number(i) || 0);
+  });
+  // where the music is, for the next page
+  window.addEventListener('pagehide', () => { if (st.on && engine?.enabled) { st.at = engine.position; save(); } });
   // a short dip before another page of this site opens, so the music is not cut off; the next page fades it back in
   window.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -143,7 +166,7 @@ export function initSound() {
   window.addEventListener('pageshow', (e) => {
     if (!e.persisted) return;
     st = load();
-    if (st.on && engine?.running) { engine.setMood(st.mood); engine.setVolume(st.vol); engine.fadeIn(); render(); }
+    if (st.on && engine?.running) { engine.setVolume(st.vol); engine.fadeIn(); render(); }
     else if (st.on) void turnOn('restore');
     else void engine?.stop().then(() => render());
   });
@@ -160,7 +183,7 @@ export function initSound() {
   let test = location.search.includes('soundtest');
   try { test = test || !!sessionStorage.getItem('soundtest'); } catch { /* no storage */ }
   if (test) {
-    (window as any).__sound = { probe: () => (engine ? engine.probe() : Promise.resolve({ peak: 0, rms: 0 })), get running() { return !!engine?.running; }, get saved() { return { ...st }; } };
+    (window as any).__sound = { probe: () => engine?.probe(), sfx, get track() { return engine?.track; }, get running() { return !!engine?.running; }, get saved() { return { ...st }; } };
   }
 
   render();

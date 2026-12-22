@@ -316,3 +316,42 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Owner's request: shorter lines with more meaning, playing on wonder, wonders, wonderful. The path now reads "I wonder…" (canopy), "Small wonders" (the five doors), "Your turn to wonder." (garden), "Stay wonder-full." (goodbye).
 - "Pop a bubble" was said three times on one screen; now once. Text only, no change to art or motion.
 - Checked at 1280x800 and 390x844 with reduced motion: no sideways scroll, no page errors.
+
+## 2026-12-22 · v0.6.10 (music and small sounds)
+- Owner's request: use the uploaded track as the background music, replay it at the end, start at a moderate volume, and add cute, fairy-like sounds to the interactions.
+- Music: "Bring Me The Sky" by Scott Buckley, CC BY 4.0, credited in Design notes with the changes made. `scripts/prepare-music.sh` shortens the silence at both ends, brings loud and quiet parts closer (the original goes from very quiet to very loud) and writes Opus (1.85 MB) and AAC (2.81 MB, only for browsers without Ogg Opus). It replaces the generated soundscape. The raw MP3 is not in the repository.
+- It loops, starts with the slider at 50% (about -28 LUFS by calculation), and carries on from the same place on the next page. Still off until the reader presses Sound or M; nothing is downloaded before that. Low-carbon stays silent.
+- Effects: made in code from notes in the key of the track, no files. Buttons and links, hover on doors, bubbles, Seed bot running, the stump door, falling and landing, knocking, picking a seed, planting, watering, growing. They follow the same switch and volume. A limiter keeps music and effects together from clipping.
+- Mode page at 375 px: the header was 5 px too wide; fixed.
+- `measure.mjs`: its sound part follows the new player, but has not been run.
+- Checked in Chromium: loop, volume, on and off, page change, every effect gives output, full volume peaks at about -2 dBFS, also with reduced motion; no page errors. Not checked: Safari, Firefox, and how it sounds to a listener. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.11 (title, greeting, quieter effects)
+- Title: "Wonderland" hangs like a garland, letter by letter, "Thao in" sits in its dip and a leafy vine follows below (drawn in code, no download, no motion). More air between the lines; the clouds behind the words are fainter. Screen readers get the plain title.
+- Greeting: printed straight on the left page in three lines, sized with the book, no box. Text as the owner wrote it: "Nice to meet you, I'm Thao. I wonder a lot…"
+- Falling things: only the picture turns; its label stays level and is larger.
+- Fix: after sound was switched off and on again, effects stayed silent. The "not twice in a row" check compared times with the old audio clock; a new clock starts at 0. The times are now cleared.
+- Effects play on click, only for things that move. Hover sounds are left on the doors, the letter and the CV; Seed bot's run, fall and landing keep theirs.
+- Checked in Chromium at 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no page errors; every tested effect sounds after off and on, also when switched quickly. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.12 (Reviewer hidden, five projects in both modes)
+- Owner's decision: hide Reviewer for now. Fewer choices are easier for the committee, and that page showed only three of the five projects.
+- Hidden, not deleted: the page is `src/pages/_reviewer.astro` (its first lines say how to bring it back). Its links in the header, start page, Explorer (the clock door), case studies and Low-carbon are commented out and marked "Reviewer hidden". Old links to /reviewer/ go to the start page.
+- Low-carbon: "Three pieces of evidence" is replaced by "Five projects, newest first", all five in the same form (what it was, my role, summary, full notes to open). The text comes from the project files; nothing new was written.
+- Only on Low-carbon after this step: research questions, participatory design, "Where my work meets AISS", what I want to study next, skills, publication (four of them moved into the Explorer too in v0.6.13).
+- Design notes, AGENTS.md, README and the measuring scripts follow the change; the old Reviewer numbers stay, labelled as hidden.
+- Checked in Chromium at 1280 and 390 px on every page: no broken internal links, no sideways scroll, no page errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.13 (four more parts in the Explorer)
+- Owner's request: both modes show "How I am learning participatory design", "Where my work meets AISS", "What I want to study next" and "Skills, and where I used them". Low-carbon already had them; the Explorer now has them between the five doors and the seed garden (`src/components/Grown.astro`).
+- Participatory design: a stem that climbs from LOGiT to Hai-Lin, one sprout per project; "Next" is a seed that is not planted yet. AISS: four cards, a filled half for what is done and a dashed half for what is still to learn. Study next: a letter beside Thao, with the key it speaks about. Skills: four cards; each project label leads back to that project's door.
+- Words come from `profile.yaml`, the same source as Low-carbon, so the two modes cannot drift apart. New images on the page: Thao sitting, the key and three leaves (about 28 KB, loaded when near); the rest is reused.
+- Checked in Chromium at 1900, 1280, 768, 390, 320 px and with reduced motion: no sideways scroll, no page errors. Not re-measured, as asked earlier.
+
+### 2026-12-22 · v0.6.14 · Next study starts in Vietnam; AISS section and skills say what was done
+- **Owner's feedback**: the plan is not to go back to Taijiang. The next study starts in a local setting in Vietnam (perhaps Cát Tiên)
+  with systematic co-design; Taijiang only if there is a chance, with the lab. "Where my work meets AISS" underrated the work, and the
+  skills were incomplete (personas also belong to JUJU).
+- **Change**: `participatory` (Next), `direction`, `fit` and `skills_by_evidence` rewritten; three lines in `hailin.md` aligned; skill cards
+  go from four to six groups, so the grid is three columns wide. CV skills updated to match. Every claim comes from a project page or the CV.
+- Cost: text and one CSS value only; page size not measured again.

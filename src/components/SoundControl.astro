@@ -8,8 +8,8 @@ const { volume = true, class: cls = '' } = Astro.props;
 <div class:list={['snd', cls]}>
   {volume && (
     <label class="vol" data-sound-volwrap hidden>
-      <span class="sr">Music volume</span>
-      <input type="range" min="0" max="100" step="5" value="75" data-sound-vol aria-label="Music volume" />
+      <span class="sr">Sound volume</span>
+      <input type="range" min="0" max="100" step="5" value="50" data-sound-vol aria-label="Sound volume" />
     </label>
   )}
   <button class="ctl" type="button" data-sound-toggle aria-pressed="false" aria-keyshortcuts="M" title="Sound (M)"><Icon i={3} /><span class="lbl">Sound off</span></button>
