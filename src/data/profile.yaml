@@ -128,9 +128,9 @@ skills_by_evidence:
   - { group: Research, text: "experimental design and questionnaires (Hai-Lin); interviews and field observation (Hai-Lin); desk and problem research (Miva, LOGiT); speculative design (Miva); quantitative evaluation (3DGS); academic writing (3DGS)" }
   - { group: AI and data, text: "generative AI and 3D reconstruction (3DGS); prompt and retrieval (RAG) design (JUJU); building datasets and test sets (JUJU, 3DGS)" }
   - { group: Design, text: "personas (JUJU, LOGiT); app interfaces (JUJU, LOGiT); character design (Miva, Hai-Lin); scenarios and storytelling (Miva, Hai-Lin); poster and video (Miva)" }
-  - { group: Prototyping, text: "immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin)" }
-  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, JUJU, Hai-Lin)" }
-  - { group: Tools and languages, text: "Python, PyTorch, OpenCV, C#, C++, Unity, Flutter, Firebase, Figma, Adobe Illustrator, Git; Vietnamese (native); English (IELTS Academic 6.5)" }
+  - { group: Prototyping, text: "mobile app MVPs, from screens to testing (JUJU, LOGiT); immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin)" }
+  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, JUJU, LOGiT, Hai-Lin); Languages: Vietnamese (native), English (IELTS Academic 6.5)" }
+  - { group: Tools, text: "Programming: Python, C#, C++, Dart; AI and computer vision: PyTorch, OpenCV; App development: Flutter, Firebase, Git; Immersive (VR): Unity; Design and video: Figma, Adobe Illustrator, CapCut" }
 skills:
   methods: experimental design, interviews, field observation, questionnaires, personas, scenario and speculative design, quantitative evaluation
   technical: Python, C#, C++, Dart/Flutter, PyTorch, OpenCV, Unity, Figma, Firebase, Git

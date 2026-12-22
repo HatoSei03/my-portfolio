@@ -369,3 +369,9 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 ### 2026-12-22 · v0.6.17 · Speculative design is a research skill
 - **Owner's words**: "là của research mà". Moved from the Design card back to the Research card.
 - Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.18 · Skills: LOGiT presented, app MVPs, tools grouped by purpose
+- **Owner's words**: "Presenting to juries and research groups: có logit luôn. Prototyping không có liên quan đến MVP của app juju, logit sao?
+  Tools and languages trình bày chưa logic". LOGiT added to presenting (also on its page), JUJU and LOGiT MVPs added to prototyping, tools
+  sorted by what they are for, and Vietnamese and English moved to the communication card. CV updated to match.
+- Cost: text and one bold label only; page size not measured again.
