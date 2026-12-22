@@ -307,3 +307,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Grass follows the edge of the ground, leans with its slope and has its foot in the earth; no tuft on a path. Each tuft has its own fine roots right under it.
 - The big root sits under the tree stump at every width (a small script moves it when the layout changes); roots branch from their parent, thin out to a point and show only inside the earth. Stones lie inside one layer.
 - Checked at 2400, 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.9 (music and small sounds)
+- Owner's request: use the uploaded track as the background music, replay it at the end, start at a moderate volume, and add cute, fairy-like sounds to the interactions.
+- Music: "Bring Me The Sky" by Scott Buckley, CC BY 4.0, credited in Design notes with the changes made. `scripts/prepare-music.sh` shortens the silence at both ends, brings loud and quiet parts closer (the original goes from very quiet to very loud) and writes Opus (1.85 MB) and AAC (2.81 MB, only for browsers without Ogg Opus). It replaces the generated soundscape. The raw MP3 is not in the repository.
+- It loops, starts with the slider at 50% (about -28 LUFS by calculation), and carries on from the same place on the next page. Still off until the reader presses Sound or M; nothing is downloaded before that. Low-carbon stays silent.
+- Effects: made in code from notes in the key of the track, no files. Buttons and links, hover on doors, bubbles, Seed bot running, the stump door, falling and landing, knocking, picking a seed, planting, watering, growing. They follow the same switch and volume. A limiter keeps music and effects together from clipping.
+- Mode page at 375 px: the header was 5 px too wide; fixed.
+- `measure.mjs`: its sound part follows the new player, but has not been run.
+- Checked in Chromium: loop, volume, on and off, page change, every effect gives output, full volume peaks at about -2 dBFS, also with reduced motion; no page errors. Not checked: Safari, Firefox, and how it sounds to a listener. Not re-measured, as asked earlier.

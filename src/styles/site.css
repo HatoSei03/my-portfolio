@@ -109,7 +109,7 @@ a:hover { color: var(--earth); }
   .bar a.mode { padding: 0 .5rem; font-size: .88rem; }
 }
 /* very narrow phones: the name shortens so the three modes stay on one line */
-@media (max-width: 23rem) { .bar .brand .l { display: none; } .bar .brand .s { display: inline; } .bar a.mode { padding: 0 .4rem; font-size: .84rem; } }
+@media (max-width: 24rem) { .bar .brand .l { display: none; } .bar .brand .s { display: inline; } .bar a.mode { padding: 0 .4rem; font-size: .84rem; } }
 .bar a.mode[aria-current="page"] { background: var(--lilac); color: var(--plum); border-color: var(--lilac-d); }
 .bar a.mode:hover { border-color: var(--lilac); }
 .bar button.ctl[aria-pressed="true"] { background: var(--earth-deep); color: var(--cream); }
