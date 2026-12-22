@@ -1,5 +1,5 @@
 {
- "_total_bytes": 2133238,
+ "_total_bytes": 2226522,
  "arch": {
   "avif": 63876,
   "h": 1200,
@@ -30,23 +30,29 @@
   "use": "avif",
   "w": 1400
  },
- "book-in": {
+ "book-curl": {
+  "avif": 17466,
   "h": 842,
-  "use": "webp",
-  "w": 700,
-  "webp": 41896
+  "use": "avif",
+  "w": 700
+ },
+ "book-in": {
+  "avif": 30161,
+  "h": 842,
+  "use": "avif",
+  "w": 700
  },
  "book-pl": {
+  "avif": 13600,
   "h": 842,
-  "use": "webp",
-  "w": 700,
-  "webp": 15734
+  "use": "avif",
+  "w": 700
  },
  "book-pr": {
+  "avif": 16670,
   "h": 842,
-  "use": "webp",
-  "w": 700,
-  "webp": 16708
+  "use": "avif",
+  "w": 700
  },
  "book-s": {
   "avif": 14541,
@@ -90,6 +96,15 @@
   "use": "avif",
   "w": 648
  },
+ "bot-jump": {
+  "avif": 23139,
+  "frame_h": 260,
+  "frame_w": 203,
+  "frames": 4,
+  "h": 260,
+  "use": "avif",
+  "w": 812
+ },
  "bot-knock": {
   "avif": 16474,
   "frame_h": 220,
@@ -122,6 +137,15 @@
   "h": 220,
   "use": "avif",
   "w": 516
+ },
+ "bot-run": {
+  "avif": 27649,
+  "frame_h": 230,
+  "frame_w": 245,
+  "frames": 4,
+  "h": 230,
+  "use": "avif",
+  "w": 980
  },
  "bot-walk": {
   "avif": 21305,
@@ -425,6 +449,12 @@
   "h": 328,
   "use": "avif",
   "w": 800
+ },
+ "hollow": {
+  "h": 1000,
+  "use": "webp",
+  "w": 1500,
+  "webp": 39376
  },
  "ic-close": {
   "h": 70,
@@ -808,13 +838,13 @@
   "webp": 1470
  },
  "stump": {
-  "avif": 23698,
+  "avif": 23259,
   "frame_h": 330,
-  "frame_w": 316,
+  "frame_w": 317,
   "frames": 2,
   "h": 330,
   "use": "avif",
-  "w": 632
+  "w": 634
  },
  "sun": {
   "avif": 10949,

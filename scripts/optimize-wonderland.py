@@ -191,7 +191,6 @@ def main():
     kb = cells(load("K02.png"))
     each(kb[:3], ["qb-blue", "qb-lilac", "qb-peach"], (200, 200))
     sprite(kb[3:], "qb-pop", box=(220, 220))
-    sprite(cells(load("K03.png")), "stump", box=(320, 330))
     wide(trim(load("K05.png")), "city")
 
     # 2. the fall: the earth walls (left and right strips), day and night, and the things that float up
@@ -247,33 +246,74 @@ def main():
 
 
 def book_parts():
-    """the parts of the opening book, cut from the same spread so every edge lines up:
-    book-in = the cover's inside (left board of B05a with the endpaper where the pages lie), book-pl / book-pr = the pages alone"""
+    """the moving parts of the opening book, each on the canvas of its half of the spread (B05a), so every edge lines up:
+    book-in = the cover's inside (B05c), book-pr / book-curl = the turning page, flat and with its corner lifted (B08), book-pl = its back (B09)"""
     b = fit(trim(load("B05a.png")), w=1400)
+    half = b.width // 2
+    # where the pages lie on each half: everything opaque that is not the lilac board
     px = np.asarray(b).astype(int)
     r, g, bl, al = px[..., 0], px[..., 1], px[..., 2], px[..., 3]
-    page = (al > 200) & ~((bl > g + 12) & (bl > r - 25))            # everything opaque that is not the lilac board
-    # fill between the outermost page pixels of each row, so specks inside the page do not make holes
-    half, m = b.width // 2, np.zeros(page.shape, bool)
-    for x in range(b.width):
-        ys = np.where(page[:, x])[0]
-        if len(ys) > b.height * 0.5:
-            m[ys.min():ys.max() + 1, x] = True
-    mask = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))
-    pages = Image.new("RGBA", b.size, (0, 0, 0, 0))
-    pages.paste(b, (0, 0), mask)
-    save(pages.crop((0, 0, half, b.height)), "book-pl")
-    save(pages.crop((half, 0, b.width, b.height)), "book-pr")
-    e = load("B05c.png").transpose(Image.FLIP_LEFT_RIGHT)            # the hinge strip belongs at the spine, on the right
-    e = e.resize((half, round(e.height * half / e.width)), Image.LANCZOS).crop((0, 0, half, b.height))
-    inside = b.crop((0, 0, half, b.height))
-    inside.paste(e, (0, 0), mask.crop((0, 0, half, b.height)))
-    save(inside, "book-in")
+    page = (al > 200) & ~((bl > g + 12) & (bl > r - 25))
+
+    def area(m):
+        xs, ys = np.where(m.mean(0) > 0.5)[0], np.where(m.mean(1) > 0.3)[0]
+        return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+    def place(im, box):
+        c = Image.new("RGBA", (half, b.height), (0, 0, 0, 0))
+        c.alpha_composite(im.resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS), box[:2])
+        return c
+
+    left, right = area(page[:, :half]), area(page[:, half:])
+    left = (left[0] - 18, left[1] - 13, left[2], left[3] + 9)         # up to the cream line of the board, so no strip of endpaper shows around the page
+    # the board without its sticker outline (the spread has none), except along the spine, where it is cut straight
+    e = trim(load("B05c.png"))
+    pad = Image.new("RGBA", (e.width + 30, e.height + 40), (0, 0, 0, 0))
+    pad.paste(e, (0, 20))
+    pad.paste(e.crop((e.width - 1, 0, e.width, e.height)).resize((30, e.height)), (e.width, 20))
+    grown = Image.new("L", (pad.width + 20, pad.height), 0)
+    grown.paste(pad.getchannel("A"), (20, 0))
+    pad.putalpha(grown.filter(ImageFilter.MinFilter(21)).crop((20, 0, 20 + pad.width, pad.height)).filter(ImageFilter.GaussianBlur(0.8)))
+    e = trim(pad.crop((0, 0, e.width, pad.height)))
+    save(place(e, (0, 0, half + 10, b.height)), "book-in")             # a little past the spine, so no gap shows there
+    for im, n in zip(split_touching(trim(load("B08.png")), 2), ("book-pr", "book-curl")):
+        save(place(im, right), n)
+    # the back of the page: without the cut edge along the spine, in the paper colour of the spread, with its shade towards the spine
+    p = trim(load("B09.png"))
+    p = place(p.crop((0, 0, round(p.width * 0.975), p.height)), left)
+    a = np.asarray(p).astype(float)
+    ref = np.asarray(b).astype(float)
+    want, have = ref[250:450, 150:500, :3].mean((0, 1)), a[250:450, 150:500, :3].mean((0, 1))
+    shade = 1 - 0.16 * np.clip((np.arange(half) - half * 0.86) / (half * 0.14), 0, 1) ** 1.6
+    a[..., :3] = np.clip(a[..., :3] * (want / have) * shade[None, :, None], 0, 255)
+    save(Image.fromarray(a.astype("uint8")), "book-pl")
+
+
+def quarters(im):
+    """four poses drawn on four equal quarters of a sheet (speed lines and all), kept at their place in the quarter"""
+    q = im.width // 4
+    fr = [im.crop((i * q, 0, (i + 1) * q, im.height)) for i in range(4)]
+    bs = [bbox(f, 100) for f in fr]
+    return fr, bs
+
+
+def story():
+    """the third batch (2026-12-22): Seed bot runs into the hollow stump and jumps down the hole"""
+    k = cells(load("K03.png"))
+    inside = trim(load("K03b.png"))                                    # the open stump: hollow, with the edge of a hole on its floor
+    sprite([k[0], inside.resize(k[0].size, Image.LANCZOS)], "stump", box=(330, 330))
+    fr, bs = quarters(load("S13.png"))                                 # running: one shared crop, so the body does not jump about
+    y0, y1 = min(x[1] for x in bs), max(x[3] for x in bs)
+    sprite([f.crop((0, y0, f.width, y1)) for f in fr], "bot-run", box=(300, 230))
+    fr, bs = quarters(load("S12.png"))                                 # peeking, leaping, surprised, seen from above
+    sprite([f.crop(x) for f, x in zip(fr, bs)], "bot-jump", box=(220, 260))
+    save(fit(load("R07.png").convert("RGBA"), w=1500), "hollow", 74)    # the stump's floor seen from above
 
 
 def extras():
     """the second batch (2026-12-21): endpaper, landing, talking Thao, pop frames, the hole's rim, the hall arch, five more growths"""
     book_parts()
+    story()
     kb = cells(load("K02b.png"))                                       # lilac row then peach row: ball, cracking, burst
     sprite(kb[:3], "qb-pop-lilac", box=(220, 220))
     sprite(kb[3:], "qb-pop-peach", box=(220, 220))
@@ -289,10 +329,14 @@ if __name__ == "__main__" and os.environ.get("WL_ONLY") == "extras":
     # quick run of the second batch only, merged into the existing manifest
     report.update(json.load(open("src/data/wl-manifest.json")))
     report.pop("endpaper", None)
-    save(fit(trim(load("B06.png")), box=(420, 420)), "tree")
-    extras()
+    if os.environ.get("WL_STEP") == "story":                           # only the book and the third batch
+        book_parts()
+        story()
+    else:
+        save(fit(trim(load("B06.png")), box=(420, 420)), "tree")
+        extras()
     report["_total_bytes"] = sum(v[v["use"]] for k, v in report.items() if k != "_total_bytes")
     json.dump(report, open("src/data/wl-manifest.json", "w"), indent=1, sort_keys=True)
-    print({k: report[k] for k in ["tree", "book-in", "book-pl", "book-pr", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
+    print({k: report[k] for k in ["stump", "bot-run", "bot-jump", "hollow", "book-curl", "tree", "book-in", "book-pl", "book-pr", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
 else:
     main()

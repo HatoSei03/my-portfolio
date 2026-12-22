@@ -37,7 +37,7 @@ const seeds = [1, 2, 3, 4, 5, 6].map((i) => img(`seed-${i}`));
 const seedNames = ['lilac drop', 'mint pebble', 'butter coin', 'peach almond', 'sky heart', 'leaf swirl'];
 const qb = ['qb-blue', 'qb-lilac', 'qb-peach'].map(img);
 const pops = ['qb-pop', 'qb-pop-lilac', 'qb-pop-peach'];
-const bookIn = img('book-in'), pageL = img('book-pl'), pageR = img('book-pr');
+const bookIn = img('book-in'), pageL = img('book-pl'), pageR = img('book-pr'), curl = img('book-curl'), hollow = img('hollow');
 const rim = img('rim'), arch = img('arch');
 const grows = ['grow', 'grow-2', 'grow-3', 'grow-4', 'grow-5', 'grow-6'];
 const pouch = [1, 2, 3, 4, 5].map((i) => img(`pouch-${i}`));
@@ -89,7 +89,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             {/* two leaves turn on the spine, as in a real book: the cover (its back is the endpaper), then the first page (its back is the left page) */}
             <div class="turning" aria-hidden="true">
               <div class="turn cov"><img class="face front" src={cover.src} width={cover.w} height={cover.h} alt="" /><img class="face back" src={bookIn.src} width={bookIn.w} height={bookIn.h} alt="" /></div>
-              <div class="turn leaf1"><img class="face front" src={pageR.src} width={pageR.w} height={pageR.h} alt="" /><img class="face back" src={pageL.src} width={pageL.w} height={pageL.h} alt="" /></div>
+              <div class="turn leaf1"><img class="face front" src={pageR.src} width={pageR.w} height={pageR.h} alt="" /><img class="face front curl" src={curl.src} width={curl.w} height={curl.h} alt="" /><img class="face back" src={pageL.src} width={pageL.w} height={pageL.h} alt="" /></div>
             </div>
             <div class="pages">
               <div class="pu tree"><img src={tree.src} width={tree.w} height={tree.h} alt="" /></div>
@@ -131,7 +131,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           <p class="say ask" id="q-out" role="status" aria-live="polite" data-c="0"><span>Pop a bubble above my head.</span></p>
           <WlSprite name="thao-talk" class="sit" label="Thao pointing up at the bubbles above her head" />
           <button type="button" class="guide" id="guide" aria-describedby="stump-hint">
-            <WlSprite name="bot-carry" class="carry" />
+            <WlSprite name="bot-walk" class="carry" />
+            <WlSprite name="bot-run" class="dash" />
             <span class="vh">Follow Seed bot through the little door</span>
           </button>
         </div>
@@ -154,6 +155,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
       <h2 class="vh" id="wl-fall">Falling down the little door</h2>
       <div class="shaft">
         <div class="fsky" aria-hidden="true"></div>
+        <img class="hollow" src={hollow.src} width={hollow.w} height={hollow.h} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <img class="rim" src={rim.src} width={rim.w} height={rim.h} alt="" aria-hidden="true" loading="lazy" decoding="async" />
         <div class="wall l" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
         <div class="wall r" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
@@ -168,7 +170,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           ))}
         </ul>
         <div class="faller" aria-hidden="true">
-          <div class="hop"><WlSprite name="bot-fall" class="spin" /></div>
+          <div class="hop"><WlSprite name="bot-jump" class="dive" /><WlSprite name="bot-fall" class="spin" /></div>
           <WlSprite name="bot-land" class="landed" />
         </div>
         {W.fall.map((l: string, i: number) => <p class={`line l${i + 1}`}>{l}</p>)}
@@ -329,14 +331,14 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     if (!motion()) { fall.scrollIntoView(); return; }
     going = true;
     const g = guide.getBoundingClientRect(), d = stump.getBoundingClientRect();
-    // feet to the doorstep: the open doorway sits a little right of the middle of the stump
-    const dx = d.left + d.width * 0.58 - (g.left + g.width / 2), dy = d.top + d.height * 0.86 - g.bottom;
+    // feet to the hole on the floor, which shows in the open doorway a little right of the middle
+    const dx = d.left + d.width * 0.565 - (g.left + g.width / 2), dy = d.top + d.height * 0.84 - g.bottom;
     guide.classList.add('running');
     const run = guide.animate([{ transform: 'none' }, { transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)` }],
       { duration: Math.min(1700, Math.max(800, Math.hypot(dx, dy) * 3.2)), easing: 'cubic-bezier(.4, 0, .5, 1)', fill: 'forwards' });
     setTimeout(() => stump.classList.add('open'), 450);
     await run.finished;
-    const enter = guide.animate([{ transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.55)`, opacity: 1, offset: 0.75 }, { transform: `translate(${dx}px, ${dy - 4}px) scale(.45)`, opacity: 0 }],
+    const enter = guide.animate([{ transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.5)`, opacity: 1, offset: 0.7 }, { transform: `translate(${dx}px, ${dy + 6}px) scale(.36)`, opacity: 0 }],
       { duration: 550, easing: 'ease-in', fill: 'forwards' });
     await wait(300);
     veil.classList.add('on'); // it darkens while Seed bot is still slipping in
@@ -383,8 +385,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     const [a, b, c] = mix(p), [d, e, f] = mix(Math.min(1, p + 0.2));
     wl.style.setProperty('--sky', `linear-gradient(rgb(${a} ${b} ${c}), rgb(${d} ${e} ${f}))`);
     faller.classList.toggle('landed-now', p > 0.93);
+    // the jump into the hole (S12): peek, leap, surprise, seen from above; then the falling frames take over
+    faller.classList.toggle('diving', p < 0.1);
+    dive.style.setProperty('--f', String(p < 0.012 ? 0 : p < 0.032 ? 1 : p < 0.055 ? 2 : 3));
   }
-  const faller = $<HTMLElement>('.faller');
+  const faller = $<HTMLElement>('.faller'), dive = $<HTMLElement>('.dive');
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener('resize', frame);
   frame();
@@ -573,11 +578,14 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .turning { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 1; }
   .wl .turn { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(.45, .05, .3, 1); }
   .wl .cov { transform: rotateY(0deg) translateZ(2px); }
-  .wl .leaf1 { transform: rotateY(0deg) translateZ(1px); transition-delay: .4s; }
+  .wl .leaf1 { transform: rotateY(0deg) translateZ(1px); transition-delay: .95s; }
   .wl .open .cov { transform: rotateY(-180deg) translateZ(2px); }
   .wl .open .leaf1 { transform: rotateY(-180deg) translateZ(1px); }
   .wl .face { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
   .wl .face.back { transform: rotateY(180deg); }
+  /* the page's corner lifts for a moment before it turns (B08) */
+  .wl .curl { opacity: 0; transform: translateZ(.5px); }
+  .wl .open .curl { opacity: 1; transition: opacity 0s .75s; }
   /* pop-ups: they lie flat on the page, then stand up after the cover has turned; a soft shadow and a paper tab hold them to the page */
   .wl .pages { position: absolute; inset: 8% 6% 14%; perspective: 900px; z-index: 2; }
   .wl .pu { position: absolute; bottom: 9%; transform-origin: 50% 100%; transform: rotateX(84deg); opacity: 0; transition: transform .8s var(--spring), opacity .3s; }
@@ -585,13 +593,13 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .pu::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -5%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(62, 53, 82, .28), transparent); z-index: -1; }
   .wl .pu::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -3%; height: 5%; background: #f6ecd8; border: 2px solid #e4d3b6; border-top: 0; border-radius: 0 0 6px 6px; z-index: -1; }
   .wl .pu > img, .wl .pu > .spr { display: block; width: 100%; height: auto; }
-  .wl .tree { left: 50%; width: 26%; translate: -20% 0; transition-delay: 1.6s; }
-  .wl .thao { left: 22%; width: 17%; transition-delay: 1.75s; z-index: 1; }
-  .wl .bot { left: 70%; width: 11.5%; transition-delay: 1.9s; z-index: 1; }
-  .wl .open .thao .wave img { animation: wave-thao 1.2s steps(1) 2.6s 3; }
+  .wl .tree { left: 50%; width: 26%; translate: -20% 0; transition-delay: 2.1s; }
+  .wl .thao { left: 22%; width: 17%; transition-delay: 2.25s; z-index: 1; }
+  .wl .bot { left: 70%; width: 11.5%; transition-delay: 2.4s; z-index: 1; }
+  .wl .open .thao .wave img { animation: wave-thao 1.2s steps(1) 3.1s 3; }
   @keyframes wave-thao { 0% { transform: translateX(-50%); } 50% { transform: translateX(-75%); } }
-  .wl .open .bot .wave img { animation: play .6s steps(4) 2.7s 4; }
-  .wl .hello { position: absolute; left: 3%; top: 2%; width: 44%; max-width: 15rem; padding: 1rem 1.2rem 1.3rem; font-size: clamp(.8rem, 1.6vw, 1.05rem); opacity: 0; transform: scale(.6); transform-origin: 70% 100%; transition: opacity .3s 2.5s, transform .5s var(--spring) 2.5s; }
+  .wl .open .bot .wave img { animation: play .6s steps(4) 3.2s 4; }
+  .wl .hello { position: absolute; left: 3%; top: 2%; width: 44%; max-width: 15rem; padding: 1rem 1.2rem 1.3rem; font-size: clamp(.8rem, 1.6vw, 1.05rem); opacity: 0; transform: scale(.6); transform-origin: 70% 100%; transition: opacity .3s 3s, transform .5s var(--spring) 3s; }
   .wl .open .hello { opacity: 1; transform: none; }
   /* the two doors and the hanging sign */
   .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.4rem, 1.4vw, 1rem); }
@@ -652,12 +660,15 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   @keyframes said { from { transform: scale(.7) rotate(-4deg); } to { transform: none; } }
   .wl .stumpwrap { position: relative; z-index: 1; display: grid; justify-items: center; gap: .3rem; }
   .wl .pair { display: flex; align-items: flex-end; }
-  /* Seed bot waits beside Thao, holding a seed, until it is touched (or the stump is) */
+  /* Seed bot waits beside Thao until it is touched (or the stump is) */
   .wl .guide { grid-column: 2; grid-row: 2; justify-self: start; align-self: end; position: relative; z-index: 3; width: clamp(4rem, 7vw, 5rem); margin: 0 0 .2rem .4rem; padding: 0; border: 0; background: none; transform-origin: 50% 100%; }
   .wl .guide .carry { transition: transform .3s var(--spring); }
   .wl .guide:hover .carry, .wl .guide:focus-visible .carry { transform: translateY(-.4rem) rotate(-3deg); }
-  .wl .guide.running .carry { transform: none; }
-  .wl .guide.running .carry img { animation: play .42s steps(4) infinite; }
+  /* running (S13): the frames are wider than the bot, because the speed lines trail behind it */
+  .wl .guide .dash { position: absolute; bottom: 0; left: -33%; width: 135%; visibility: hidden; }
+  .wl .guide.running .dash { visibility: visible; }
+  .wl .guide.running .carry { visibility: hidden; }
+  .wl .guide.running .dash img { animation: play .42s steps(4) infinite; }
   .wl .stump { width: clamp(8rem, 16vw, 10.5rem); padding: 0; border: 0; background: none; transition: transform .35s var(--spring); }
   .wl .stump:hover, .wl .stump:focus-visible { transform: scale(1.05); }
   .wl .stump:hover .st img, .wl .stump:focus-visible .st img, .wl .stump.open .st img { transform: translateX(-50%); }
@@ -672,6 +683,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .shaft { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .wl .fsky { position: absolute; inset: 0; background: var(--sky); }
   /* the hole seen from above: you fall through it in the first moments of the fall */
+  .wl .hollow { position: absolute; left: 50%; top: 61%; height: max(124svh, 67vw); width: auto; max-width: none; translate: -49.3% -49.8%; z-index: 1; pointer-events: none; transform-origin: 49.3% 49.8%; transform: scale(calc(1 + max(0, var(--p) - .07) * 34)); opacity: clamp(0, calc(1 - (var(--p) - .1) * 16), 1); }
   .wl .rim { position: absolute; left: 50%; top: 61%; width: min(92vw, 68svh, 40rem); height: auto; translate: -50% -50%; z-index: 1; pointer-events: none; transform: scale(calc(1 + max(0, var(--p) - .07) * 34)); opacity: clamp(0, calc(1 - (var(--p) - .1) * 16), 1); }
   .wl .wall { position: absolute; top: 0; bottom: 0; width: clamp(3rem, 14vw, 12rem); overflow: hidden; }
   .wl .wall.l { left: 0; } .wl .wall.r { right: 0; }
@@ -694,6 +706,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   /* the hop: from the far edge of the hole (p 0) down into its middle, small and far away (p .07), then we follow and catch up (p .16) */
   .wl .faller { --in: clamp(0, var(--p) / .07, 1); --near: clamp(0, (var(--p) - .07) / .09, 1); }
   .wl .faller .hop { transform: translateY(calc((1 - var(--in)) * -3svh + var(--in) * (1 - var(--near)) * 23svh)) scale(calc(1 - .68 * var(--in) * (1 - var(--near)))); }
+  .wl .faller .dive { position: absolute; left: 0; bottom: 0; width: 100%; visibility: hidden; }
+  .wl .faller.diving .dive { visibility: visible; }
+  .wl .faller.diving .spin { visibility: hidden; }
   .wl .faller .spin { animation: sway-fall 2.4s ease-in-out infinite alternate; opacity: calc(1 - clamp(0, (var(--p) - .93) * 20, 1)); }
   .wl .faller .spin img { animation: play .5s steps(4) infinite; }
   .wl .faller .landed { position: absolute; left: 0; bottom: 0; width: 100%; opacity: clamp(0, (var(--p) - .93) * 20, 1); --f: 2; }
@@ -702,7 +717,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   @keyframes land { 0% { transform: translateX(0); } 33% { transform: translateX(calc(-100% / 3)); } 66%, 100% { transform: translateX(calc(-200% / 3)); } }
   @keyframes sway-fall { from { transform: translateX(-1.2rem) rotate(-8deg); } to { transform: translateX(1.2rem) rotate(8deg); } }
   .wl .line { position: absolute; left: 50%; width: min(70vw, 30rem); translate: -50% 0; margin: 0; text-align: center; font-family: var(--disp); font-weight: 700; font-size: clamp(1.4rem, 4.2vw, 2.4rem); line-height: 1.15; z-index: 1; }
-  .wl .l1 { top: 13%; color: #3e3552; opacity: clamp(0, calc(1.2 - var(--p) * 5), 1); }
+  .wl .l1 { top: 12%; z-index: 2; color: #fffbf5; text-shadow: 0 2px 0 #2a2540, 0 0 14px rgba(42, 37, 64, .85); opacity: clamp(0, calc((.13 - var(--p)) * 16), 1); }
   .wl .l2 { top: 56%; color: #3e3552; text-shadow: 0 0 14px rgba(255, 251, 245, .9), 0 2px 0 rgba(255, 251, 245, .7); opacity: clamp(0, calc(1.2 - (var(--p) - .42) * (var(--p) - .42) * 20), 1); }
   .wl .l3 { top: 56%; color: #f4eeff; opacity: clamp(0, calc(1.4 - (var(--p) - .72) * (var(--p) - .72) * 60), 1); }
   .wl .landing { position: absolute; left: 50%; top: 46%; translate: -50% 0; width: min(80vw, 20rem); z-index: 3; opacity: clamp(0, (var(--p) - .95) * 20, 1); }
@@ -844,6 +859,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transform: none; opacity: 1; }
   html[data-motion="off"] .wl .qb.popped .ball { transform: none; opacity: .35; }
   html[data-motion="off"] .wl .burst, html[data-motion="off"] .wl .popf { display: none; }
+  html[data-motion="off"] .wl .hollow, html[data-motion="off"] .wl .faller .dive { display: none; }
+  html[data-motion="off"] .wl .faller.diving .spin { visibility: visible; }
+  html[data-motion="off"] .wl .l1 { color: #3e3552; text-shadow: none; }
   html[data-motion="off"] .wl .rim { position: relative; left: auto; top: auto; translate: none; transform: none; opacity: 1; width: 12rem; order: -1; }
   html[data-motion="off"] .wl .fall { height: auto; }
   html[data-motion="off"] .wl .shaft { position: relative; height: auto; min-height: 70vh; padding: 3rem 1rem 6rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
@@ -861,7 +879,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   html[data-motion="off"] .wl .floor { display: none; }
   html[data-motion="off"] .wl .line, html[data-motion="off"] .wl .landing { position: relative; left: auto; top: auto; bottom: auto; translate: none; opacity: 1; z-index: 1; }
   html[data-motion="off"] .wl .landing { order: 4; }
-  html[data-motion="off"] .wl .l3 { color: #fffbf5; }
+  html[data-motion="off"] .wl .l3 { color: #3e3552; }
   html[data-motion="off"] .wl .flies i { opacity: .7; }
   html[data-motion="off"] .wl .sitter.fade { opacity: 1; transform: none; }
 </style>
