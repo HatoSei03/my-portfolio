@@ -408,3 +408,10 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - **Change**: the five pouch pictures now run from the flower to the empty pouch (same files, reverse order; steps at 900, 1200, 1500 and 1800 KB). The card and the Light path page say
   how the number is counted and how data relates to carbon.
 - **Numbers**: CO2.js, Sustainable Web Design Model v4, global-average grid: 1,047.3 KB = 0.159 g CO2e; 37.5 KB = 0.006 g CO2e. Estimates from bytes only.
+
+### 2026-12-22 · v0.6.24 · A seed pouch on the Light path too
+- **Owner's words**: "update seedpouch cho tab light path luôn, để thấy sự khác biệt".
+- **Change**: the same pouch, always in flower, with 39 KB. It is an inline drawing (SVG) and the card opens with CSS only, so the page still has no
+  image files and no scripts; "no images" became "no image files". The number is fixed (`KB` in `low-carbon.astro`) and must be measured again when the
+  text changes a lot. On narrow screens the pouch is a small card in the text, where it covers nothing and needs no hover.
+- **Measured**: 38.6 KB in 3 requests (headless Chromium, fresh cache, text gzip-estimated), before 37.8 KB.

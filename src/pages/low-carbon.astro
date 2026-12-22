@@ -6,6 +6,9 @@ import { projects } from '../lib/project';
 import { u } from '../lib/url';
 // the same five, in the same order, as the doors in the Explorer
 const five = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
+// Size of this page, measured with scripts/measure.mjs's method (2026-12-22). A fixed number, because the page has no script to count it.
+// Measure again when the text changes a lot.
+const KB = 39;
 const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map((n: any) => [n.id, n]));
 ---
 <Base title="Light path: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
@@ -14,7 +17,20 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
     {profile.site.summary.map((p: string) => <p>{p}</p>)}
-    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href="#why">Why there is a light path</a></p>
+    <p class="why">This is the text-only edition: the same content as the Explorer, with no image files, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href="#why">Why there is a light path</a></p>
+    {/* The Explorer's seed pouch, drawn in code so that nothing extra is downloaded: a corner badge on wide screens, a small card in the text elsewhere */}
+    <a class="pouch" href="#why">
+      <svg viewBox="0 0 48 64" width="42" height="56" aria-hidden="true">
+        <path d="M24 38V18" stroke="#5fa98a" stroke-width="2.5" />
+        <path d="M24 32q-9 0-10-7 9-1 10 7M24 27q9 0 10-7-9-1-10 7" fill="#8cc79a" />
+        <g fill="#f5cb62"><circle cx="24" cy="5" r="4.5" /><circle cx="30" cy="9.5" r="4.5" /><circle cx="27.7" cy="16" r="4.5" /><circle cx="20.3" cy="16" r="4.5" /><circle cx="18" cy="9.5" r="4.5" /></g>
+        <circle cx="24" cy="11" r="3.5" fill="#fff3cf" />
+        <path d="M14 41q-10 8-7 17 2 5 17 5t17-5q3-9-7-17z" fill="#c3a5da" />
+        <path d="M11 35q3 3 6 1t7 1 7-1 6-1q0 7-4 8H15q-4-1-4-8z" fill="#a987c6" />
+      </svg>
+      <span class="n">{KB} KB</span>
+      <span class="tip"><strong>Seed pouch</strong> This page loads about {KB}&nbsp;KB, so the flower stays in bloom. The Explorer loads about 1 MB at first, and its plant shrinks as you read on. <span class="how">How the data is counted</span></span>
+    </a>
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
     <h2>My research questions</h2>
@@ -84,7 +100,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <p>A portfolio about sustainability should also look at its own cost. Blevis (2007) argues that sustainability should be a central focus of interaction design. Preist, Schien and Blevis (2016) add that common design habits, such as always offering the richest version, push servers and networks to keep growing. So I leave the choice to you: the picture book when you want the story, or this page when you only need the content.</p>
     <ul>
       <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads less than 40 KB. The Explorer loads about 1 MB at first and about 1.4 MB if you scroll to the end (measured on 22 December 2026). A larger screen loads more.</li>
-      <li><strong>How the data is counted.</strong> The seed pouch in the corner of the Explorer adds up the size of the files that your browser has loaded for that page: text, images, fonts and code. They are counted at their compressed size, as they travel over the network. My figures above come from the same kind of count, on a first visit with nothing saved in the browser.</li>
+      <li><strong>How the data is counted.</strong> The seed pouch in the corner of the Explorer adds up the size of the files that your browser has loaded for that page: text, images, fonts and code. They are counted at their compressed size, as they travel over the network. My figures above come from the same kind of count, on a first visit with nothing saved in the browser. The number in the pouch on this page is one of them: it is fixed, because this page has no script to count with.</li>
       <li><strong>From data to carbon.</strong> More data means more work for servers, networks and devices, so a heavier page usually has a larger footprint. That is why the plant in the pouch shrinks as the Explorer loads more. With the Sustainable Web Design Model and the world-average electricity mix, the first load of the Explorer is estimated at about 0.16 g of CO₂e, and this page at less than 0.01 g. This is an estimate from data transfer alone, not a measurement of real emissions.</li>
       <li><strong>A lighter Explorer too.</strong> Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
     </ul>
@@ -116,6 +132,19 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   .refs { font-size: .95rem; }
   .refs a { overflow-wrap: anywhere; }
   .why { padding: .8rem 1rem; border-radius: 18px; background: #f4eeff; }
+  .pouch { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; justify-items: center; padding: .7rem 1rem; border-radius: 18px; background: #fffbf5; box-shadow: 0 0 0 3px #c9b6f2; color: #3e3552; text-decoration: none; }
+  .pouch .n { grid-column: 1; font-size: .8rem; font-weight: 800; }
+  .pouch .tip { grid-column: 2; grid-row: 1 / span 2; font-size: .95rem; line-height: 1.45; }
+  .pouch .tip strong { display: block; }
+  .pouch .how { font-weight: 700; color: #4b3a8c; text-decoration: underline; }
+  @media (min-width: 72rem) {
+    .pouch { position: fixed; left: .6rem; bottom: .6rem; z-index: 44; display: block; padding: .3rem .5rem .2rem; text-align: center; }
+    .pouch svg { display: block; margin: 0 auto; }
+    .pouch .tip { position: absolute; left: 0; bottom: 100%; width: 15rem; margin-bottom: .7rem; padding: .8rem 1rem .9rem; border-radius: 18px; background: #fffbf5; box-shadow: 0 0 0 3px #c9b6f2; text-align: left; visibility: hidden; }
+    .pouch .tip::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .8rem; }
+    .pouch .how { display: block; margin-top: .4rem; }
+    .pouch:hover .tip, .pouch:focus-visible .tip { visibility: visible; }
+  }
   article { margin-bottom: 1.2rem; padding: 1rem 1.2rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
   article h3 { margin-top: 0; }
   details { margin: 0 0 1rem; padding: 0 1rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
