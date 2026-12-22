@@ -29,7 +29,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
         <path d="M11 35q3 3 6 1t7 1 7-1 6-1q0 7-4 8H15q-4-1-4-8z" fill="#a987c6" />
       </svg>
       <span class="n">{KB} KB</span>
-      <span class="tip"><strong>Seed pouch</strong> This page loads about {KB}&nbsp;KB, so the flower stays in bloom. The Explorer loads about 1 MB at first, and its plant shrinks as you read on. <span class="how">How the data is counted</span></span>
+      <span class="tip"><strong>Seed pouch</strong> This page loads about {KB}&nbsp;KB, so the flower stays in bloom. The Explorer loads about 1.1 MB at first, and its plant shrinks as you read on. <span class="how">How the data is counted</span></span>
     </a>
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
@@ -99,15 +99,17 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <h2 id="why">Why there is a light path</h2>
     <p>A portfolio about sustainability should also look at its own cost. Blevis (2007) argues that sustainability should be a central focus of interaction design. Preist, Schien and Blevis (2016) add that common design habits, such as always offering the richest version, push servers and networks to keep growing. So I leave the choice to you: the picture book when you want the story, or this page when you only need the content.</p>
     <ul>
-      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads less than 40 KB. The Explorer loads about 1 MB at first and about 1.4 MB if you scroll to the end (measured on 22 December 2026). A larger screen loads more.</li>
+      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads about {KB}&nbsp;KB. The Explorer loads about 1.1 MB at first and 1.7 MB if you scroll to the end. On a laptop-sized screen, it loads about 1.2 MB and 1.9 MB (measured on 22 December 2026).</li>
+      <li><strong>Compared with other websites.</strong> In July 2025, the median home page was about 2.6 MB on mobile and 2.9 MB on desktop (HTTP Archive). The first load of the Explorer is less than half of that, and it stays below the median even after you scroll to the end.</li>
+      <li><strong>Lighter, but still a picture book.</strong> I want the Explorer to be beautiful and enjoyable to read, so I looked for savings that do not spoil it: well-compressed image formats, smaller pictures for smaller screens, pictures that load only when you scroll near them, and very little code. Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
       <li><strong>How the data is counted.</strong> The seed pouch in the corner of the Explorer adds up the size of the files that your browser has loaded for that page: text, images, fonts and code. They are counted at their compressed size, as they travel over the network. My figures above come from the same kind of count, on a first visit with nothing saved in the browser. The number in the pouch on this page is one of them: it is fixed, because this page has no script to count with.</li>
       <li><strong>From data to carbon.</strong> More data means more work for servers, networks and devices, so a heavier page usually has a larger footprint. That is why the plant in the pouch shrinks as the Explorer loads more. With the Sustainable Web Design Model and the world-average electricity mix, the first load of the Explorer is estimated at about 0.16 g of CO₂e, and this page at less than 0.01 g. This is an estimate from data transfer alone, not a measurement of real emissions.</li>
-      <li><strong>A lighter Explorer too.</strong> Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
     </ul>
     <h3>Sources</h3>
     <ul class="refs">
       <li>Blevis, E. (2007). Sustainable interaction design: Invention &amp; disposal, renewal &amp; reuse. <em>CHI 2007</em>, 503–512. <a href="https://doi.org/10.1145/1240624.1240705">doi:10.1145/1240624.1240705</a></li>
       <li>Preist, C., Schien, D., &amp; Blevis, E. (2016). Understanding and mitigating the effects of device and cloud service design decisions on the environmental footprint of digital infrastructure. <em>CHI 2016</em>, 1324–1337. <a href="https://doi.org/10.1145/2858036.2858378">doi:10.1145/2858036.2858378</a></li>
+      <li>Barret, R., &amp; Indigo, J. (2026). <a href="https://almanac.httparchive.org/en/2025/page-weight">Page weight</a>. In <em>The 2025 Web Almanac</em>, chapter 14. HTTP Archive.</li>
       <li>W3C Sustainable Web Interest Group (2026). <a href="https://www.w3.org/TR/2026/DNOTE-web-sustainability-guidelines-20261016/">Web Sustainability Guidelines</a>. Group Note Draft, 16 October 2026.</li>
       <li>Sustainable Web Design (2024). <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Estimating digital emissions</a>, version 4.</li>
     </ul>

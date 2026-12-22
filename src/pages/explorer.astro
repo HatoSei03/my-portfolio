@@ -293,7 +293,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     <a class="pouch" id="pouch" href={u('low-carbon/')} aria-label="Seed pouch: this page has loaded some data so far. Open the light path.">
       {pouch.map((p, i) => <img data-i={i} src={p.src} width={p.w} height={p.h} alt="" decoding="async" hidden={i > 0} />)}
       <span class="kb" id="kb">0 KB</span>
-      <span class="tip" aria-hidden="true"><strong>Seed pouch</strong>This page has loaded <b id="kb-tip">0 KB</b> so far. More data usually means more carbon, so the plant shrinks as the page gets heavier. <small>Counted by your browser: the compressed size of the text, images, fonts and code loaded for this page.</small> <em>The light path needs under 40&nbsp;KB. Click to take it.</em></span>
+      <span class="tip" aria-hidden="true"><strong>Seed pouch</strong>This page has loaded <b id="kb-tip">0 KB</b> so far. More data usually means more carbon, so the plant shrinks as the page gets heavier. <small>Counted by your browser: the compressed size of the text, images, fonts and code loaded for this page. For comparison, the median home page on desktop is about 2.9&nbsp;MB (HTTP Archive, 2025).</small> <em>The light path needs under 40&nbsp;KB. Click to take it.</em></span>
     </a>
   </div>
 </Base>

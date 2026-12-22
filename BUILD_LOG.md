@@ -415,3 +415,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   image files and no scripts; "no images" became "no image files". The number is fixed (`KB` in `low-carbon.astro`) and must be measured again when the
   text changes a lot. On narrow screens the pouch is a small card in the text, where it covers nothing and needs no hover.
 - **Measured**: 38.6 KB in 3 requests (headless Chromium, fresh cache, text gzip-estimated), before 37.8 KB.
+
+### 2026-12-22 · v0.6.25 · How heavy is a normal website? A comparison, and a corrected number
+- **Owner's words**: "bổ sung thêm bình thường 1 website bao nhiêu data, để cho thấy mode explorer của tôi không quá nặng, tôi cũng đã cố gắng tối ưu nhưng
+  vẫn đảm bảo UI UX thu hút, aesthetic". Added to the Light path page and, in one line, to the pouch card.
+- **Source**: HTTP Archive, Web Almanac 2025, chapter 14: median home page 2,559 KB (mobile) and 2,862 KB (desktop), July 2025. One sentence of that chapter
+  says 2,362 KB for mobile; the two figures, the rounded text (2.6 MB) and the growth rate agree on 2,559, so that one is used.
+- **Correction**: the "1.4 MB after scrolling" of v0.6.20 was too low, because the test scrolled faster than the pictures could load. Measured again with bytes
+  really sent (gzip server, Chrome DevTools `encodedDataLength`, slow scroll, fresh cache): 390x844 @2x 1,059 KB first, 1,671 KB at the end; 1376x768 1,222 KB
+  first, 1,876 KB at the end. The number in the pouch agrees within 1%.
