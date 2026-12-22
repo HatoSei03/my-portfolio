@@ -270,6 +270,44 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - CV and site now use the same project titles, the same problem statements and the same spelling (Vietnam). The LOGiT page explains why patients bypass local clinics; worry as a reason is marked as the team's own reading.
 - Source dates checked against project dates (owner's request). LOGiT: the 2026 article was replaced by a 2019 study, and the VietnamPlus date corrected to 2022. JUJU: the Accenture report was removed, because it came out two days before the final. Miva: dates added to two articles.
 
-## 2026-12-22 · v0.6.5 (new tagline, AISS language)
+## 2026-12-22 · v0.6.2 (the scenes follow their own logic)
+- Book: the cover was one flat rectangle that turned and then faded into the left page. Now two leaves turn on the spine in one 3D space: the cover (back: the endpaper, cut to the board of B05a) and the first page (back: the left page). Nothing fades. New parts book-in, book-pl, book-pr (42 + 16 + 17 KB) replace endpaper (19 KB). The book opens only when its pictures are decoded.
+- Canopy to fall: Seed bot waits beside Thao; touching it or the stump makes it run in, the screen darkens, then lightens on the hole seen from above; it hops in and one 2 s scroll follows (any wheel, touch or key stops it). Reduced motion jumps straight to the fall.
+- Garden: eight fixed places filled from the left; a new seed grows in its own place and Seed bot waters it from the free side. The white dashes under the sprouts were a class name clash (.tag) and are gone. Planted questions can be read by keyboard and touch.
+- Gate: the wooden sign is replaced by a third door with a clock face, drawn in code (ClockDoor.astro, no download) until the owner's art B07 arrives; also used for Reviewer on the mode page. At 390 px the gate no longer runs past the right edge.
+- Art brief: batch 3 (B07, K03b, R07, S12, S13).
+- Checked frame by frame in Chromium at 1280x720 and 390x844; layout at 968x578, 768, 320 and reduced motion. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.3 (batch 3 of the owner's art)
+- Book: the turning left page was cut out of B05a by colour, which lost its curved corners. It is now the owner's own drawing (B09), with its corners and page edges whole. The corner of the right page lifts first (B08), then the page turns. The endpaper is the redrawn B05c. New book-in, book-pl, book-pr and book-curl.
+- Canopy to fall: Seed bot runs with its own frames (S13), the door opens on a hole in the floor (K03b), and after the dark moment the same hole is seen from above inside the stump (R07). Seed bot peeks, leaps and drops in (S12), then the falling frames take over.
+- Reduced motion: the run, the jump and R07 are not shown; the third line of the fall is now dark, because cream on lilac was hard to read.
+- Still missing: B07, so the clock door stays drawn in code.
+- Book filmed frame by frame at 1280x720; run and jump at 1280x720, 968x578 and 390x844; layout at 768, 320 and reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.4 (the clock door)
+- The clock door drawn in code is replaced by the owner's B07 (door-clock, 14 KB), at the gate and on the mode page. On hover, keyboard focus or press the door opens and the hand goes once around the dial (1.6 s). The painted hand is covered in the picture and redrawn as a moving part, narrowed with the door when it stands open.
+- Mode page: the Reviewer card now opens its door too; the old rule skipped it.
+- Reduced motion: the door still opens, the hand stays still.
+- Checked in Chromium at 1280x720, 968x578, 390x844, 320x640 and reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.5 (the spine)
+- Open book: the left half was its own drawing with its own curve, so the cover edge, page edge, both hills and page stack jumped at the spine. Every moving part (B05c, B08, B09) is now bent, column by column, onto the lines of the painted spread (B05a), takes its light, and shares its rim near the spine.
+- Closed book: the inside showed past the cover's round corner and as a thin strip along the spine. It is now clipped behind the cover until the cover stands on edge.
+- `WL_STEP=book` rebuilds only the book parts. Checked frame by frame at 1280x720 (2x), and at 768, 390 and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.6 (from the grass into the ground, for readers who only scroll)
+- Before: grass, a full-width city strip and the purple burrow met in two straight cuts, and the city lay under the ground. Now the city stands far off behind the hill (paler, behind the leaves), and below the grass the ground is cut open: layers of paper earth with roots and stones (SoilCut.astro, drawn in code, no download) that end in the colour of the burrow (R07).
+- The burrow is dark at first and comes to light as it scrolls in (`--e`, opacity only). The way in through the stump is unchanged.
+- The hint above the stump sits on its own paper label, so it stays readable in front of the city.
+- Reduced motion: the soil's wavy foot hangs over the still fall page.
+- Checked by scrolling at 1900x900, 1280x720, 968x578, 768x1024, 390x844, 320x640 and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.7 (grass and roots grow where they should)
+- Grass follows the edge of the ground, leans with its slope and has its foot in the earth; no tuft on a path. Each tuft has its own fine roots right under it.
+- The big root sits under the tree stump at every width (a small script moves it when the layout changes); roots branch from their parent, thin out to a point and show only inside the earth. Stones lie inside one layer.
+- Checked at 2400, 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.8 (new tagline, AISS language)
 - Tagline and intro chosen by the owner: "Small questions, deep roots." They no longer name VR or HCI.
 - The programme's recurring terms (AISS site, Tallinn, Lusófona, Tampere) were compared with the site and the CV. They were added only where a project gives evidence. New section "Where my work meets AISS" on Reviewer and Low-carbon: each core area, what I have done, and what I still need to learn.

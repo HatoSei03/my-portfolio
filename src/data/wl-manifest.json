@@ -1,5 +1,5 @@
 {
- "_total_bytes": 2078370,
+ "_total_bytes": 2238876,
  "arch": {
   "avif": 63876,
   "h": 1200,
@@ -29,6 +29,30 @@
   "h": 842,
   "use": "avif",
   "w": 1400
+ },
+ "book-curl": {
+  "avif": 16660,
+  "h": 842,
+  "use": "avif",
+  "w": 700
+ },
+ "book-in": {
+  "avif": 28371,
+  "h": 842,
+  "use": "avif",
+  "w": 700
+ },
+ "book-pl": {
+  "avif": 14186,
+  "h": 842,
+  "use": "avif",
+  "w": 700
+ },
+ "book-pr": {
+  "avif": 15825,
+  "h": 842,
+  "use": "avif",
+  "w": 700
  },
  "book-s": {
   "avif": 14541,
@@ -72,6 +96,15 @@
   "use": "avif",
   "w": 648
  },
+ "bot-jump": {
+  "avif": 23139,
+  "frame_h": 260,
+  "frame_w": 203,
+  "frames": 4,
+  "h": 260,
+  "use": "avif",
+  "w": 812
+ },
  "bot-knock": {
   "avif": 16474,
   "frame_h": 220,
@@ -104,6 +137,15 @@
   "h": 220,
   "use": "avif",
   "w": 516
+ },
+ "bot-run": {
+  "avif": 27649,
+  "frame_h": 230,
+  "frame_w": 245,
+  "frames": 4,
+  "h": 230,
+  "use": "avif",
+  "w": 980
  },
  "bot-walk": {
   "avif": 21305,
@@ -273,6 +315,15 @@
   "use": "avif",
   "w": 840
  },
+ "door-clock": {
+  "avif": 15209,
+  "frame_h": 384,
+  "frame_w": 240,
+  "frames": 2,
+  "h": 384,
+  "use": "avif",
+  "w": 480
+ },
  "door-hailin": {
   "avif": 22314,
   "frame_h": 301,
@@ -329,12 +380,6 @@
   "use": "webp",
   "w": 55,
   "webp": 1478
- },
- "endpaper": {
-  "h": 900,
-  "use": "webp",
-  "w": 720,
-  "webp": 19470
  },
  "grow": {
   "avif": 32971,
@@ -413,6 +458,12 @@
   "h": 328,
   "use": "avif",
   "w": 800
+ },
+ "hollow": {
+  "h": 1000,
+  "use": "webp",
+  "w": 1500,
+  "webp": 39376
  },
  "ic-close": {
   "h": 70,
@@ -796,13 +847,13 @@
   "webp": 1470
  },
  "stump": {
-  "avif": 23698,
+  "avif": 23259,
   "frame_h": 330,
-  "frame_w": 316,
+  "frame_w": 317,
   "frames": 2,
   "h": 330,
   "use": "avif",
-  "w": 632
+  "w": 634
  },
  "sun": {
   "avif": 10949,

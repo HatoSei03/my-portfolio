@@ -1,0 +1,24 @@
+---
+import WlSprite from './WlSprite.astro';
+// The clock door (B07), the way in for readers with 60 seconds. On hover, focus or press of its link the door opens and the hand
+// goes once around the dial. The hand is its own part: in the open frame it lies on the turned door, so it is moved and narrowed with it.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<span class:list={['clockdoor', cls]} aria-hidden="true">
+  <WlSprite name="door-clock" />
+  <svg viewBox="0 0 530 847">
+    <g class="dial"><g class="hand"><path d="M0 0V-80" stroke-width="25" stroke-linecap="round" /><circle r="18" /></g></g>
+  </svg>
+</span>
+<style is:global>
+  .clockdoor { position: relative; display: block; aspect-ratio: 530 / 847; }
+  .clockdoor .spr { width: 100%; }
+  .clockdoor svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .clockdoor .hand { stroke: #a87864; fill: #a87864; }
+  .clockdoor circle { stroke: none; }
+  .clockdoor .dial { transform: translate(263px, 295px); }
+  :is(a:hover, a:focus-visible, a:active) .clockdoor .spr img { transform: translateX(-50%); }
+  :is(a:hover, a:focus-visible, a:active) .clockdoor .dial { transform: translate(213px, 300px) scale(.81, .965); }
+  :is(a:hover, a:focus-visible, a:active) .clockdoor .hand { transform: rotate(360deg); transition: transform 1.6s cubic-bezier(.4, 0, .3, 1); }
+</style>

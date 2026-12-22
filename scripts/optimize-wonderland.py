@@ -12,7 +12,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "art-src/wonderland"
 OUT = "public/art/wl"
@@ -191,7 +191,6 @@ def main():
     kb = cells(load("K02.png"))
     each(kb[:3], ["qb-blue", "qb-lilac", "qb-peach"], (200, 200))
     sprite(kb[3:], "qb-pop", box=(220, 220))
-    sprite(cells(load("K03.png")), "stump", box=(320, 330))
     wide(trim(load("K05.png")), "city")
 
     # 2. the fall: the earth walls (left and right strips), day and night, and the things that float up
@@ -246,9 +245,166 @@ def main():
     print(f"{len(report) - 1} files, total {total / 1024:.0f} KB")
 
 
+def steady(v, ok, lo, hi):
+    """a line across the page, one height per column: gaps filled, small bumps smoothed, level beyond lo and hi (the round corner, the spine)"""
+    x = np.arange(len(v))
+    v = np.interp(x, x[ok], v[ok])
+    v = np.array([np.median(v[max(0, k - 4):k + 5]) for k in x])
+    pad = np.pad(v, 6, mode="reflect", reflect_type="odd")
+    v = np.convolve(pad, np.ones(13) / 13, "valid")
+    v[:lo], v[hi:] = v[lo], v[hi]
+    return v
+
+
+def page_lines(a):
+    """the lines that must meet at the spine, for a left half: page top, both hills, foot of the meadow, foot of the page stack"""
+    r, g, bl = (a[..., k].astype(int) for k in range(3))
+    on = (a[..., 3] > 200) & ~((bl > g + 12) & (bl > r - 25))
+    h, w = on.shape
+    low = np.arange(h)[:, None] > h * 0.6
+    hill, sea = on & low & (g > r + 1) & (g > bl + 6), on & low & (g > r + 18)
+    first = lambda m: (m.argmax(0), m.any(0))
+    last = lambda m: (h - m[::-1].argmax(0), m.any(0))
+    return [steady(v.astype(float), ok, 110, w - 3) for v, ok in (first(on), first(hill), first(sea), last(sea), last(on))]
+
+
+def board_lines(a):
+    on = a[..., 3] > 128
+    return [steady(v.astype(float), on.any(0), 60, a.shape[1] - 3) for v in (on.argmax(0), len(on) - on[::-1].argmax(0))]
+
+
+def bend(a, have, want):
+    """moves each column up and down so that its lines land on the wanted ones; between two lines it stretches evenly"""
+    h, w = a.shape[:2]
+    f = a.astype(np.float32)
+    f[..., :3] *= f[..., 3:] / 255
+    out = np.zeros_like(f)
+    y = np.arange(h, dtype=float)
+    for x in range(w):
+        t, s = [v[x] for v in want], [v[x] for v in have]
+        src = np.interp(y, [t[0] - 200, *t, t[-1] + 200], [s[0] - 200, *s, s[-1] + 200])
+        for c in range(4):
+            out[:, x, c] = np.interp(src, y, f[:, x, c], left=0, right=0)
+    out[..., :3] /= np.maximum(out[..., 3:], 1) / 255
+    return np.clip(out, 0, 255).astype("uint8")
+
+
+def relight(a, ref, page):
+    """gives the page the soft light of the spread, so its shade runs on across the spine"""
+    m = (a[..., 3] > 250) & page
+    def soft(v):
+        big = np.pad(v.astype(np.float32), 40, mode="symmetric")       # mirrored at the spine, so the edge keeps its own shade
+        k = np.exp(-0.5 * (np.arange(-30, 31) / 10) ** 2)
+        for ax in (0, 1):
+            big = np.apply_along_axis(np.convolve, ax, big, k / k.sum(), "same")
+        return big[40:-40, 40:-40]
+    n = soft(m)
+    out = a.astype(np.float32)
+    for c in range(3):
+        want, have = soft(ref[..., c] * m), soft(a[..., c] * m)
+        light = np.where(n > 0.05, want / np.maximum(have, 1), 1)
+        near = np.clip((np.arange(a.shape[1]) - 90) / 130, 0, 1)       # the outer edge lies elsewhere in the spread: only the overall colour there
+        out[..., c] *= light * near + np.median(light[150:500, 200:500]) * (1 - near)
+    return np.clip(out, 0, 255).astype("uint8")
+
+
+def book_parts():
+    """the moving parts of the opening book, each on the canvas of its half of the spread (B05a), so every edge lines up:
+    book-in = the cover's inside (B05c), book-pr / book-curl = the turning page, flat and with its corner lifted (B08), book-pl = its back (B09)"""
+    b = fit(trim(load("B05a.png")), w=1400)
+    half = b.width // 2
+    # where the pages lie on each half: everything opaque that is not the lilac board
+    px = np.asarray(b).astype(int)
+    r, g, bl, al = px[..., 0], px[..., 1], px[..., 2], px[..., 3]
+    page = (al > 200) & ~((bl > g + 12) & (bl > r - 25))
+
+    def area(m):
+        xs, ys = np.where(m.mean(0) > 0.5)[0], np.where(m.mean(1) > 0.3)[0]
+        return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+    def place(im, box):
+        c = Image.new("RGBA", (half, b.height), (0, 0, 0, 0))
+        c.alpha_composite(im.resize((box[2] - box[0], box[3] - box[1]), Image.LANCZOS), box[:2])
+        return c
+
+    left, right = area(page[:, :half]), area(page[:, half:])
+    left = (left[0] - 18, left[1], left[2], left[3])                   # out to the cream line of the board, so no strip of endpaper shows beside the page
+    spread = np.asarray(b)
+    want_l, want_r = page_lines(spread[:, :half]), page_lines(spread[:, half:][:, ::-1])
+
+    # the board without its sticker outline (the spread has none), except along the spine, where it is cut straight
+    e = trim(load("B05c.png"))
+    pad = Image.new("RGBA", (e.width + 30, e.height + 40), (0, 0, 0, 0))
+    pad.paste(e, (0, 20))
+    pad.paste(e.crop((e.width - 1, 0, e.width, e.height)).resize((30, e.height)), (e.width, 20))
+    grown = Image.new("L", (pad.width + 20, pad.height), 0)
+    grown.paste(pad.getchannel("A"), (20, 0))
+    pad.putalpha(grown.filter(ImageFilter.MinFilter(21)).crop((20, 0, 20 + pad.width, pad.height)).filter(ImageFilter.GaussianBlur(0.8)))
+    e = trim(pad.crop((0, 0, e.width, pad.height)))
+    e = np.asarray(place(e, (0, 0, half + 10, b.height)))              # a little past the spine, so no gap shows there
+    e = bend(e, board_lines(e), board_lines(spread[:, :half])).astype(np.float32)
+    # near the spine the rim of the board turns into the spread's own, so both halves share one edge there
+    k = np.clip((np.arange(half) - (half - 110)) / 80, 0, 1)
+    m = np.where(~page[:, :half] | (spread[:, :half, 3] <= 200), k * k * (3 - 2 * k), 0)
+    m = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.2)))[..., None] / 255
+    save(Image.fromarray((e * (1 - m) + spread[:, :half] * m).astype("uint8")), "book-in")
+    for im, n in zip(split_touching(trim(load("B08.png")), 2), ("book-pr", "book-curl")):
+        a = np.asarray(place(im, right))[:, ::-1]
+        if n == "book-pr":
+            have = page_lines(a)                                       # the curled page is the same drawing, so it takes the same bend
+        save(Image.fromarray(bend(a, have, want_r)[:, ::-1]), n)
+    # the back of the page: without the cut edge along the spine, in the light of the spread
+    p = trim(load("B09.png"))
+    a = np.asarray(place(p.crop((0, 0, round(p.width * 0.975), p.height)), left))
+    a = bend(a, page_lines(a), want_l)
+    save(Image.fromarray(relight(a, spread[:, :half], page[:, :half])), "book-pl")
+
+
+def quarters(im):
+    """four poses drawn on four equal quarters of a sheet (speed lines and all), kept at their place in the quarter"""
+    q = im.width // 4
+    fr = [im.crop((i * q, 0, (i + 1) * q, im.height)) for i in range(4)]
+    bs = [bbox(f, 100) for f in fr]
+    return fr, bs
+
+
+def clock_door():
+    """B07: closed and ajar, cut with the same box so the frame of the door stays put. The painted hand is covered with clean clock face,
+    because ClockDoor.astro draws it as a moving part."""
+    im = load("B07.png")
+    fr = []
+    for x0, (cx, cy) in ((130, (393, 370)), (847, (1060, 375))):
+        w, h = 28, 100                                                 # the area around the hand
+        box = (cx - w, cy - h, cx + w, cy + 28)
+        # above the hub: the face below the hub, turned over; around the hub: the face to its left
+        clean = Image.new("RGBA", (2 * w, h + 28))
+        clean.paste(im.crop((cx - w, cy + 24, cx + w, cy + h)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))
+        clean.paste(im.crop((cx - w - 48, cy - 26, cx + w - 48, cy + 28)), (0, h - 26))
+        m = Image.new("L", clean.size, 0)
+        m.paste(255, (4, 0, 2 * w - 4, h + 24))
+        im.paste(clean, box[:2], m.filter(ImageFilter.GaussianBlur(1.5)))
+        fr.append(im.crop((x0, 75, x0 + 530, 922)))
+    sprite(fr, "door-clock", box=(240, 384))
+
+
+def story():
+    """the third batch (2026-12-22): Seed bot runs into the hollow stump and jumps down the hole"""
+    k = cells(load("K03.png"))
+    inside = trim(load("K03b.png"))                                    # the open stump: hollow, with the edge of a hole on its floor
+    sprite([k[0], inside.resize(k[0].size, Image.LANCZOS)], "stump", box=(330, 330))
+    fr, bs = quarters(load("S13.png"))                                 # running: one shared crop, so the body does not jump about
+    y0, y1 = min(x[1] for x in bs), max(x[3] for x in bs)
+    sprite([f.crop((0, y0, f.width, y1)) for f in fr], "bot-run", box=(300, 230))
+    fr, bs = quarters(load("S12.png"))                                 # peeking, leaping, surprised, seen from above
+    sprite([f.crop(x) for f, x in zip(fr, bs)], "bot-jump", box=(220, 260))
+    clock_door()
+    save(fit(load("R07.png").convert("RGBA"), w=1500), "hollow", 74)    # the stump's floor seen from above
+
+
 def extras():
     """the second batch (2026-12-21): endpaper, landing, talking Thao, pop frames, the hole's rim, the hall arch, five more growths"""
-    save(fit(load("B05c.png"), h=900), "endpaper", 74)                 # inside of the cover, seen as it turns
+    book_parts()
+    story()
     kb = cells(load("K02b.png"))                                       # lilac row then peach row: ball, cracking, burst
     sprite(kb[:3], "qb-pop-lilac", box=(220, 220))
     sprite(kb[3:], "qb-pop-peach", box=(220, 220))
@@ -263,10 +419,17 @@ def extras():
 if __name__ == "__main__" and os.environ.get("WL_ONLY") == "extras":
     # quick run of the second batch only, merged into the existing manifest
     report.update(json.load(open("src/data/wl-manifest.json")))
-    save(fit(trim(load("B06.png")), box=(420, 420)), "tree")
-    extras()
+    report.pop("endpaper", None)
+    if os.environ.get("WL_STEP") == "book":                            # only the parts of the opening book
+        book_parts()
+    elif os.environ.get("WL_STEP") == "story":                         # only the book and the third batch
+        book_parts()
+        story()
+    else:
+        save(fit(trim(load("B06.png")), box=(420, 420)), "tree")
+        extras()
     report["_total_bytes"] = sum(v[v["use"]] for k, v in report.items() if k != "_total_bytes")
     json.dump(report, open("src/data/wl-manifest.json", "w"), indent=1, sort_keys=True)
-    print({k: report[k] for k in ["tree", "endpaper", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
+    print({k: report[k] for k in ["door-clock", "stump", "bot-run", "bot-jump", "hollow", "book-curl", "tree", "book-in", "book-pl", "book-pr", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
 else:
     main()
