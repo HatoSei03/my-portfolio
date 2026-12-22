@@ -338,6 +338,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Owner's decision: hide Reviewer for now. Fewer choices are easier for the committee, and that page showed only three of the five projects.
 - Hidden, not deleted: the page is `src/pages/_reviewer.astro` (its first lines say how to bring it back). Its links in the header, start page, Explorer (the clock door), case studies and Low-carbon are commented out and marked "Reviewer hidden". Old links to /reviewer/ go to the start page.
 - Low-carbon: "Three pieces of evidence" is replaced by "Five projects, newest first", all five in the same form (what it was, my role, summary, full notes to open). The text comes from the project files; nothing new was written.
-- Only on Low-carbon now: research questions, participatory design, "Where my work meets AISS", what I want to study next, skills, publication.
+- Only on Low-carbon after this step: research questions, participatory design, "Where my work meets AISS", what I want to study next, skills, publication (four of them moved into the Explorer too in v0.6.13).
 - Design notes, AGENTS.md, README and the measuring scripts follow the change; the old Reviewer numbers stay, labelled as hidden.
 - Checked in Chromium at 1280 and 390 px on every page: no broken internal links, no sideways scroll, no page errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.13 (four more parts in the Explorer)
+- Owner's request: both modes show "How I am learning participatory design", "Where my work meets AISS", "What I want to study next" and "Skills, and where I used them". Low-carbon already had them; the Explorer now has them between the five doors and the seed garden (`src/components/Grown.astro`).
+- Participatory design: a stem that climbs from LOGiT to Hai-Lin, one sprout per project; "Next" is a seed that is not planted yet. AISS: four cards, a filled half for what is done and a dashed half for what is still to learn. Study next: a letter beside Thao, with the key it speaks about. Skills: four cards; each project label leads back to that project's door.
+- Words come from `profile.yaml`, the same source as Low-carbon, so the two modes cannot drift apart. New images on the page: Thao sitting, the key and three leaves (about 28 KB, loaded when near); the rest is reused.
+- Checked in Chromium at 1900, 1280, 768, 390, 320 px and with reduced motion: no sideways scroll, no page errors. Not re-measured, as asked earlier.

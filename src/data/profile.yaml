@@ -96,7 +96,7 @@ direction:
     - "I can already build a prototype and plan an experiment. I still need to learn how to design with a community, and how to read the environmental data behind its story. AISS teaches both, side by side with AI: Civic Engagement, Sustainable Design, Geographic Information Systems and statistics are all in its study plan. My projects have brought me to this door, and AISS is the key I am missing."
 
 # How the projects meet the core areas of AISS (tuni.fi, aissprogram.eu and ulusofona.pt, read 2026-12-22). `have` is evidence from the
-# project pages; `next` is what the author has not done yet. Shown on Reviewer and Low-carbon.
+# project pages; `next` is what the author has not done yet. Shown on Explorer and Low-carbon.
 fit:
   - theme: AI and data science
     have: "A text-to-3D pipeline tested on 50 prompts, including the score that became worse (3DGS). A conversational assistant grounded in our own dataset about Jeju (JUJU)."
@@ -118,12 +118,12 @@ publications:
     doi: 10.1007/978-981-92-2597-2_8
     note: First and corresponding author.
 
-# The author's own research questions. Keep the wording (owner, 2026-12-22). Shown on Reviewer and Low-carbon.
+# The author's own research questions. Keep the wording (owner, 2026-12-22). Shown on Low-carbon.
 questions:
   - If the ecosystem took part in a decision as a voice, instead of appearing as data on a screen, would people look at it, relate to it and decide differently?
   - Compared with a text dashboard that holds the same information, does an embodied VR agent change where people look, how connected they feel to nature, how much empathy they feel, and (exploratory) what they choose?
 values_todo: Values to be added by the author.
-# Skills shown with the project that proves them (Reviewer and Low-carbon pages)
+# Skills shown with the project that proves them (Explorer and Low-carbon)
 skills_by_evidence:
   - { group: Research, text: "experimental design, interviews and field observation (Hai-Lin); quantitative evaluation (3DGS); speculative design (Miva)" }
   - { group: Building, text: "immersive (VR) prototyping in Unity (Hai-Lin); generative AI and 3D reconstruction (3DGS); conversational AI with prompt and retrieval design (JUJU)" }

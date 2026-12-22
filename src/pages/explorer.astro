@@ -7,6 +7,7 @@
 // stay in their browser (localStorage); sending one to the owner is an ordinary e-mail the reader chooses to send.
 // Art: the owner's AI-generated paper-cut set (art-src/wonderland, see Art-brief-wonderland.md), cut by scripts/optimize-wonderland.py.
 import Base from '../layouts/Base.astro';
+import Grown from '../components/Grown.astro';
 import WlSprite from '../components/WlSprite.astro';
 import ClockDoor from '../components/ClockDoor.astro';
 import SoilCut from '../components/SoilCut.astro';
@@ -231,6 +232,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         })}
       </svg>
     </section>
+
+    <!-- 4. WHAT GREW: participatory design, AISS, what comes next, skills -->
+    <Grown tint={tint} />
 
     <!-- 5. THE SEED GARDEN: dawn; the five sprouts the roots fed; the reader plants a question -->
     <section class="garden" id="garden" aria-labelledby="wl-garden">
