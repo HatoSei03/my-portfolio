@@ -1,38 +1,75 @@
 ---
 // The ground cut open: the reader scrolls from the grass, through layers of paper earth, into the dark of the burrow. Drawn in code
 // (no download). The lowest layer has the colour of the burrow (R07), so the two run together; its wavy foot hangs over the next scene.
+// Things grow where they should: each tuft stands on the edge of the ground with its own roots right under it, and the big root belongs
+// to the tree stump (the script below keeps it under the stump at every screen width).
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 // a soft wave from left to right: height y, swing a, about n half-waves, starting up (1) or down (-1)
-const wave = (y: number, a: number, n: number, up = 1) => {
-  let d = '';
-  for (let x = 0; x <= 1800; x += 24) { const t = (x / 1800) * Math.PI * n; d += `${x ? 'L' : 'M'}${x} ${(y - up * a * (Math.sin(t) + 0.3 * Math.sin(t * 0.43 + n))).toFixed(1)}`; }
-  return d;
+type W = [number, number, number, number];
+const at = ([y, a, n, up]: W, x: number) => { const t = (x / 1800) * Math.PI * n; return y - up * a * (Math.sin(t) + 0.3 * Math.sin(t * 0.43 + n)); };
+const line = (w: W) => { let d = ''; for (let x = 0; x <= 1800; x += 24) d += `${x ? 'L' : 'M'}${x} ${at(w, x).toFixed(1)}`; return d; };
+const edge: W = [26, 13, 6, 1];
+const feet: W[] = [[118, 24, 7, -1], [200, 26, 6, 1], [276, 26, 7, -1], [376, 22, 8, 1]]; // the lower edge of each layer, from the top
+const colors = ['#c4946f', '#a97b5e', '#9a7fb8', '#7b5f93'];
+const layers = feet.map((w, i) => ({ d: `${line(w)}V50H0Z`, c: colors[i] })).reverse();
+
+// a root: walks down from (x, y) in direction dir (degrees, 90 is straight down), bends as it goes and thins out to a point
+type P = { x: number; y: number; w: number; dir: number };
+function root(x: number, y: number, dir: number, len: number, w: number, bend: number, sway = 9): P[] {
+  const n = 14, out: P[] = [];
+  for (let i = 0; i <= n; i++) {
+    const k = i / n;
+    out.push({ x, y, w: w * (1 - k) ** 0.8, dir });
+    dir += bend / n + sway * Math.cos(k * 7 + len);
+    x += (len / n) * Math.cos((dir * Math.PI) / 180); y += (len / n) * Math.sin((dir * Math.PI) / 180);
+  }
+  return out;
+}
+const outline = (r: P[]) => {
+  const side = (s: number) => r.map((p) => { const a = (p.dir * Math.PI) / 180; return `${(p.x - s * Math.sin(a) * p.w / 2).toFixed(1)} ${(p.y + s * Math.cos(a) * p.w / 2).toFixed(1)}`; });
+  return `M${[...side(1), ...side(-1).reverse()].join('L')}Z`;
 };
-const band = (y: number, a: number, n: number, up = 1) => `${wave(y, a, n, up)}V50H0Z`;
-const layers = [
-  { d: band(376, 22, 8, 1), c: '#7b5f93' },
-  { d: band(276, 26, 7, -1), c: '#9a7fb8' },
-  { d: band(200, 26, 6, 1), c: '#a97b5e' },
-  { d: band(118, 24, 7, -1), c: '#c4946f' },
-];
-const stones = [[150, 160, 17, 10], [186, 172, 9, 6], [560, 82, 12, 7], [905, 166, 15, 9], [1010, 78, 9, 6], [1420, 158, 18, 11], [1690, 84, 11, 7], [380, 244, 11, 7], [1160, 250, 14, 8], [770, 318, 9, 5], [1560, 322, 11, 6]];
-const tufts = [[70, 1], [118, .7], [372, .85], [640, 1.05], [690, .7], [1010, .8], [1500, 1], [1712, .75]]; // place, size
+// a side root starts on its parent, at part k of its length, no thicker than the parent is there
+const side = (r: P[], k: number, turn: number, len: number, bend: number) => { const p = r[Math.round(k * (r.length - 1))]; return root(p.x, p.y, p.dir + turn, len, p.w * 0.8, bend); };
+
+// grass: place along the ground (clear of the two paths) and size; the roots are finer and shorter than the tuft is tall
+const tufts = [[158, 0.85], [206, 0.6], [398, 0.95], [862, 1.05], [914, 0.65], [1016, 0.8], [1586, 1], [1636, 0.65], [1752, 0.75]].map(([x, k], i) => {
+  const main = root(0, -8, 90, 58 * k, 6.5 * k, i % 2 ? 16 : -16);
+  return { x, k, y: at(edge, x), lean: (at(edge, x + 20) - at(edge, x - 20)) * 0.9, shade: i % 2 ? '#a9c46c' : '#b9cf73',
+    roots: [main, root(-7 * k, -8, 112, 42 * k, 5 * k, 26), root(7 * k, -8, 68, 44 * k, 5 * k, -24), side(main, 0.4, 42, 22 * k, -20)].map(outline).join('') };
+});
+// the stump: one thick root going down through the layers, two shoulders, and side roots
+const tap = root(0, -10, 90, 220, 26, 10, 5), left = root(-34, -10, 118, 150, 18, -26), right = root(36, -10, 60, 160, 18, 24);
+const stump = [tap, left, right, side(tap, 0.3, 48, 92, -24), side(tap, 0.45, -46, 100, 30), side(tap, 0.65, 40, 58, -16), side(left, 0.4, 40, 66, -30), side(right, 0.4, -42, 70, 30)].map(outline).join('');
+// stones lie inside a layer: layer, place, how deep in it (0 to 1), size
+const stones = [[1, 90, 0.55, 15], [1, 128, 0.65, 8], [0, 545, 0.5, 11], [1, 880, 0.5, 14], [0, 1100, 0.6, 9], [2, 390, 0.5, 11], [2, 1090, 0.5, 13], [0, 1700, 0.62, 10], [1, 1690, 0.5, 16], [3, 770, 0.45, 9], [3, 1560, 0.5, 11]]
+  .map(([l, x, k, r]) => { const top = at(l ? feet[l - 1] : edge, x), foot = at(feet[l], x); return { x, y: top + (foot - top) * k, r }; });
 ---
-<svg class:list={['soil', cls]} viewBox="0 0 1800 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<svg class:list={['soil', cls]} viewBox="0 0 1800 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true" data-edge={edge.join(' ')}>
   {layers.map((l) => <><path d={l.d} transform="translate(0 8)" fill="#3e3552" opacity=".16" /><path d={l.d} fill={l.c} /></>)}
-  <path d={`${wave(26, 13, 6, 1)}V60H0Z`} fill="#c4946f" />
-  <path d={wave(26, 13, 6, 1)} fill="none" stroke="#fbeed8" stroke-width="7" />
-  {/* roots of the stump and of the grass */}
-  <g fill="none" stroke="#e0b088" stroke-linecap="round">
-    <g transform="translate(34 0)">
-      <path d="M1290 30c-4 46 22 62 6 104s-34 48-22 92" stroke-width="15" />
-      <path d="M1296 96c26 12 34 34 62 40M1284 160c-26 8-40 6-58 30" stroke-width="9" />
-      <path d="M1225 28c2 34-26 46-20 82M1350 30c0 24 24 36 20 64" stroke-width="10" />
-    </g>
-    <path d="M470 30c4 30-18 44-8 78M476 74c16 6 20 18 36 20" stroke-width="8" />
-    <path d="M800 26c-4 22 14 34 8 56M200 26c4 20-12 30-6 52M1620 28c4 22-14 32-6 58" stroke-width="7" />
+  {/* the grass stands behind the edge of the ground, so its foot is in the earth */}
+  {tufts.map((t) => <path transform={`translate(${t.x} ${(t.y + 9).toFixed(1)}) rotate(${t.lean.toFixed(1)}) scale(${t.k})`} d="M-20 0c-4-16-12-24-20-30 16 2 24 8 28 18 0-14 4-24 12-34 6 12 8 22 6 34 6-10 14-16 28-18-10 8-16 18-18 30Z" fill={t.shade} stroke="#fbeed8" stroke-width="3" stroke-linejoin="round" />)}
+  <path d={`${line(edge)}V60H0Z`} fill="#c4946f" />
+  {stones.map((s) => <><ellipse cx={s.x} cy={s.y + 4} rx={s.r} ry={s.r * 0.6} fill="#3e3552" opacity=".18" /><ellipse cx={s.x} cy={s.y} rx={s.r} ry={s.r * 0.6} fill="#f3e2c8" /></>)}
+  {/* roots show only inside the earth */}
+  <clipPath id="earth"><path d={`${line(edge)}V400H0Z`} /></clipPath>
+  <g fill="#e0b088" clip-path="url(#earth)">
+    {tufts.map((t) => <path transform={`translate(${t.x} ${t.y.toFixed(1)})`} d={t.roots} />)}
+    <g class="stumproot" transform={`translate(1290 ${at(edge, 1290).toFixed(1)})`}><path d={stump} transform="translate(0 5)" fill="#3e3552" opacity=".16" /><path d={stump} /></g>
   </g>
-  {stones.map(([x, y, a, b]) => <><ellipse cx={x} cy={y + 4} rx={a} ry={b} fill="#3e3552" opacity=".18" /><ellipse cx={x} cy={y} rx={a} ry={b} fill="#f3e2c8" /></>)}
-  {tufts.map(([x, k], i) => <path transform={`translate(${x} 34) scale(${k})`} d={`M-20 0c-4-16-12-24-20-30 16 2 24 8 28 18 0-14 4-24 12-34 6 12 8 22 6 34 6-10 14-16 28-18-10 8-16 18-18 30Z`} fill={i % 2 ? '#a9c46c' : '#b9cf73'} stroke="#fbeed8" stroke-width="3" stroke-linejoin="round" />)}
+  <path d={line(edge)} fill="none" stroke="#fbeed8" stroke-width="7" />
 </svg>
+<script>
+  // keep the big root right under the stump: the scene is laid out by the page, the soil is a drawing that scales and crops
+  const soil = document.querySelector<SVGSVGElement>('.soil'), stump = document.getElementById('stump'), big = soil?.querySelector('.stumproot');
+  if (soil && stump && big) {
+    const [y, a, n, up] = soil.dataset.edge!.split(' ').map(Number);
+    const place = () => {
+      const m = soil.getScreenCTM(); if (!m) return;
+      const r = stump.getBoundingClientRect(), x = (r.left + r.width / 2 - m.e) / m.a, t = (x / 1800) * Math.PI * n;
+      big.setAttribute('transform', `translate(${x.toFixed(1)} ${(y - up * a * (Math.sin(t) + 0.3 * Math.sin(t * 0.43 + n))).toFixed(1)})`);
+    };
+    new ResizeObserver(place).observe(soil);
+  }
+</script>

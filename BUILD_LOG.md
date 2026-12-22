@@ -302,3 +302,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - The hint above the stump sits on its own paper label, so it stays readable in front of the city.
 - Reduced motion: the soil's wavy foot hangs over the still fall page.
 - Checked by scrolling at 1900x900, 1280x720, 968x578, 768x1024, 390x844, 320x640 and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.7 (grass and roots grow where they should)
+- Grass follows the edge of the ground, leans with its slope and has its foot in the earth; no tuft on a path. Each tuft has its own fine roots right under it.
+- The big root sits under the tree stump at every width (a small script moves it when the layout changes); roots branch from their parent, thin out to a point and show only inside the earth. Stones lie inside one layer.
+- Checked at 2400, 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
