@@ -375,3 +375,9 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   Tools and languages trình bày chưa logic". LOGiT added to presenting (also on its page), JUJU and LOGiT MVPs added to prototyping, tools
   sorted by what they are for, and Vietnamese and English moved to the communication card. CV updated to match.
 - Cost: text and one bold label only; page size not measured again.
+
+### 2026-12-22 · v0.6.19 · Tools and AI skills completed with the owner
+- **Owner's request**: add AccuRIG, VR headsets, NumPy, pandas, Matplotlib, Canva, Spline, Docker, Vercel, prompting and AI agents; order the
+  programming languages by proficiency ("Python, C++, Dart, C#"). Wording agreed before the edit. "Juries" became "judges".
+- **Web** row says "with AI agent support", because agents helped to write that code. Versions of Meta Quest are not named (not remembered).
+- CV updated to match. Cost: text only; page size not measured again.
