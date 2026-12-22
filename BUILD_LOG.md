@@ -258,3 +258,7 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Project pages: LOGiT no longer says every later project started with fieldwork (Miva did not); Hai-Lin treats the pilot reaction as a possible novelty effect; Miva cites the WHO fact sheet and two papers already listed on the OzCHI poster; one JUJU sentence toned down.
 - Design notes: a plain warning that all numbers and several decisions describe the Explorer before the redesign. They still need to be measured again.
 **Cost.** Text only, not re-measured.
+
+## 2026-12-22 · v0.6.3 (new CV, "What I want to study next")
+- `direction` confirmed by the owner and rewritten at the owner's request: it starts from what people in Taijiang said, names one practical first study, and says what AISS would add. The Draft note is gone.
+- `public/cv/CV_LeNgocThao_AISS.pdf` replaced with the version of 2026-12-22 (two pages, AISS rule). It now agrees with the site on Miva (no user research), LOGiT (product manager, Top 4), JUJU (no claim to the photo translation) and the 35% (one step only). Each project opens with the question it started from.

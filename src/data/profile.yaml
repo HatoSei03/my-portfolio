@@ -85,14 +85,14 @@ participatory:
   - "Hai-Lin (2026): I went to Taijiang first and interviewed two residents and a park officer. They informed the design, but they did not co-design it."
   - "Next: take the scenarios and scores back to Taijiang, so that local people can check them and change them."
 
-# Research direction. PROPOSED TEXT (2026-12-22): built from the open questions on the Hai-Lin and Miva pages.
-# It speaks for the author's plans, so it shows a "Draft" note until the author confirms it. Then set confirmed: true.
+# Research direction. The idea was confirmed by the author on 2026-12-22; this wording was rewritten the same day at the author's request.
 direction:
-  confirmed: false
+  confirmed: true
   question: "Who decides what an agent for nature is allowed to say?"
   text:
-    - "In Hai-Lin I wrote those rules myself: no recommendation, no praise, no blame. I would like to write them together with the people who live and work in the place, and then study whether this changes how much others trust the agent and how they weigh a decision."
-    - "I can already plan an experiment and build the prototype. What I still need to learn is how to design with a community and how to work with environmental data. AISS teaches both next to AI, and that is why I am applying."
+    - "In Taijiang, people told me how much they love their wetland, and that they feel too small to change anything. I want to develop AI for people like them: AI that helps a community be heard when its wetland or forest is being decided on, and does not speak over it."
+    - "My first step is small and practical. I wrote Hai-Lin's rules alone: no recommendation, no praise, no blame. I want to take them back to Taijiang, rewrite them with residents and park staff, and then test whether people trust the new Hai-Lin more and weigh their choices more carefully. The AI should also be light enough to be worth its own footprint."
+    - "I can already build a prototype and plan an experiment. I still need to learn how to design with a community, and how to read the environmental data behind its story. AISS teaches both, side by side with AI. My projects have brought me to this door, and AISS is the key I am missing."
 
 publications:
   - authors: Ngoc-Thao Le, Cat-Thanh Hoang-Le, and Quoc-Ngoc Ly
