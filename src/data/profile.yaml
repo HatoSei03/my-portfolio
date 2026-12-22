@@ -1,10 +1,10 @@
 # Content for the whole site. Source of truth for facts: the owner's AISS CV
-# (gradstudy/aiss/CV_LeNgocThao_AISS_2026-12-13.tex). Do not add facts that are not in the CV
+# (projects/CV_LeNgocThao_AISS_2026-12-22.tex). Do not add facts that are not in the CV
 # or confirmed by the owner. `todo:` items render as visible "Draft" notes in v0.
 
 person:
   name: Le Ngoc Thao
-  location: Ho Chi Minh City, Viet Nam
+  location: Ho Chi Minh City, Vietnam
   email: lengocthao.dev@gmail.com
   linkedin: https://www.linkedin.com/in/thao-le-ngoc-dev
   github: https://github.com/HatoSei03
@@ -44,8 +44,9 @@ highlights:
     when: May – Jun 2026
     role: "Research Intern (supervisor: Distinguished Prof. Cheng-Ta Yang)"
     summary: >-
-      This VR study compares Hai-Lin, an agent who speaks for Taijiang,
-      with a text dashboard that gives the same facts and options. I wrote the proposal, did the fieldwork and built the Unity prototype.
+      People in Taijiang told me that fast development makes their wetland hard to picture as living nature, and that they feel
+      too small to change anything. This VR study compares Hai-Lin, an agent who speaks for the wetland, with a text dashboard that
+      gives the same facts and options. I wrote the proposal, did the fieldwork and built the Unity prototype.
     points:
       - "Grounded in the place: I interviewed two residents and a national park officer, and used a field observation form, so the scenarios start from local views."
       - "Built for a fair comparison: 36 people will try both versions, in a counterbalanced order, and Hai-Lin never recommends an option."
@@ -57,8 +58,8 @@ highlights:
     when: Sep – Dec 2025
     role: Project Lead, three-person team
     summary: >-
-      Miva is an imagined AI character that speaks for Cát Tiên
-      when people make decisions about it. We were one of four finalists and the only team from outside Australia.
+      Decisions about land often rest on detailed data about people but only estimates about wildlife, so nature's side is easily
+      left out. Miva is an imagined AI character that speaks for Cát Tiên when people make decisions about it. We were one of four finalists and the only team from outside Australia.
     points:
       - "I led the team, drew Miva by hand, wrote its story and co-presented the pitch in Sydney."
       - "Miva is speculative design: it was made to start a discussion, not to be used. It left us with hard questions about power, authenticity and the cost of AI, and the next project grew from them."
@@ -69,8 +70,8 @@ highlights:
     when: 2024 – 2025
     role: "First and corresponding author; main contributor, working with one teammate (supervisor: Assoc. Prof. Quoc-Ngoc Ly)"
     summary: >-
-      A pipeline that turns one sentence, in English or Vietnamese, into a 3D room you can look around in.
-      I improved how the first image is chosen, added depth guidance to the 3D step and made the slowest step 35% faster.
+      Methods that turn text into a 3D room often repeat or break objects, and they are slow. I extended an existing pipeline that
+      turns one sentence, in English or Vietnamese, into a 3D room you can look around in. I improved how the first image is chosen, added depth guidance to the 3D step and made the slowest step 35% faster.
     points:
       - "Tested on 50 prompts for 34 room types: a closer match to the text (CLIP 55.69 to 60.03) and a closer 3D fit to the input views (PSNR +1.01 dB). One perceptual score, LPIPS, became slightly worse, and the paper reports it."
       - "What it taught me: a better score is not the same as a better experience. No users took part, which is why Hai-Lin is designed to measure how people respond."
@@ -120,16 +121,16 @@ skills:
 # below with '  # '; remove that prefix to show one again. `weather` only where the owner confirms a real challenge (none yet).
 roots:
   - { id: ncku, when: "May – Jun 2026", title: "Hai-Lin: a VR agent that speaks for a wetland", org: "TEEP research internship, NCKU Visual Cognition and Modeling Lab", kind: project, text: "A VR study that compares an agent speaking for a Taiwanese wetland with a text dashboard. Prototype built, partly piloted, no results yet." }
-  # - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
+  # - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Vietnam." }
   - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "An imagined AI character that speaks for Cát Tiên National Park; speculative design based on desk research; poster, video and pitch." }
   - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation: panorama selection, depth-guided 3D Gaussian Splatting, and an inpainting step that is 35% faster. Machine scores only; no users took part." }
   # - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
-  - { id: juju, when: "2024", title: "JUJU: an AI travel companion for Jeju", org: "Global AI Week AI Hackathon 2024, finalist (top 15), the only team from Vietnam", kind: award, text: "Team leader (four members in the qualifying rounds, three in the final); designed the prompts and the retrieval system for the itinerary planner and chatbot, and the interface, of a Flutter/Firebase travel app for Jeju. Not tested with other travellers." }
-  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens of a two-sided app (symptom diary, medication reminders, patient–doctor messaging) aimed at reducing avoidable visits to overcrowded hospitals." }
+  - { id: juju, when: "2024", title: "JUJU: an AI travel companion for Jeju", org: "Global AI Week AI Hackathon 2024, finalist (top 15), the only team from Vietnam", kind: award, text: "Team leader (four members in the qualifying rounds, three in the final); designed the prompts, the retrieval system and the interface of an app for independent travellers who face Korean-only signs, too many choices and little local culture. Not tested with other travellers." }
+  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Upper-level hospitals are overloaded, partly because patients who worry about a symptom often bypass local clinics. Discharged patients log symptoms at home, and their doctor is alerted when one is unusual. Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens." }
   # - { id: film, when: "2024", title: Science Film Festival Ambassador, org: "Goethe-Institut, HCMUS", kind: experience, text: "Hosted screenings and recycling role-play for 100+ attendees on net-zero and the circular economy." }
   # - { id: scholar, when: "2022 – 2026", title: Scholarships and training, org: "TEEP (2026); JST Sakura Science (2024); KMS Back2School (2024); Bosch Activator (2023); Female Developer Innovation Tournament, Champion (2022)", kind: award, text: "" }
   # - { id: stour, when: "2023", title: "S:Tour: heritage and artisan tourism", org: "WebDev Adventure, First Prize", kind: award, text: "Led a five-person team; designed the UI and built itinerary and coupon features promoting local heritage and artisans." }
-  # - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Led a five-person team linking text-generated room images to IKEA product retrieval." }
+  # - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Team leader and business analyst of a five-person team; fine-tuned the furniture recognition model for a web app that turns a room description into an image and a list of matching furniture." }
   # - { id: sab, when: "2021 – 2024", title: "Vice President, Student Activities Board", org: HCMUS, kind: experience, text: "Co-planned activities for about 70 members; founded the event-host department." }
 
 # Mycelium graph ("The mushroom network"). Hidden on the pages for now (see explorer.astro and low-carbon.astro); the data stays here. Positions are in a 800x520 viewBox. kind: person | project | paper | community | me

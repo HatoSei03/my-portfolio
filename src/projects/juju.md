@@ -8,7 +8,8 @@ kicker: "Global AI Week AI Hackathon 2024 · Finalist (top 15)"
 title: JUJU
 subtitle: An AI travel companion for independent travellers in Jeju
 lede: >-
-  At the Global AI Week AI Hackathon 2024 in Jeju, our team built a mobile app for independent travellers. An AI plans
+  Independent travellers in Jeju face Korean-only signs and too many choices, and see little local culture beyond the
+  famous sights. At the Global AI Week AI Hackathon 2024, our team built a mobile app for them. An AI plans
   a trip that you can then edit, the app translates Korean menus and signs from a photo, and a culture quiz unlocks
   vouchers at local shops. We were one of the 15 finalist teams and the only team from Vietnam. I led the team and
   designed the AI prompts, the retrieval system and the interface.

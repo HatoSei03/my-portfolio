@@ -1,14 +1,15 @@
 ---
 # One file per project. The Explorer drawer, the page /projects/<slug>/ and the Low-carbon text all render this file.
 # Facts here come from the owner's project draft (LOGiT_project_draft.md v3, 2026-12-17), Part 2, the team's pitch deck and demo video,
-# and the GDSC-HCMUS post of 3 March 2024 (result). Nothing is added by the site.
+# and the GDSC-HCMUS post of 3 March 2024 (result). The 2026 VietNamNet report was added on 2026-12-22 with the owner's agreement. Nothing is added by the site.
 id: logit
 slug: logit
 kicker: "GDSC Hackathon Vietnam 2024 · Top 4, Southern region"
 title: LOGiT
 subtitle: A health diary that connects patients and doctors after discharge
 lede: >-
-  At GDSC Hackathon Vietnam 2024, our team of four built a mobile app that helps discharged patients log symptoms
+  Upper-level hospitals in Vietnam are overloaded, partly because patients who worry about a symptom often bypass local
+  clinics and go straight to them. At GDSC Hackathon Vietnam 2024, our team of four built a mobile app that helps discharged patients log symptoms
   and take their medicine on time, and alerts their doctor when something looks wrong. I researched the problem,
   wrote the personas and designed the main screens. We finished in the Top 4 of the Southern region.
 tags: [sustain]
@@ -73,14 +74,18 @@ figures:
 
 ## The problem
 
-Big hospitals in Vietnam are often overcrowded. News reports describe patients leaving home at 3 or 4 am to queue for a check-up. After people leave hospital, the follow-up is hard:
+Upper-level hospitals in Vietnam are overloaded, and news reports describe patients leaving home at 3 or 4 am to queue for a check-up. The queue is only the visible part of the problem. Many patients bypass local clinics and travel to these hospitals, even for common illnesses that could be treated near home.
+
+Why do they go so far? Reporting from 2026 points to low trust in local care. Our team also saw worry as a reason: when patients cannot judge how serious a symptom is, they want a big hospital to check it. This was our reading of the problem, and we did not measure it.
+
+In 2024 we chose one part of this problem: what happens after patients leave hospital. It still matters. On one day in September 2026, Chợ Rẫy Hospital in Ho Chi Minh City received 10,000 outpatient visits, and 60% of them were follow-ups. We saw four difficulties:
 
 - They forget the details of their symptoms by the time they see the doctor again.
 - They forget their medicine or take the wrong dose.
 - Some travel long distances just to ask whether a symptom is serious.
 - Doctors are overloaded and find it hard to see which patients need help first.
 
-Some hospital stays and visits could be avoided if patients and doctors could stay in touch between appointments.
+This led to our idea: if patients and doctors can stay in touch between appointments, the doctor can judge whether a symptom needs a visit, and some trips to a crowded hospital can be avoided.
 
 ## The Sustainable Development Goals
 
@@ -156,6 +161,7 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 ## Credits and sources
 
 :::refs
+- Vietnam's major hospitals face overcrowding as trust in local care lags (11 December 2026). VietNamNet. [vietnamnet.vn](https://vietnamnet.vn/en/vietnam-s-major-hospitals-face-overcrowding-as-trust-in-local-care-lags-2584145.html). Read after the project, for this page.
 - Hospitals in HCM City face overcrowding (2023). Viet Nam News. [vietnamnews.vn](https://vietnamnews.vn/society/1485257/hospitals-in-hcm-city-face-overcrowding.html)
 - Bệnh viện Việt Đức quá tải, bệnh nhân tới khám tăng kỷ lục (2023). VietnamPlus. [vietnamplus.vn](https://www.vietnamplus.vn/benh-vien-viet-duc-qua-tai-benh-nhan-toi-kham-tang-ky-luc-post807564.vnp)
 - Why are hospitals so overcrowded and is there anything that can be done about it? The Irish Times. [irishtimes.com](https://www.irishtimes.com/health/2023/01/07/why-are-hospitals-so-overcrowded-and-is-there-anything-that-can-be-done/)
