@@ -316,3 +316,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Owner's request: shorter lines with more meaning, playing on wonder, wonders, wonderful. The path now reads "I wonder…" (canopy), "Small wonders" (the five doors), "Your turn to wonder." (garden), "Stay wonder-full." (goodbye).
 - "Pop a bubble" was said three times on one screen; now once. Text only, no change to art or motion.
 - Checked at 1280x800 and 390x844 with reduced motion: no sideways scroll, no page errors.
+
+## 2026-12-22 · v0.6.10 (music and small sounds)
+- Owner's request: use the uploaded track as the background music, replay it at the end, start at a moderate volume, and add cute, fairy-like sounds to the interactions.
+- Music: "Bring Me The Sky" by Scott Buckley, CC BY 4.0, credited in Design notes with the changes made. `scripts/prepare-music.sh` shortens the silence at both ends, brings loud and quiet parts closer (the original goes from very quiet to very loud) and writes Opus (1.85 MB) and AAC (2.81 MB, only for browsers without Ogg Opus). It replaces the generated soundscape. The raw MP3 is not in the repository.
+- It loops, starts with the slider at 50% (about -28 LUFS by calculation), and carries on from the same place on the next page. Still off until the reader presses Sound or M; nothing is downloaded before that. Low-carbon stays silent.
+- Effects: made in code from notes in the key of the track, no files. Buttons and links, hover on doors, bubbles, Seed bot running, the stump door, falling and landing, knocking, picking a seed, planting, watering, growing. They follow the same switch and volume. A limiter keeps music and effects together from clipping.
+- Mode page at 375 px: the header was 5 px too wide; fixed.
+- `measure.mjs`: its sound part follows the new player, but has not been run.
+- Checked in Chromium: loop, volume, on and off, page change, every effect gives output, full volume peaks at about -2 dBFS, also with reduced motion; no page errors. Not checked: Safari, Firefox, and how it sounds to a listener. Not re-measured, as asked earlier.

@@ -66,17 +66,17 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             <p class="lede">Every project here began with “I wonder”.</p>
           </header>
           <nav class="ways" aria-label="Choose a way in">
-            <a class="way big" href="#canopy" id="go-explore">
+            <a class="way big" href="#canopy" id="go-explore" data-sfx="open" data-hover="door:0">
               <WlSprite name="door-big" class="door" />
               <span class="ticket">Explore with me</span>
               <span class="note">With art and motion</span>
             </a>
-            <a class="way clock" href={u('reviewer/')}>
+            <a class="way clock" href={u('reviewer/')} data-hover="tick">
               <ClockDoor class="door" />
               <span class="ticket">In a hurry?</span>
               <span class="note">The 60-second version</span>
             </a>
-            <a class="way leaf" href={u('low-carbon/')}>
+            <a class="way leaf" href={u('low-carbon/')} data-hover="leaf">
               <WlSprite name="door-leaf" class="door" />
               <span class="ticket">The light path</span>
               <span class="note">Text only, about 30 KB</span>
@@ -121,7 +121,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           <ul class="bubbles" role="list">
             {W.canopy.map((q: string, i: number) => (
               <li class={`b${i + 1}`} style={`--bc:${['#9cc9ea', '#c9b6f2', '#ffc2ad'][i]}`}>
-                <button type="button" class="qb" data-q={q} data-i={i} aria-controls="q-out">
+                <button type="button" class="qb" data-q={q} data-i={i} data-sfx="none" data-hover={`hover:${i}`} aria-controls="q-out">
                   <img class="ball" src={qb[i].src} width={qb[i].w} height={qb[i].h} alt="" loading="lazy" decoding="async" />
                   <WlSprite name={pops[i]} class="popf" />
                   <span class="burst" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map((k) => <img src={stars[k % 3].src} width="28" height="28" alt="" style={`--a:${k * 60 + 15}deg`} loading="lazy" decoding="async" />)}</span>
@@ -132,7 +132,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           </ul>
           <p class="say ask" id="q-out" role="status" aria-live="polite" data-c="0"><span>A good question changes what you see.</span></p>
           <WlSprite name="thao-talk" class="sit" label="Thao pointing up at the bubbles above her head" />
-          <button type="button" class="guide" id="guide" aria-describedby="stump-hint">
+          <button type="button" class="guide" id="guide" data-sfx="none" data-hover="hover:4" aria-describedby="stump-hint">
             <WlSprite name="bot-walk" class="carry" />
             <WlSprite name="bot-run" class="dash" />
             <span class="vh">Follow Seed bot through the little door</span>
@@ -141,7 +141,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         <div class="stumpwrap">
           <p class="hint" id="stump-hint">{W.bot.canopy}</p>
           <div class="pair">
-            <button type="button" class="stump" id="stump" aria-describedby="stump-hint">
+            <button type="button" class="stump" id="stump" data-sfx="none" data-hover="door:3" aria-describedby="stump-hint">
               <WlSprite name="stump" class="st" />
               <span class="vh">Go through the little door in the stump</span>
             </button>
@@ -163,9 +163,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         <div class="wall l" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
         <div class="wall r" aria-hidden="true"><i class="day"></i><i class="night"></i></div>
         <ul class="things" role="list" aria-label="Things from my projects">
-          {things.map((t) => (
+          {things.map((t, i) => (
             <li style={`--x:${t.x}%;--k:${t.k};--s:${t.s}rem;--rot:${t.rot}deg;--d:${t.d}`}>
-              <a class="thing" href={`#door-${t.to}`} data-to={t.to}>
+              <a class="thing" href={`#door-${t.to}`} data-to={t.to} data-sfx={`spark:${i}`} data-hover={`hover:${i}`}>
                 <img src={t.a.src} width={t.a.w} height={t.a.h} alt="" loading="lazy" decoding="async" />
                 <span class="label">{t.label}</span>
               </a>
@@ -193,12 +193,12 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           <p class="sub">Five doors, newest first. Inside: what I asked, what I made and what I still wonder.</p>
         </div>
         <ol class="doors" role="list">
-          {rooms.map(({ r, p, slug, q, c, door, shell, pic }: any) => (
+          {rooms.map(({ r, p, slug, q, c, door, shell, pic }: any, i: number) => (
             <li class="room" id={`door-${slug}`} data-slug={slug} style={`--c:${c}`}>
               <div class="root" aria-hidden="true">
                 <img class="shell" src={shell.src} width={shell.w} height={shell.h} alt="" loading="lazy" decoding="async" />
                 <span class="thread"></span>
-                <a class="rd" href={p.href} tabindex="-1" style={`--dh:${(door.fh / 380).toFixed(3)}`}><WlSprite name={`door-${slug}`} class="dr" /><span class="knock"><WlSprite name="bot-knock" /></span></a>
+                <a class="rd" href={p.href} tabindex="-1" data-sfx="none" data-hover={`door:${i}`} style={`--dh:${(door.fh / 380).toFixed(3)}`}><WlSprite name={`door-${slug}`} class="dr" /><span class="knock"><WlSprite name="bot-knock" /></span></a>
                 <img class="seen" src={img('mark-sprout').src} width="48" height="44" alt="" loading="lazy" decoding="async" />
               </div>
               <div class="card">
@@ -206,7 +206,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
                 <img class="pic" src={pic.src} width={pic.w} height={pic.h} alt="" loading="lazy" decoding="async" />
                 <p class="when">{r.when}</p>
                 <h3>{p.title}</h3>
-                <a class="opendoor" href={p.href}>Open the door<span class="vh">: {p.title}</span></a>
+                <a class="opendoor" href={p.href} data-sfx="none">Open the door<span class="vh">: {p.title}</span></a>
               </div>
             </li>
           ))}
@@ -234,22 +234,22 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             <legend>Pick a seed</legend>
             <div class="seeds">
               {seeds.map((s, i) => (
-                <label class="seed"><input type="radio" name="seed" value={i + 1} checked={i === 0} /><img src={s.src} width={s.w} height={s.h} alt="" loading="lazy" decoding="async" /><span class="vh">{seedNames[i]}</span></label>
+                <label class="seed" data-hover={`hover:${i}`}><input type="radio" name="seed" value={i + 1} checked={i === 0} /><img src={s.src} width={s.w} height={s.h} alt="" loading="lazy" decoding="async" /><span class="vh">{seedNames[i]}</span></label>
               ))}
             </div>
           </fieldset>
-          <button type="submit" class="tk">Plant it</button>
+          <button type="submit" class="tk" data-sfx="none">Plant it</button>
         </form>
         <div class="planted" id="planted" hidden>
           <p role="status" id="planted-msg">Planted. Good questions take time to grow.</p>
-          <a class="tk send" id="send" href={`mailto:${mail}`}>Send it to Thao</a>
+          <a class="tk send" id="send" data-sfx="spark" href={`mailto:${mail}`}>Send it to Thao</a>
         </div>
       </div>
       <div class="bedwrap">
         <img class="bed" src={bed.src} srcset={bed.srcset} sizes="100vw" width={bed.w} height={bed.h} alt="" loading="lazy" decoding="async" />
         <ul class="sprouts" role="list" aria-label="Sprouts from the five projects">
           {rooms.map(({ p, slug, sprout }: any, i: number) => (
-            <li style={`--i:${i}`}><img src={sprout.src} width={sprout.w} height={sprout.h} alt={`Sprout of ${p.title}`} loading="lazy" decoding="async" /></li>
+            <li style={`--i:${i}`} data-hover={`hover:${i}`}><img src={sprout.src} width={sprout.w} height={sprout.h} alt={`Sprout of ${p.title}`} loading="lazy" decoding="async" /></li>
           ))}
         </ul>
         <ul class="mine" id="mine" role="list" aria-label="Questions you planted"></ul>
@@ -258,8 +258,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
       </div>
       <div class="bye">
         <img class="thao-bye" src={thaoBye.src} width={thaoBye.w} height={thaoBye.h} alt="Thao waving goodbye" loading="lazy" decoding="async" />
-        <a class="keep" href={`mailto:${mail}`}><img src={letter.src} width={letter.w} height={letter.h} alt="" loading="lazy" decoding="async" /><span>Write to me</span></a>
-        <a class="keep" href={u(profile.site.cv_href)}><img src={cv.src} width={cv.w} height={cv.h} alt="" loading="lazy" decoding="async" /><span>CV (PDF)</span></a>
+        <a class="keep" data-hover="leaf" href={`mailto:${mail}`}><img src={letter.src} width={letter.w} height={letter.h} alt="" loading="lazy" decoding="async" /><span>Write to me</span></a>
+        <a class="keep" data-hover="leaf" href={u(profile.site.cv_href)}><img src={cv.src} width={cv.w} height={cv.h} alt="" loading="lazy" decoding="async" /><span>CV (PDF)</span></a>
         <div class="sitter" id="sitter" aria-hidden="true">
           <WlSprite name="bot-faces" class="face" f={5} />
           <img class="seat" src={seat.src} width={seat.w} height={seat.h} alt="" loading="lazy" decoding="async" />
@@ -282,7 +282,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
 </Base>
 
 <script>
-  import { soundOn } from '../scripts/sound-control';
+  import { sfx, dip } from '../scripts/sound-control';
   const html = document.documentElement;
   const motion = () => html.dataset.motion !== 'off';
   const $ = <T extends Element>(s: string, r: ParentNode = document) => r.querySelector<T>(s)!;
@@ -305,7 +305,6 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   $('#go-explore').addEventListener('click', (e) => {
     if (!motion()) return;
     e.preventDefault();
-    chime(523, 0.05);
     const a = e.currentTarget as HTMLElement; a.classList.add('opening');
     setTimeout(() => { $('#canopy').scrollIntoView({ behavior: 'smooth' }); a.classList.remove('opening'); }, 450);
   });
@@ -319,7 +318,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     out.replaceChildren(span);
     out.style.setProperty('--qc', getComputedStyle(b.parentElement!).getPropertyValue('--bc') || '#c9b6f2');
     out.classList.remove('said'); void out.offsetWidth; if (motion()) out.classList.add('said');
-    chime(700 + i * 120, 0.04);
+    sfx('pop', i);
     sit.classList.remove('talking'); void sit.offsetWidth; sit.style.setProperty('--f', '1'); if (motion()) sit.classList.add('talking');
     b.classList.remove('regrow'); b.classList.add('popped');
     setTimeout(() => { b.classList.remove('popped'); if (motion()) b.classList.add('regrow'); }, motion() ? 2600 : 900);
@@ -330,16 +329,15 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   let going = false;
   async function goIn() {
     if (going) return;
-    chime(440, 0.05);
-    if (!motion()) { fall.scrollIntoView(); return; }
+    if (!motion()) { sfx('door', 3); fall.scrollIntoView(); return; }
     going = true;
     const g = guide.getBoundingClientRect(), d = stump.getBoundingClientRect();
     // feet to the hole on the floor, which shows in the open doorway a little right of the middle
     const dx = d.left + d.width * 0.565 - (g.left + g.width / 2), dy = d.top + d.height * 0.84 - g.bottom;
-    guide.classList.add('running');
+    guide.classList.add('running'); sfx('run');
     const run = guide.animate([{ transform: 'none' }, { transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)` }],
       { duration: Math.min(1700, Math.max(800, Math.hypot(dx, dy) * 3.2)), easing: 'cubic-bezier(.4, 0, .5, 1)', fill: 'forwards' });
-    setTimeout(() => stump.classList.add('open'), 450);
+    setTimeout(() => { stump.classList.add('open'); sfx('door', 3); }, 450);
     await run.finished;
     const enter = guide.animate([{ transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.5)`, opacity: 1, offset: 0.7 }, { transform: `translate(${dx}px, ${dy + 6}px) scale(.36)`, opacity: 0 }],
       { duration: 550, easing: 'ease-in', fill: 'forwards' });
@@ -379,7 +377,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   const wl = $<HTMLElement>('#wl');
   const sky = [[255, 246, 224], [255, 220, 200], [255, 196, 190], [201, 182, 242], [120, 98, 180], [42, 37, 64]];
   const mix = (p: number) => { const f = p * (sky.length - 1), i = Math.min(sky.length - 2, Math.floor(f)), t = f - i; return sky[i].map((c, k) => Math.round(c + (sky[i + 1][k] - c) * t)); };
-  let queued = false;
+  let queued = false, heard = -1;
   function frame() {
     queued = false;
     const r = fall.getBoundingClientRect();
@@ -389,6 +387,10 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     wl.style.setProperty('--e', (near * near * (3 - 2 * near)).toFixed(3));
     const [a, b, c] = mix(p), [d, e, f] = mix(Math.min(1, p + 0.2));
     wl.style.setProperty('--sky', `linear-gradient(rgb(${a} ${b} ${c}), rgb(${d} ${e} ${f}))`);
+    // Seed bot is heard once each time it falls in or lands, on the way down only
+    if (heard >= 0 && heard <= 0.05 && p > 0.05 && p < 0.6) sfx('fall');
+    if (heard >= 0 && heard <= 0.93 && p > 0.93 && p < 1) sfx('land');
+    heard = p;
     faller.classList.toggle('landed-now', p > 0.93);
     // the jump into the hole (S12): peek, leap, surprise, seen from above; then the falling frames take over
     faller.classList.toggle('diving', p < 0.1);
@@ -403,7 +405,6 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   $$<HTMLAnchorElement>('a.thing').forEach((t) => t.addEventListener('click', (e) => {
     const room = document.getElementById(`door-${t.dataset.to}`); if (!room) return;
     e.preventDefault();
-    chime(880, 0.04);
     room.scrollIntoView({ behavior: motion() ? 'smooth' : 'instant' as ScrollBehavior, block: 'center' });
     room.classList.remove('called'); void room.offsetWidth; room.classList.add('called');
     setTimeout(() => (room.querySelector('.opendoor') as HTMLElement | null)?.focus({ preventScroll: true }), motion() ? 700 : 0);
@@ -420,11 +421,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     if (seen.includes(slug)) room.classList.add('seen-it');
     $$<HTMLAnchorElement>('a', room).forEach((a) => a.addEventListener('click', (e) => {
       try { if (!seen.includes(slug)) localStorage.setItem('wl-seen', JSON.stringify([...seen, slug])); } catch (er) {}
+      sfx('knock');
       if (!motion() || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
-      chime(660 + i * 110, 0.045);
       room.classList.add('knocking');
-      setTimeout(() => { location.href = a.href; }, 650);
+      setTimeout(dip, 400); setTimeout(() => { location.href = a.href; }, 650);
     }));
   });
   addEventListener('pageshow', () => $$('.room.knocking').forEach((r) => r.classList.remove('knocking')));
@@ -446,7 +447,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     const list = load();
     mine.replaceChildren(...list.map((s, i) => {
       const li = document.createElement('li');
-      li.tabIndex = 0;
+      li.tabIndex = 0; li.dataset.hover = `hover:${i}`;
       const tip = document.createElement('span'); tip.className = 'tip'; tip.textContent = s.q;
       li.append(sproutFor(s, fresh && i === list.length - 1 ? 0 : 4), tip);
       return li;
@@ -454,6 +455,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   }
   draw();
   const form = $<HTMLFormElement>('#plant');
+  $$<HTMLInputElement>('input[name=seed]', form).forEach((r, i) => r.addEventListener('change', () => sfx('pick', i)));
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const q = String(new FormData(form).get('q') || '').trim().slice(0, 280);
@@ -463,7 +465,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     const send = $<HTMLAnchorElement>('#send');
     send.href = `mailto:${send.href.replace(/^mailto:/, '').split('?')[0]}?subject=${encodeURIComponent('A question from your seed garden')}&body=${encodeURIComponent(q)}`;
     $('#planted').hidden = false;
-    chime(523, 0.05); setTimeout(() => chime(784, 0.04), 220);
+    sfx('plant');
     // the new seed grows in its own place; Seed bot waters it from the free side
     const fresh = motion();
     draw(fresh);
@@ -474,7 +476,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
       $('.bedwrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
       await Promise.race([Promise.all([$<HTMLImageElement>('img', spr).decode().catch(() => {}), wait(500)]), wait(2000)]);
       w.style.left = `${mine.offsetLeft + li.offsetLeft + li.offsetWidth / 2}px`;
-      w.classList.add('go'); spr.classList.add('up');
+      w.classList.add('go'); spr.classList.add('up'); sfx('water'); setTimeout(() => sfx('grow'), 1500);
       await wait(2400);
       w.classList.remove('go'); spr.style.setProperty('--f', '4'); spr.classList.remove('up');
       btn.disabled = false;
@@ -500,22 +502,6 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   }
   addEventListener('load', weigh);
   if ('PerformanceObserver' in window) { try { new PerformanceObserver(() => weigh()).observe({ type: 'resource', buffered: true }); } catch (e) {} }
-
-  // A small chime, only when the reader has switched sound on (never by default)
-  let ctx: AudioContext | null = null;
-  function chime(freq: number, vol: number) {
-    if (!soundOn()) return;
-    try {
-      ctx ??= new AudioContext();
-      const t = ctx.currentTime;
-      [1, 1.5, 2].forEach((m, i) => {
-        const o = ctx!.createOscillator(), g = ctx!.createGain();
-        o.type = 'sine'; o.frequency.value = freq * m;
-        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol / (i + 1), t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
-        o.connect(g).connect(ctx!.destination); o.start(t); o.stop(t + 1.3);
-      });
-    } catch (e) {}
-  }
 </script>
 
 <style is:global>
