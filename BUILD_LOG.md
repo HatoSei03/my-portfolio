@@ -269,3 +269,11 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - CV, second pass: every project now runs from problem to solution to outcome in fewer words. The research questions stay on Hai-Lin and Miva; the door questions are no longer in the CV.
 - CV and site now use the same project titles, the same problem statements and the same spelling (Vietnam). The LOGiT page explains why patients bypass local clinics; worry as a reason is marked as the team's own reading.
 - Source dates checked against project dates (owner's request). LOGiT: the 2026 article was replaced by a 2019 study, and the VietnamPlus date corrected to 2022. JUJU: the Accenture report was removed, because it came out two days before the final. Miva: dates added to two articles.
+
+## 2026-12-22 · v0.6.2 (the scenes follow their own logic)
+- Book: the cover was one flat rectangle that turned and then faded into the left page. Now two leaves turn on the spine in one 3D space: the cover (back: the endpaper, cut to the board of B05a) and the first page (back: the left page). Nothing fades. New parts book-in, book-pl, book-pr (42 + 16 + 17 KB) replace endpaper (19 KB). The book opens only when its pictures are decoded.
+- Canopy to fall: Seed bot waits beside Thao; touching it or the stump makes it run in, the screen darkens, then lightens on the hole seen from above; it hops in and one 2 s scroll follows (any wheel, touch or key stops it). Reduced motion jumps straight to the fall.
+- Garden: eight fixed places filled from the left; a new seed grows in its own place and Seed bot waters it from the free side. The white dashes under the sprouts were a class name clash (.tag) and are gone. Planted questions can be read by keyboard and touch.
+- Gate: the wooden sign is replaced by a third door with a clock face, drawn in code (ClockDoor.astro, no download) until the owner's art B07 arrives; also used for Reviewer on the mode page. At 390 px the gate no longer runs past the right edge.
+- Art brief: batch 3 (B07, K03b, R07, S12, S13).
+- Checked frame by frame in Chromium at 1280x720 and 390x844; layout at 968x578, 768, 320 and reduced motion. Not re-measured, as asked earlier.

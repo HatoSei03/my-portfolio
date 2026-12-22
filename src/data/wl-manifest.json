@@ -1,5 +1,5 @@
 {
- "_total_bytes": 2078370,
+ "_total_bytes": 2133238,
  "arch": {
   "avif": 63876,
   "h": 1200,
@@ -29,6 +29,24 @@
   "h": 842,
   "use": "avif",
   "w": 1400
+ },
+ "book-in": {
+  "h": 842,
+  "use": "webp",
+  "w": 700,
+  "webp": 41896
+ },
+ "book-pl": {
+  "h": 842,
+  "use": "webp",
+  "w": 700,
+  "webp": 15734
+ },
+ "book-pr": {
+  "h": 842,
+  "use": "webp",
+  "w": 700,
+  "webp": 16708
  },
  "book-s": {
   "avif": 14541,
@@ -329,12 +347,6 @@
   "use": "webp",
   "w": 55,
   "webp": 1478
- },
- "endpaper": {
-  "h": 900,
-  "use": "webp",
-  "w": 720,
-  "webp": 19470
  },
  "grow": {
   "avif": 32971,

@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import WlSprite from '../components/WlSprite.astro';
+import ClockDoor from '../components/ClockDoor.astro';
 import { wl } from '../lib/wl';
 import { profile } from '../lib/data';
 import { u } from '../lib/url';
 
 const cards = [
-  { id: 'reviewer', art: 'sign-1', title: 'Reviewer', time: '60 seconds', text: 'The short version: who I am, three projects, how I work with people, what I want to study next, and my CV.', href: u('reviewer/') },
+  { id: 'reviewer', art: "clock", title: 'Reviewer', time: '60 seconds', text: 'The short version: who I am, three projects, how I work with people, what I want to study next, and my CV.', href: u('reviewer/') },
   // The gate text once also named "the mushroom network and the seed vault"; restore it together with those sections (hidden 2026-12-20).
   { id: 'explorer', art: 'door-big', title: 'Explorer', time: '5 to 10 minutes', text: 'Thao in Wonderland: a pop-up picture book. Pop a question, fall through the roots, open one door per project, plant a question of your own.', href: u('explorer/') },
   { id: 'low-carbon', art: 'door-leaf', title: 'Low-carbon', time: 'lightest', text: 'The same content as text only: no images, no animation, no scripts.', href: u('low-carbon/') },
@@ -27,7 +28,7 @@ const meadow = wl('meadow'), sun = wl('sun');
         {cards.map((c, n) => (
           <li class="enter" style={`--i:${n + 4}`}>
             <a class="card" href={c.href} data-mode-link={c.id}>
-              <span class="pic"><WlSprite name={c.art} class="art" /></span>
+              <span class="pic">{c.art === "clock" ? <ClockDoor class="art" /> : <WlSprite name={c.art} class="art" />}</span>
               <span class="t">{c.title}</span>
               <span class="time">{c.time}</span>
               <span class="x">{c.text}</span>
@@ -57,7 +58,7 @@ const meadow = wl('meadow'), sun = wl('sun');
   .tagline { font-family: var(--font-hand); font-style: italic; font-weight: 600; font-size: 1.5rem; color: var(--forest); margin: 0 0 .5rem; }
   .lead { max-width: 36rem; margin-inline: auto; }
   .cards { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); text-align: left; }
-  .card { display: grid; gap: .25rem; justify-items: start; height: 100%; padding: 1.1rem 1.2rem 1.3rem; background: var(--paper); border-radius: 26px; box-shadow: 0 0 0 4px #efe8ff, 0 10px 24px rgba(62, 53, 82, .1); text-decoration: none; color: var(--ink); transition: transform .35s var(--spring), box-shadow .2s; }
+  .card { display: grid; align-content: start; gap: .25rem; justify-items: start; height: 100%; padding: 1.1rem 1.2rem 1.3rem; background: var(--paper); border-radius: 26px; box-shadow: 0 0 0 4px #efe8ff, 0 10px 24px rgba(62, 53, 82, .1); text-decoration: none; color: var(--ink); transition: transform .35s var(--spring), box-shadow .2s; }
   .card:hover, .card:focus-visible { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 0 0 4px var(--lilac), 0 14px 28px rgba(62, 53, 82, .14); }
   li:nth-child(even) .card:hover { transform: translateY(-5px) rotate(.6deg); }
   .pic { display: grid; place-items: end center; justify-self: center; height: 8.5rem; margin-bottom: .4rem; }
@@ -65,7 +66,6 @@ const meadow = wl('meadow'), sun = wl('sun');
   .pic :global(.art img) { transition: transform 0s; }
   .card:hover .pic :global(.art), .card:focus-visible .pic :global(.art) { transform: scale(1.06); }
   li:not(:first-child) .card:hover .pic :global(.art img), li:not(:first-child) .card:focus-visible .pic :global(.art img) { transform: translateX(calc(-100% / var(--n))); }
-  li:first-child .pic :global(.art) { height: 62%; margin-bottom: 1rem; }
   .card .t { font-family: var(--font-hand); font-weight: 700; font-size: 1.7rem; color: var(--ink); line-height: 1.1; }
   .card .time { font-size: .9rem; font-weight: 800; color: var(--earth); }
   .note { max-width: 36rem; margin-inline: auto; font-size: .95rem; }

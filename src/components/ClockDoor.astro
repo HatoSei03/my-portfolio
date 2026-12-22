@@ -1,0 +1,23 @@
+---
+// A round-topped door with a clock face: the way in for readers with 60 seconds. Drawn in code as a stand-in until the owner's
+// paper-cut version (B07 in the art brief) arrives; then this becomes a WlSprite. The second hand sweeps once on hover or focus.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
+const arch = 'M14 226V88a76 76 0 0 1 152 0v138a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z';
+---
+<svg class:list={['clockdoor', cls]} viewBox="0 0 180 244" width="180" height="244" aria-hidden="true">
+  <path d={arch} fill="#fff6e6" stroke="#fff6e6" stroke-width="16" stroke-linejoin="round" />
+  <path d={arch} fill="#cdb391" />
+  <path d="M26 224V88a64 64 0 0 1 128 0v136Z" fill="#ffc9b5" />
+  <path d="M58 40v184M90 24v200M122 40v184" stroke="#eeb19b" stroke-width="2.5" />
+  <circle cx="90" cy="92" r="47" fill="#a58be0" />
+  <circle cx="90" cy="92" r="39" fill="#fffbf5" />
+  {ticks.map((t) => <path d={t % 90 ? 'M90 58v4' : 'M90 57v8'} transform={`rotate(${t} 90 92)`} stroke="#6b5aa6" stroke-width={t % 90 ? 2.5 : 4} stroke-linecap="round" />)}
+  <path d="M90 92 73 82" stroke="#3e3552" stroke-width="6" stroke-linecap="round" />
+  <path d="M90 92 107 73" stroke="#3e3552" stroke-width="4.5" stroke-linecap="round" />
+  <path class="sec" d="M90 100V62" stroke="#e0785a" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="90" cy="92" r="4.5" fill="#ffd76a" />
+  <circle cx="140" cy="164" r="7.5" fill="#ffd76a" stroke="#e2b23c" stroke-width="2" />
+  <path d="M36 208c0-15 10-19 12-28 7 10 6 20-1 28M48 210c2-11 10-15 17-17-1 10-7 17-17 17" fill="#a9d18e" stroke="#fff6e6" stroke-width="2.5" />
+</svg>

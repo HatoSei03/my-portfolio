@@ -12,7 +12,7 @@ import os
 import sys
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 SRC = sys.argv[1] if len(sys.argv) > 1 else "art-src/wonderland"
 OUT = "public/art/wl"
@@ -246,9 +246,34 @@ def main():
     print(f"{len(report) - 1} files, total {total / 1024:.0f} KB")
 
 
+def book_parts():
+    """the parts of the opening book, cut from the same spread so every edge lines up:
+    book-in = the cover's inside (left board of B05a with the endpaper where the pages lie), book-pl / book-pr = the pages alone"""
+    b = fit(trim(load("B05a.png")), w=1400)
+    px = np.asarray(b).astype(int)
+    r, g, bl, al = px[..., 0], px[..., 1], px[..., 2], px[..., 3]
+    page = (al > 200) & ~((bl > g + 12) & (bl > r - 25))            # everything opaque that is not the lilac board
+    # fill between the outermost page pixels of each row, so specks inside the page do not make holes
+    half, m = b.width // 2, np.zeros(page.shape, bool)
+    for x in range(b.width):
+        ys = np.where(page[:, x])[0]
+        if len(ys) > b.height * 0.5:
+            m[ys.min():ys.max() + 1, x] = True
+    mask = Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.7))
+    pages = Image.new("RGBA", b.size, (0, 0, 0, 0))
+    pages.paste(b, (0, 0), mask)
+    save(pages.crop((0, 0, half, b.height)), "book-pl")
+    save(pages.crop((half, 0, b.width, b.height)), "book-pr")
+    e = load("B05c.png").transpose(Image.FLIP_LEFT_RIGHT)            # the hinge strip belongs at the spine, on the right
+    e = e.resize((half, round(e.height * half / e.width)), Image.LANCZOS).crop((0, 0, half, b.height))
+    inside = b.crop((0, 0, half, b.height))
+    inside.paste(e, (0, 0), mask.crop((0, 0, half, b.height)))
+    save(inside, "book-in")
+
+
 def extras():
     """the second batch (2026-12-21): endpaper, landing, talking Thao, pop frames, the hole's rim, the hall arch, five more growths"""
-    save(fit(load("B05c.png"), h=900), "endpaper", 74)                 # inside of the cover, seen as it turns
+    book_parts()
     kb = cells(load("K02b.png"))                                       # lilac row then peach row: ball, cracking, burst
     sprite(kb[:3], "qb-pop-lilac", box=(220, 220))
     sprite(kb[3:], "qb-pop-peach", box=(220, 220))
@@ -263,10 +288,11 @@ def extras():
 if __name__ == "__main__" and os.environ.get("WL_ONLY") == "extras":
     # quick run of the second batch only, merged into the existing manifest
     report.update(json.load(open("src/data/wl-manifest.json")))
+    report.pop("endpaper", None)
     save(fit(trim(load("B06.png")), box=(420, 420)), "tree")
     extras()
     report["_total_bytes"] = sum(v[v["use"]] for k, v in report.items() if k != "_total_bytes")
     json.dump(report, open("src/data/wl-manifest.json", "w"), indent=1, sort_keys=True)
-    print({k: report[k] for k in ["tree", "endpaper", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
+    print({k: report[k] for k in ["tree", "book-in", "book-pl", "book-pr", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
 else:
     main()

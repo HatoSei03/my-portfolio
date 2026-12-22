@@ -199,6 +199,18 @@ Tiền tố ID: G dùng chung, S Seed bot, T Thảo, B cổng, K tán cây, R c�
 | H08 | Hall of Doors | Chìa khoá vàng bơ và hoạt cảnh mở khoá | 96×96 | 4 · 8 fps |
 | V08 | Vườn | Bướm giấy bay quanh mầm | 48×48 | 4 · 8 fps |
 
+## Đợt 3 (2026-12-22): cho flow "vào gốc cây rồi rơi"
+
+Flow: Seed bot đứng cạnh Thảo → bấm vào bot hoặc gốc cây → bot chạy vào cửa → tối → sáng dần, nhìn từ trên xuống miệng hố bên trong gốc cây → bot nhảy vào → rơi.
+
+| ID | Khu vực | Asset | Kích thước vẽ (px) | Khung · fps |
+| --- | --- | --- | --- | --- |
+| B07 | Cổng | Cửa vòm có mặt đồng hồ cho "The 60-second version": gỗ màu đào, mặt đồng hồ kem viền tím, tay nắm vàng; đóng và hé mở có ánh sáng. Cùng kiểu với B02 và cửa lá | 480×640 mỗi trạng thái | 2 |
+| K03b | Tán cây | Gốc cây K03 với cửa mở, bên trong KHÔNG có cầu thang: thân cây rỗng, tối màu mận, thấy mép một cái hố tròn trên sàn. Giữ nguyên canvas, vị trí và cửa của K03 | bằng K03 | 1 |
+| R07 | Cú rơi | Bên trong gốc cây nhìn từ trên xuống: vân gỗ và rễ bao quanh, giữa là miệng hố trong suốt đặt vừa R05. Thay nền trời ở đầu cú rơi | 1800×1200 | 1 |
+| S12 | Seed bot | Nhảy xuống hố: ló đầu nhìn xuống, nhún, bật lên, rơi xuống nhìn từ trên. Bốn khung cùng canvas, cùng điểm neo | 320×320 mỗi khung | 4 · 8 fps |
+| S13 | Seed bot | (Tuỳ chọn) Chạy nhanh ôm hạt, bước dài hơn S04, lá bạt về sau | 320×320 mỗi khung | 4 · 8 fps |
+
 ## Hoạt hình theo khung
 
 | ID | Chuyển động | Khung | fps | Kiểu | Khi nào chạy |

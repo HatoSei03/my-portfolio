@@ -8,6 +8,7 @@
 // Art: the owner's AI-generated paper-cut set (art-src/wonderland, see Art-brief-wonderland.md), cut by scripts/optimize-wonderland.py.
 import Base from '../layouts/Base.astro';
 import WlSprite from '../components/WlSprite.astro';
+import ClockDoor from '../components/ClockDoor.astro';
 import { wl } from '../lib/wl';
 import { profile } from '../lib/data';
 import { projectById } from '../lib/project';
@@ -24,7 +25,7 @@ const rooms = profile.roots
 // things that float up past the reader in the fall (x in %, speed, size in rem, turn)
 // each thing belongs to a project: tap it and you land at that project's door
 const things = [
-  ['thing-vr', 'hailin', 'A VR headset: Hai-Lin', 26, 1.6, 6.5, -10, 0], ['thing-sketch', 'miva', 'A sketchbook: Miva', 72, 1.5, 6, 8, .1],
+  ['thing-vr', 'hailin', 'A VR headset: Hai-Lin', 26, 1.7, 6.5, -10, .1], ['thing-sketch', 'miva', 'A sketchbook: Miva', 72, 1.6, 6, 8, .17],
   ['thing-ticket', 'juju', 'A ticket to Jeju: JUJU', 32, 1.7, 6.5, -6, .22], ['thing-stetho', 'logit', 'A stethoscope: LOGiT', 68, 1.6, 6, 12, .32],
   ['thing-room', '3dgs', 'A tiny room: 3DGS', 28, 1.6, 6, -8, .44], ['thing-leaf', 'hailin', 'A mangrove leaf: Hai-Lin', 72, 1.8, 5, 30, .54],
 ].map(([n, to, label, x, k, s, rot, d]) => ({ a: img(n as string), to, label, x, k, s, rot, d }));
@@ -36,16 +37,17 @@ const seeds = [1, 2, 3, 4, 5, 6].map((i) => img(`seed-${i}`));
 const seedNames = ['lilac drop', 'mint pebble', 'butter coin', 'peach almond', 'sky heart', 'leaf swirl'];
 const qb = ['qb-blue', 'qb-lilac', 'qb-peach'].map(img);
 const pops = ['qb-pop', 'qb-pop-lilac', 'qb-pop-peach'];
-const endpaper = img('endpaper'), rim = img('rim'), arch = img('arch');
+const bookIn = img('book-in'), pageL = img('book-pl'), pageR = img('book-pr');
+const rim = img('rim'), arch = img('arch');
 const grows = ['grow', 'grow-2', 'grow-3', 'grow-4', 'grow-5', 'grow-6'];
 const pouch = [1, 2, 3, 4, 5].map((i) => img(`pouch-${i}`));
 const book = img('book'), bookS = img('book-s'), cover = img('cover'), hills = img('hills'), meadow = img('meadow'), sun = img('sun');
-const cbk = img('canopy-back'), cmid = img('canopy-mid'), cfr = img('canopy-front'), city = img('city'), thaoSit = img('thao-sit');
-const hall = img('hall'), botNight = img('bot-night'), bed = img('bed'), seat = img('leaf-seat'), letter = img('letter'), cv = img('cv'), thaoBye = img('thao-bye');
-const sign = img('sign-2'), ticket = img('ticket'), say = img('bubble-say');
+const cbk = img('canopy-back'), cmid = img('canopy-mid'), cfr = img('canopy-front'), city = img('city');
+const hall = img('hall'), bed = img('bed'), seat = img('leaf-seat'), letter = img('letter'), cv = img('cv'), thaoBye = img('thao-bye');
+const ticket = img('ticket'), say = img('bubble-say');
 const mail = profile.person.email;
 const wall = { l: img('wall-l'), r: img('wall-r'), nl: img('nwall-l'), nr: img('nwall-r') };
-const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/wl/cursor-seed.png')});--wall-l:url(${wall.l.src});--wall-r:url(${wall.r.src});--nwall-l:url(${wall.nl.src});--nwall-r:url(${wall.nr.src});--hall:url(${hall.src});--say:url(${say.src});--ticket:url(${ticket.src});--sign:url(${sign.src})`;
+const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/wl/cursor-seed.png')});--wall-l:url(${wall.l.src});--wall-r:url(${wall.r.src});--nwall-l:url(${wall.nl.src});--nwall-r:url(${wall.nr.src});--hall:url(${hall.src});--say:url(${say.src});--ticket:url(${ticket.src})`;
 ---
 <Base title="Thao in Wonderland: Le Ngoc Thao" mode="explorer" description={profile.site.intro}>
   <div class="wl" id="wl" style={css}>
@@ -66,7 +68,12 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             <a class="way big" href="#canopy" id="go-explore">
               <WlSprite name="door-big" class="door" />
               <span class="ticket">Explore with me</span>
-              <span class="note">The full story, with art and motion</span>
+              <span class="note">With art and motion</span>
+            </a>
+            <a class="way clock" href={u('reviewer/')}>
+              <ClockDoor class="door" />
+              <span class="ticket">In a hurry?</span>
+              <span class="note">The 60-second version</span>
             </a>
             <a class="way leaf" href={u('low-carbon/')}>
               <WlSprite name="door-leaf" class="door" />
@@ -74,21 +81,21 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
               <span class="note">Text only, about 30 KB</span>
             </a>
           </nav>
-          <a class="hurry" href={u('reviewer/')}><span>In a hurry? The 60-second version</span></a>
         </div>
         <div class="bookwrap" id="book">
           <div class="book">
             <div class="half left" aria-hidden="true"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" /></div>
             <div class="half right" aria-hidden="true"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" fetchpriority="high" /></div>
+            {/* two leaves turn on the spine, as in a real book: the cover (its back is the endpaper), then the first page (its back is the left page) */}
+            <div class="turning" aria-hidden="true">
+              <div class="turn cov"><img class="face front" src={cover.src} width={cover.w} height={cover.h} alt="" /><img class="face back" src={bookIn.src} width={bookIn.w} height={bookIn.h} alt="" /></div>
+              <div class="turn leaf1"><img class="face front" src={pageR.src} width={pageR.w} height={pageR.h} alt="" /><img class="face back" src={pageL.src} width={pageL.w} height={pageL.h} alt="" /></div>
+            </div>
             <div class="pages">
               <div class="pu tree"><img src={tree.src} width={tree.w} height={tree.h} alt="" /></div>
               <div class="pu thao"><WlSprite name="thao-wave" class="wave" eager label="Thao, in a lilac jumper and round glasses, waving hello" /></div>
               <div class="pu bot"><WlSprite name="bot-wave" class="wave" eager label="Seed bot, a little seed with lilac leaves, waving" /></div>
               <p class="say hello">{W.hello}</p>
-            </div>
-            <div class="flip" aria-hidden="true">
-              <img class="face front" src={cover.src} width={cover.w} height={cover.h} alt="" />
-              <div class="face back"><img src={endpaper.src} width={endpaper.w} height={endpaper.h} alt="" /></div>
             </div>
           </div>
         </div>
@@ -123,11 +130,14 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           </ul>
           <p class="say ask" id="q-out" role="status" aria-live="polite" data-c="0"><span>Pop a bubble above my head.</span></p>
           <WlSprite name="thao-talk" class="sit" label="Thao pointing up at the bubbles above her head" />
+          <button type="button" class="guide" id="guide" aria-describedby="stump-hint">
+            <WlSprite name="bot-carry" class="carry" />
+            <span class="vh">Follow Seed bot through the little door</span>
+          </button>
         </div>
         <div class="stumpwrap">
           <p class="hint" id="stump-hint">{W.bot.canopy}</p>
           <div class="pair">
-            <WlSprite name="bot-carry" class="carry" label="Seed bot hugging a glowing lilac seed" />
             <button type="button" class="stump" id="stump" aria-describedby="stump-hint">
               <WlSprite name="stump" class="st" />
               <span class="vh">Go through the little door in the stump</span>
@@ -158,7 +168,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           ))}
         </ul>
         <div class="faller" aria-hidden="true">
-          <WlSprite name="bot-fall" class="spin" />
+          <div class="hop"><WlSprite name="bot-fall" class="spin" /></div>
           <WlSprite name="bot-land" class="landed" />
         </div>
         {W.fall.map((l: string, i: number) => <p class={`line l${i + 1}`}>{l}</p>)}
@@ -239,7 +249,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         </ul>
         <ul class="mine" id="mine" role="list" aria-label="Questions you planted"></ul>
         <div class="waterer" id="waterer" aria-hidden="true"><WlSprite name="bot-water" /></div>
-        <div class="growing" id="growing" aria-hidden="true">{grows.map((g, i) => <WlSprite name={g} class={`g${i + 1}`} />)}</div>
+        <div id="growing" hidden>{grows.map((g, i) => <WlSprite name={g} class={`g${i + 1}`} />)}</div>
       </div>
       <div class="bye">
         <img class="thao-bye" src={thaoBye.src} width={thaoBye.w} height={thaoBye.h} alt="Thao waving goodbye" loading="lazy" decoding="async" />
@@ -254,6 +264,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
       </div>
       <p class="links"><a href={u('reviewer/')}>The 60-second version</a> · <a href={u('low-carbon/')}>The light path</a> · <a href={u('design-notes/')}>Design notes</a></p>
     </section>
+
+    <!-- the dark of the hollow stump, between the little door and the hole -->
+    <div class="veil" id="veil" aria-hidden="true"></div>
 
     <!-- the seed pouch: fills as the page loads more; it leads to the light path -->
     <a class="pouch" id="pouch" title="Seed pouch: data this page has downloaded so far. Tap for the light path." href={u('low-carbon/')} aria-label="Seed pouch: this page has loaded some data so far. Open the light path.">
@@ -279,7 +292,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
 
   // 0. the book opens and the pop-ups stand up (at once when motion is off)
   const bookEl = $<HTMLElement>('#book');
-  if (motion()) setTimeout(() => bookEl.classList.add('open'), 350); else bookEl.classList.add('open');
+  if (motion()) {
+    // wait until every face of the book is ready (3 s at most), let the closed book be seen, then open it
+    const faces = $$<HTMLImageElement>('.half img, .turn img, .pu img', bookEl).map((i) => i.decode().catch(() => {}));
+    Promise.race([Promise.all(faces), wait(3000)]).then(() => wait(600)).then(() => bookEl.classList.add('open'));
+  } else bookEl.classList.add('open');
   $('#go-explore').addEventListener('click', (e) => {
     if (!motion()) return;
     e.preventDefault();
@@ -302,18 +319,56 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     b.classList.remove('regrow'); b.classList.add('popped');
     setTimeout(() => { b.classList.remove('popped'); if (motion()) b.classList.add('regrow'); }, motion() ? 2600 : 900);
   }));
-  // the little door: you shrink, then fall
+  // the little door: Seed bot, who waits beside Thao, runs across the grass and in; it goes dark inside the stump; then light, and the hole
   const fall = $<HTMLElement>('#fall');
-  $('#stump').addEventListener('click', async () => {
+  const guide = $<HTMLElement>('#guide'), stump = $<HTMLElement>('#stump'), veil = $<HTMLElement>('#veil');
+  let going = false;
+  async function goIn() {
+    if (going) return;
     chime(440, 0.05);
-    const st = $<HTMLElement>('#stump'); st.classList.add('open');
     if (!motion()) { fall.scrollIntoView(); return; }
-    await wait(350);
-    html.classList.add('shrinking');
-    await wait(800);
-    fall.scrollIntoView({ behavior: 'instant' as ScrollBehavior });
-    html.classList.remove('shrinking'); st.classList.remove('open');
-  });
+    going = true;
+    const g = guide.getBoundingClientRect(), d = stump.getBoundingClientRect();
+    // feet to the doorstep: the open doorway sits a little right of the middle of the stump
+    const dx = d.left + d.width * 0.58 - (g.left + g.width / 2), dy = d.top + d.height * 0.86 - g.bottom;
+    guide.classList.add('running');
+    const run = guide.animate([{ transform: 'none' }, { transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)` }],
+      { duration: Math.min(1700, Math.max(800, Math.hypot(dx, dy) * 3.2)), easing: 'cubic-bezier(.4, 0, .5, 1)', fill: 'forwards' });
+    setTimeout(() => stump.classList.add('open'), 450);
+    await run.finished;
+    const enter = guide.animate([{ transform: `translate(${dx - d.width * 0.12}px, ${dy + 8}px)`, opacity: 1 }, { transform: `translate(${dx}px, ${dy}px) scale(.55)`, opacity: 1, offset: 0.75 }, { transform: `translate(${dx}px, ${dy - 4}px) scale(.45)`, opacity: 0 }],
+      { duration: 550, easing: 'ease-in', fill: 'forwards' });
+    await wait(300);
+    veil.classList.add('on'); // it darkens while Seed bot is still slipping in
+    await enter.finished;
+    guide.classList.remove('running');
+    await wait(400);
+    scrollTo({ top: scrollY + fall.getBoundingClientRect().top, behavior: 'instant' as ScrollBehavior }); // not scrollIntoView: that leaves room for the header
+    frame();
+    run.cancel(); enter.cancel(); stump.classList.remove('open');
+    await wait(250);
+    veil.classList.remove('on');
+    await wait(900);
+    // Seed bot hops into the hole; the reader can take over the scroll at any time
+    if (Math.abs(fall.getBoundingClientRect().top) < 4) await glide((fall.offsetHeight - innerHeight) * 0.17, 2000);
+    going = false;
+  }
+  // one slow scroll that the reader asked for by following Seed bot; any wheel, touch or key hands the page back at once
+  function glide(by: number, ms: number) {
+    return new Promise<void>((done) => {
+      const from = scrollY, t0 = performance.now(), stop = new AbortController();
+      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((n) => addEventListener(n, () => stop.abort(), { passive: true, signal: stop.signal }));
+      const tick = (t: number) => {
+        if (stop.signal.aborted || !motion()) { stop.abort(); done(); return; }
+        const k = Math.min(1, Math.max(0, (t - t0) / ms));
+        scrollTo({ top: from + by * (k * k * (3 - 2 * k)), behavior: 'instant' as ScrollBehavior });
+        if (k < 1) requestAnimationFrame(tick); else { stop.abort(); done(); }
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+  stump.addEventListener('click', goIn);
+  guide.addEventListener('click', goIn);
 
   // 2. the fall: one number (0 at the top, 1 at the bottom) drives the light, the walls and the floating things
   const wl = $<HTMLElement>('#wl');
@@ -369,18 +424,21 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   const KEY = 'wl-seeds';
   const load = (): Seed[] => { try { const j = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(j) ? j.slice(-8) : []; } catch (e) { return []; } };
   const mine = $<HTMLUListElement>('#mine');
-  const seedSrc = $$<HTMLImageElement>('.seed img').map((i) => i.currentSrc || i.src);
   const growSpr = $$<HTMLElement>('#growing .spr');
-  function draw() {
-    mine.replaceChildren(...load().map((s, i) => {
+  // eight places in the bed, filled from the left; a question keeps its place, so the free soil is always on the right
+  function sproutFor(s: Seed, f: number) {
+    const box = growSpr[(s.s - 1) % growSpr.length].cloneNode(true) as HTMLElement;
+    box.className = 'spr'; box.style.setProperty('--f', String(f));
+    const im = $<HTMLImageElement>('img', box); im.loading = 'eager';
+    return box;
+  }
+  function draw(fresh = false) {
+    const list = load();
+    mine.replaceChildren(...list.map((s, i) => {
       const li = document.createElement('li');
-      li.style.setProperty('--i', String(i));
-      // the grown sprout in the colour of the seed that was planted (its last frame)
-      const box = growSpr[(s.s - 1) % growSpr.length].cloneNode(true) as HTMLElement;
-      box.className = 'spr'; box.style.setProperty('--f', '4');
+      li.tabIndex = 0;
       const tip = document.createElement('span'); tip.className = 'tip'; tip.textContent = s.q;
-      const seed = document.createElement('img'); seed.src = seedSrc[(s.s - 1) % seedSrc.length]; seed.alt = ''; seed.className = 'tag';
-      li.append(box, seed, tip);
+      li.append(sproutFor(s, fresh && i === list.length - 1 ? 0 : 4), tip);
       return li;
     }));
   }
@@ -396,14 +454,21 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     send.href = `mailto:${send.href.replace(/^mailto:/, '').split('?')[0]}?subject=${encodeURIComponent('A question from your seed garden')}&body=${encodeURIComponent(q)}`;
     $('#planted').hidden = false;
     chime(523, 0.05); setTimeout(() => chime(784, 0.04), 220);
-    const w = $<HTMLElement>('#waterer'), g = $<HTMLElement>('#growing');
-    g.dataset.s = String(((s - 1) % 6) + 1);
-    if (motion()) {
-      w.classList.add('go'); g.classList.add('go');
-      await wait(1900);
-      w.classList.remove('go'); g.classList.remove('go');
+    // the new seed grows in its own place; Seed bot waters it from the free side
+    const fresh = motion();
+    draw(fresh);
+    const li = mine.lastElementChild as HTMLElement | null;
+    if (fresh && li) {
+      const btn = $<HTMLButtonElement>('button[type="submit"]', form), w = $<HTMLElement>('#waterer'), spr = $<HTMLElement>('.spr', li);
+      btn.disabled = true;
+      $('.bedwrap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      await Promise.race([Promise.all([$<HTMLImageElement>('img', spr).decode().catch(() => {}), wait(500)]), wait(2000)]);
+      w.style.left = `${mine.offsetLeft + li.offsetLeft + li.offsetWidth / 2}px`;
+      w.classList.add('go'); spr.classList.add('up');
+      await wait(2400);
+      w.classList.remove('go'); spr.style.setProperty('--f', '4'); spr.classList.remove('up');
+      btn.disabled = false;
     }
-    draw();
     form.reset();
     $<HTMLElement>('#sitter').classList.add('fade');
   });
@@ -483,65 +548,64 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .c3 { top: 2rem; left: -15%; width: clamp(5rem, 9vw, 7rem); animation-duration: 54s; animation-delay: -12s; }
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(130vw); } }
   @keyframes bob { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(.6rem) rotate(3deg); } }
-  .wl .gatewrap { position: relative; z-index: 2; flex: 1; display: grid; gap: 1rem; align-items: center; justify-items: center; width: min(100% - 2rem, 80rem); margin: 0 auto; }
-  @media (min-width: 60rem) { .wl .gatewrap { grid-template-columns: minmax(20rem, 26rem) 1fr; gap: 2rem; } }
+  .wl .gatewrap { position: relative; z-index: 2; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: center; align-items: center; justify-items: center; width: min(100% - 2rem, 80rem); margin: 0 auto; }
+  @media (min-width: 60rem) { .wl .gatewrap { grid-template-columns: minmax(24rem, 27rem) 1fr; gap: 1.5rem; } }
   .wl .intro { display: grid; justify-items: center; text-align: center; gap: .6rem; order: 2; }
   @media (min-width: 60rem) { .wl .intro { order: 0; } }
   .wl .title { padding: 0 .5rem; }
   .wl .kick { margin: 0; font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 800; color: #6b5aa6; }
-  .wl .gate h1 { margin: .1rem 0 .2rem; font-size: clamp(2.6rem, 6.4vw, 4.6rem); line-height: .95; color: #3e3552; text-shadow: 0 3px 0 #fffbf5, 0 6px 0 rgba(165, 139, 224, .35); }
+  .wl .gate h1 { margin: .1rem 0 .2rem; font-size: clamp(2.6rem, min(6.4vw, 9svh), 4.6rem); line-height: .95; color: #3e3552; text-shadow: 0 3px 0 #fffbf5, 0 6px 0 rgba(165, 139, 224, .35); }
   .wl .gate h1 span { font-weight: 800; }
   .wl .gate h1 em { color: #8f74d8; display: inline-block; }
   .wl .lede { margin: .3rem auto 0; max-width: 24rem; font-size: 1.02rem; }
   /* the pop-up book: closed at first (cover on the right half, the book shifted so it sits centred), then the cover turns over the spine */
   .wl .bookwrap { position: relative; width: min(94vw, 52rem, calc((100svh - 10rem) * 1.66)); }
   @media (min-width: 60rem) { .wl .bookwrap { width: min(100%, 52rem, calc((100svh - 8rem) * 1.66)); } }
-  .wl .book { position: relative; width: 100%; aspect-ratio: 1400 / 843; perspective: 2200px; transform: translateX(-25%); transition: transform 1.2s cubic-bezier(.45, 0, .2, 1); }
+  .wl .book { position: relative; width: 100%; aspect-ratio: 1400 / 843; perspective: 2200px; transform: translateX(-25%); transition: transform 1.4s cubic-bezier(.45, 0, .2, 1); }
   .wl .open .book { transform: none; }
   .wl .book::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(62, 53, 82, .25), transparent); z-index: -1; }
   .wl .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
   .wl .half.right { left: 50%; }
-  .wl .half.left { left: 0; opacity: 0; transition: opacity 0s .6s; }
-  .wl .open .half.left { opacity: 1; }
-  .wl .half.left img { left: 0; }
-  .wl .half img, .wl .face.back img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; }
+  .wl .half.left { left: 0; visibility: hidden; } /* only for the still page; in motion the turning leaves make the left side */
+  .wl .half img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; }
   .wl .half.right img { left: -100%; }
-  .wl .flip { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45, 0, .2, 1); z-index: 3; }
-  .wl .open .flip { transform: rotateY(-180deg); }
-  .wl .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .wl .face.front { width: 100%; height: 100%; object-fit: fill; }
-  .wl .face.back { overflow: hidden; transform: rotateY(180deg); }
-  .wl .face.back img { left: 0; width: 100%; height: 100%; object-fit: cover; }
-  /* the endpaper is seen while the cover turns; once it lies flat, the left page with Thao shows */
-  .wl .open .face.back { opacity: 0; transition: opacity .45s 1.15s; }
+  /* the leaves share one 3D space, so depth alone decides which lies on top: cover above the page when closed, under it when open */
+  .wl .turning { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 1; }
+  .wl .turn { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(.45, .05, .3, 1); }
+  .wl .cov { transform: rotateY(0deg) translateZ(2px); }
+  .wl .leaf1 { transform: rotateY(0deg) translateZ(1px); transition-delay: .4s; }
+  .wl .open .cov { transform: rotateY(-180deg) translateZ(2px); }
+  .wl .open .leaf1 { transform: rotateY(-180deg) translateZ(1px); }
+  .wl .face { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+  .wl .face.back { transform: rotateY(180deg); }
   /* pop-ups: they lie flat on the page, then stand up after the cover has turned; a soft shadow and a paper tab hold them to the page */
-  .wl .pages { position: absolute; inset: 8% 6% 14%; perspective: 900px; z-index: 2; transition: z-index 0s 1.1s; }
-  .wl .open .pages { z-index: 4; }
+  .wl .pages { position: absolute; inset: 8% 6% 14%; perspective: 900px; z-index: 2; }
   .wl .pu { position: absolute; bottom: 9%; transform-origin: 50% 100%; transform: rotateX(84deg); opacity: 0; transition: transform .8s var(--spring), opacity .3s; }
   .wl .open .pu { transform: none; opacity: 1; }
   .wl .pu::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -5%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(62, 53, 82, .28), transparent); z-index: -1; }
   .wl .pu::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -3%; height: 5%; background: #f6ecd8; border: 2px solid #e4d3b6; border-top: 0; border-radius: 0 0 6px 6px; z-index: -1; }
   .wl .pu > img, .wl .pu > .spr { display: block; width: 100%; height: auto; }
-  .wl .tree { left: 50%; width: 26%; translate: -20% 0; transition-delay: 1.25s; }
-  .wl .thao { left: 22%; width: 17%; transition-delay: 1.4s; z-index: 1; }
-  .wl .bot { left: 70%; width: 11.5%; transition-delay: 1.55s; z-index: 1; }
-  .wl .wave img { animation: wave-thao 1.2s steps(1) 2.6s 3; }
+  .wl .tree { left: 50%; width: 26%; translate: -20% 0; transition-delay: 1.6s; }
+  .wl .thao { left: 22%; width: 17%; transition-delay: 1.75s; z-index: 1; }
+  .wl .bot { left: 70%; width: 11.5%; transition-delay: 1.9s; z-index: 1; }
+  .wl .open .thao .wave img { animation: wave-thao 1.2s steps(1) 2.6s 3; }
   @keyframes wave-thao { 0% { transform: translateX(-50%); } 50% { transform: translateX(-75%); } }
-  .wl .bot .wave img { animation: play .6s steps(4) 2.7s 4; }
-  .wl .hello { position: absolute; left: 4%; top: 2%; width: 34%; max-width: 15rem; font-size: clamp(.8rem, 1.6vw, 1.05rem); opacity: 0; transform: scale(.6); transform-origin: 70% 100%; transition: opacity .3s 2.2s, transform .5s var(--spring) 2.2s; }
+  .wl .open .bot .wave img { animation: play .6s steps(4) 2.7s 4; }
+  .wl .hello { position: absolute; left: 3%; top: 2%; width: 44%; max-width: 15rem; padding: 1rem 1.2rem 1.3rem; font-size: clamp(.8rem, 1.6vw, 1.05rem); opacity: 0; transform: scale(.6); transform-origin: 70% 100%; transition: opacity .3s 2.5s, transform .5s var(--spring) 2.5s; }
   .wl .open .hello { opacity: 1; transform: none; }
   /* the two doors and the hanging sign */
-  .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 4vw, 2.5rem); }
+  .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.4rem, 1.4vw, 1rem); }
   .wl .way { display: grid; justify-items: center; gap: .35rem; text-decoration: none; color: var(--ink); }
-  .wl .way .door { width: clamp(5.5rem, 12vw, 8rem); filter: drop-shadow(0 8px 10px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
+  .wl .way .door { width: clamp(5.2rem, min(12vw, 16svh), 8rem); filter: drop-shadow(0 8px 10px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
   .wl .way.leaf .door { width: clamp(3.8rem, 7vw, 5rem); }
+  .wl .way.clock .door { width: clamp(4rem, 7.4vw, 5.2rem); height: auto; }
+  .wl .way.clock .sec { transform-origin: 90px 92px; }
+  .wl .way.clock:hover .sec, .wl .way.clock:focus-visible .sec { transform: rotate(360deg); transition: transform 1.6s cubic-bezier(.4, 0, .3, 1); }
   .wl .way:hover .door, .wl .way:focus-visible .door, .wl .way.opening .door { transform: translateY(-4px) scale(1.04); }
   .wl .way:hover .door img, .wl .way:focus-visible .door img, .wl .way.opening .door img { transform: translateX(-50%); }
-  .wl .way .ticket { font-size: 1rem; padding: .3rem 1.2rem .45rem; }
-  .wl .way .note { font-size: .82rem; color: #5a4d78; max-width: 10rem; }
-  .wl .hurry { display: grid; place-items: center; width: 15rem; aspect-ratio: 560 / 229; padding: 19% 1.4rem 4%; background: var(--sign) center / 100% 100% no-repeat; color: #5a3d2b; font-weight: 800; font-size: .86rem; line-height: 1.2; text-align: center; text-decoration: none; transform-origin: 50% 0; transition: transform .4s var(--spring); }
-  .wl .hurry:hover, .wl .hurry:focus-visible { transform: rotate(-3deg); }
-  .wl .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -2rem; pointer-events: none; }
+  .wl .way .ticket { font-size: .92rem; padding: .3rem .95rem .45rem; white-space: nowrap; }
+  .wl .way .note { font-size: .8rem; line-height: 1.3; color: #5a4d78; max-width: 8.5rem; }
+  .wl .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -.3rem; pointer-events: none; }
 
   /* 1. THE CANOPY */
   .wl .canopy { position: relative; padding: clamp(9rem, 22vw, 15rem) 0 0; background: linear-gradient(#e6f6dc, #f3fbe9 30%, #fff8ec 80%, #fdf1e6); }
@@ -553,7 +617,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   /* one stage with a grass floor: Thao on the left with her bubbles and what she says, Seed bot and the stump on the right */
   .wl .scene { position: relative; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 2rem 1rem; width: min(100% - 1rem, 64rem); margin: 1rem auto 0; padding-bottom: clamp(1.5rem, 4vw, 3rem); }
   .wl .grass { position: absolute; left: 50%; bottom: 0; width: 100vw; max-width: none; height: auto; translate: -50% 0; z-index: 0; pointer-events: none; }
-  .wl .thinker { position: relative; z-index: 1; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: end; column-gap: .4rem; }
+  .wl .thinker { position: relative; z-index: 2; display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; align-items: end; column-gap: .4rem; }
   .wl .bubbles { grid-column: 1; grid-row: 1; list-style: none; margin: 0 0 -.5rem; padding: 0; display: flex; gap: .4rem; justify-content: center; align-items: flex-end; }
   .wl .bubbles li { animation: float 4s ease-in-out infinite alternate; }
   .wl .b2 { animation-delay: -1.3s !important; margin-bottom: 1.6rem; }
@@ -581,30 +645,34 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .sit.talking img { animation: talk .5s steps(1) 4; }
   @keyframes talk { 0% { transform: translateX(calc(-100% / 3)); } 50% { transform: translateX(calc(-200% / 3)); } }
   /* what Thao says: next to her head, with a tail pointing at her, in the colour of the bubble she popped */
-  .wl .ask { grid-column: 2; grid-row: 1 / 3; align-self: center; position: relative; width: clamp(11rem, 26vw, 17rem); min-height: 6.5rem; display: grid; place-items: center; font-size: clamp(.95rem, 1.8vw, 1.15rem); transition: transform .4s var(--spring); }
+  .wl .ask { grid-column: 2; grid-row: 1 / 3; align-self: start; margin-top: 4.5rem; position: relative; width: clamp(11rem, 26vw, 17rem); min-height: 6.5rem; display: grid; place-items: center; font-size: clamp(.95rem, 1.8vw, 1.15rem); transition: transform .4s var(--spring); }
   .wl .ask::before { content: ""; position: absolute; left: -.55rem; bottom: 34%; width: 1.4rem; height: 1.4rem; background: #f7efe1; border-left: 3px solid var(--qc, #c9b6f2); border-bottom: 3px solid var(--qc, #c9b6f2); transform: rotate(45deg); border-radius: 0 0 0 4px; }
   .wl .ask { --qc: #c9b6f2; box-shadow: none; }
   .wl .ask.said { animation: said .5s var(--spring); }
   @keyframes said { from { transform: scale(.7) rotate(-4deg); } to { transform: none; } }
   .wl .stumpwrap { position: relative; z-index: 1; display: grid; justify-items: center; gap: .3rem; }
   .wl .pair { display: flex; align-items: flex-end; }
-  .wl .carry { width: clamp(3.4rem, 6vw, 4.4rem); margin-right: -.6rem; margin-bottom: .3rem; }
-  .wl .carry img { animation: play .7s steps(4) infinite; }
+  /* Seed bot waits beside Thao, holding a seed, until it is touched (or the stump is) */
+  .wl .guide { grid-column: 2; grid-row: 2; justify-self: start; align-self: end; position: relative; z-index: 3; width: clamp(4rem, 7vw, 5rem); margin: 0 0 .2rem .4rem; padding: 0; border: 0; background: none; transform-origin: 50% 100%; }
+  .wl .guide .carry { transition: transform .3s var(--spring); }
+  .wl .guide:hover .carry, .wl .guide:focus-visible .carry { transform: translateY(-.4rem) rotate(-3deg); }
+  .wl .guide.running .carry { transform: none; }
+  .wl .guide.running .carry img { animation: play .42s steps(4) infinite; }
   .wl .stump { width: clamp(8rem, 16vw, 10.5rem); padding: 0; border: 0; background: none; transition: transform .35s var(--spring); }
   .wl .stump:hover, .wl .stump:focus-visible { transform: scale(1.05); }
   .wl .stump:hover .st img, .wl .stump:focus-visible .st img, .wl .stump.open .st img { transform: translateX(-50%); }
   .wl .hint { margin: 0; max-width: 15rem; text-align: center; font-family: var(--disp); font-style: italic; font-weight: 600; font-size: 1rem; line-height: 1.25; color: #5a3fb0; }
   .wl .city { position: relative; display: block; width: 100%; height: auto; margin-top: -1px; }
-  /* you shrink: the canopy grows huge around the little door and fades */
-  .wl .canopy { transform-origin: 72% 70%; transition: transform .8s cubic-bezier(.6, 0, .9, .4), opacity .8s; }
-  html.shrinking .wl .canopy { transform: scale(6); opacity: 0; }
+  /* inside the stump it is dark for a moment */
+  .wl .veil { position: fixed; inset: 0; z-index: 70; background: #2a2540; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .6s ease, visibility 0s .6s; }
+  .wl .veil.on { opacity: 1; visibility: visible; transition: opacity .55s ease; }
 
   /* 2. THE FALL */
   .wl .fall { position: relative; height: 320vh; }
   .wl .shaft { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .wl .fsky { position: absolute; inset: 0; background: var(--sky); }
   /* the hole seen from above: you fall through it in the first moments of the fall */
-  .wl .rim { position: absolute; left: 50%; top: 52%; width: min(78vw, 30rem); height: auto; translate: -50% -50%; z-index: 1; pointer-events: none; transform: scale(calc(1 + var(--p) * 14)); opacity: clamp(0, calc(1 - var(--p) * 9), 1); }
+  .wl .rim { position: absolute; left: 50%; top: 61%; width: min(92vw, 68svh, 40rem); height: auto; translate: -50% -50%; z-index: 1; pointer-events: none; transform: scale(calc(1 + max(0, var(--p) - .07) * 34)); opacity: clamp(0, calc(1 - (var(--p) - .1) * 16), 1); }
   .wl .wall { position: absolute; top: 0; bottom: 0; width: clamp(3rem, 14vw, 12rem); overflow: hidden; }
   .wl .wall.l { left: 0; } .wl .wall.r { right: 0; }
   .wl .wall i { position: absolute; inset: 0 0 auto; height: 400%; background-repeat: repeat-y; background-size: 100% auto; transform: translateY(calc(var(--p) * -70%)); }
@@ -623,6 +691,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .thing:hover .label, .wl .thing:focus-visible .label { opacity: 1; transform: none; }
   @media (hover: none) { .wl .thing .label { opacity: .92; transform: none; } }
   .wl .faller { position: absolute; left: 50%; top: 30%; width: clamp(5rem, 11vw, 7rem); translate: -50% 0; z-index: 3; transform: translateY(calc(clamp(0, (var(--p) - .82) * 5.5, 1) * 42svh)); }
+  /* the hop: from the far edge of the hole (p 0) down into its middle, small and far away (p .07), then we follow and catch up (p .16) */
+  .wl .faller { --in: clamp(0, var(--p) / .07, 1); --near: clamp(0, (var(--p) - .07) / .09, 1); }
+  .wl .faller .hop { transform: translateY(calc((1 - var(--in)) * -3svh + var(--in) * (1 - var(--near)) * 23svh)) scale(calc(1 - .68 * var(--in) * (1 - var(--near)))); }
   .wl .faller .spin { animation: sway-fall 2.4s ease-in-out infinite alternate; opacity: calc(1 - clamp(0, (var(--p) - .93) * 20, 1)); }
   .wl .faller .spin img { animation: play .5s steps(4) infinite; }
   .wl .faller .landed { position: absolute; left: 0; bottom: 0; width: 100%; opacity: clamp(0, (var(--p) - .93) * 20, 1); --f: 2; }
@@ -631,7 +702,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   @keyframes land { 0% { transform: translateX(0); } 33% { transform: translateX(calc(-100% / 3)); } 66%, 100% { transform: translateX(calc(-200% / 3)); } }
   @keyframes sway-fall { from { transform: translateX(-1.2rem) rotate(-8deg); } to { transform: translateX(1.2rem) rotate(8deg); } }
   .wl .line { position: absolute; left: 50%; width: min(70vw, 30rem); translate: -50% 0; margin: 0; text-align: center; font-family: var(--disp); font-weight: 700; font-size: clamp(1.4rem, 4.2vw, 2.4rem); line-height: 1.15; z-index: 1; }
-  .wl .l1 { top: 14%; color: #3e3552; opacity: clamp(0, calc(1.2 - var(--p) * 5), 1); }
+  .wl .l1 { top: 13%; color: #3e3552; opacity: clamp(0, calc(1.2 - var(--p) * 5), 1); }
   .wl .l2 { top: 56%; color: #3e3552; text-shadow: 0 0 14px rgba(255, 251, 245, .9), 0 2px 0 rgba(255, 251, 245, .7); opacity: clamp(0, calc(1.2 - (var(--p) - .42) * (var(--p) - .42) * 20), 1); }
   .wl .l3 { top: 56%; color: #f4eeff; opacity: clamp(0, calc(1.4 - (var(--p) - .72) * (var(--p) - .72) * 60), 1); }
   .wl .landing { position: absolute; left: 50%; top: 46%; translate: -50% 0; width: min(80vw, 20rem); z-index: 3; opacity: clamp(0, (var(--p) - .95) * 20, 1); }
@@ -699,24 +770,24 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .planted { display: grid; justify-items: center; gap: .4rem; margin: 1rem auto 0; color: #2a2540; font-weight: 700; }
   .wl .planted p { margin: 0; padding: .3rem .9rem; border-radius: 99px; background: rgba(255, 251, 245, .9); }
   .wl .bedwrap { position: relative; margin-top: 2rem; }
-  .wl .bed { display: block; width: 100%; height: auto; }
-  .wl .sprouts, .wl .mine { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; bottom: 38%; display: flex; justify-content: center; gap: clamp(.4rem, 3vw, 3rem); }
+  .wl .bed { display: block; width: 100%; height: auto; min-height: 15rem; object-fit: cover; }
+  .wl .sprouts, .wl .mine { list-style: none; margin: 0; padding: 0; position: absolute; left: 0; right: 0; bottom: 46%; display: flex; justify-content: center; gap: clamp(.4rem, 3vw, 3rem); }
   .wl .sprouts img { width: clamp(2.8rem, 7vw, 5.5rem); height: auto; transform-origin: 50% 100%; animation: wiggle 3s ease-in-out calc(var(--i) * -.6s) infinite alternate; }
   @keyframes wiggle { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-  .wl .mine { bottom: 8%; gap: clamp(.4rem, 4vw, 4rem); }
-  .wl .mine li { position: relative; width: clamp(2.6rem, 6vw, 4.4rem); }
+  /* the front row: eight fixed places from the left, and room for Seed bot after the last one */
+  .wl .mine { bottom: 5%; left: max(3%, calc(50% - 34rem)); right: auto; width: min(74%, 56rem); display: grid; grid-template-columns: repeat(8, 1fr); gap: 0; align-items: end; justify-items: center; z-index: 2; }
+  .wl .mine li { position: relative; width: min(100%, 4.6rem); border-radius: 10px; }
   .wl .mine .spr { width: 100%; }
-  .wl .mine .tag { position: absolute; left: -.4rem; bottom: 0; width: 1.3rem; height: auto; }
-  .wl .mine .tip { position: absolute; bottom: 105%; left: 50%; translate: -50% 0; width: max-content; max-width: 14rem; padding: .4rem .7rem; border-radius: 12px; background: #fffbf5; color: var(--ink); font-size: .85rem; box-shadow: 0 0 0 3px #c9b6f2; opacity: 0; transform: translateY(.3rem); transition: opacity .2s, transform .2s; pointer-events: none; }
-  .wl .mine li:hover .tip, .wl .mine li:focus-within .tip { opacity: 1; transform: none; }
-  .wl .waterer, .wl .growing { position: absolute; bottom: 10%; opacity: 0; pointer-events: none; }
-  .wl .waterer { left: calc(50% - 11rem); width: clamp(9rem, 20vw, 13rem); }
-  .wl .growing { left: calc(50% + 1rem); width: clamp(4rem, 9vw, 6rem); }
-  .wl .waterer.go, .wl .growing.go { opacity: 1; }
-  .wl .waterer.go img { animation: play-once 1.6s steps(4) forwards; }
-  .wl .growing.go img { animation: play-once 1.6s steps(4) .3s both; }
-  .wl .growing .spr { display: none; }
-  .wl .growing[data-s="1"] .g1, .wl .growing[data-s="2"] .g2, .wl .growing[data-s="3"] .g3, .wl .growing[data-s="4"] .g4, .wl .growing[data-s="5"] .g5, .wl .growing[data-s="6"] .g6 { display: block; }
+  .wl .mine .spr.up img { animation: play-once 2s steps(4) .3s both; }
+  .wl .mine .tip { position: absolute; bottom: 105%; left: 50%; translate: -50% 0; width: max-content; max-width: 14rem; overflow-wrap: anywhere; padding: .4rem .7rem; border-radius: 12px; background: #fffbf5; color: var(--ink); font-size: .85rem; box-shadow: 0 0 0 3px #c9b6f2; opacity: 0; transform: translateY(.3rem); transition: opacity .2s, transform .2s; pointer-events: none; z-index: 3; }
+  .wl .mine li:nth-child(-n + 3) .tip { left: 0; translate: none; }
+  .wl .mine li:nth-child(n + 6) .tip { left: auto; right: 0; translate: none; }
+  .wl .mine li:hover .tip, .wl .mine li:focus .tip { opacity: 1; transform: none; }
+  /* Seed bot faces left here: its patch of soil lies under the new sprout's mound */
+  .wl .waterer { position: absolute; bottom: 5%; width: clamp(6rem, 13vw, 9.5rem); margin-left: clamp(-1.2rem, -1.4vw, -.7rem); opacity: 0; pointer-events: none; z-index: 1; transform: scaleX(-1); transition: opacity .3s; }
+  .wl .waterer.go { opacity: 1; }
+  .wl .waterer.go img { animation: water 2s steps(1) .1s both; }
+  @keyframes water { 0% { transform: translateX(0); } 25% { transform: translateX(-20%); } 45% { transform: translateX(-40%); } 60%, 100% { transform: translateX(-60%); } }
   .wl .bye { position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 1rem 2rem; padding: 1rem 1rem 2rem; background: #ffe9dc; }
   .wl .thao-bye { width: clamp(7rem, 16vw, 10rem); height: auto; }
   .wl .keep { display: grid; justify-items: center; gap: .2rem; min-width: 44px; color: #3e3552; font-weight: 800; text-decoration: none; }
@@ -729,7 +800,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .sitter.fade { opacity: 0; transform: translateY(-.6rem); }
   .wl .fly { position: absolute; width: 2.6rem; animation: flit 9s ease-in-out infinite alternate; }
   .wl .fly img { animation: play .45s steps(4) infinite alternate; }
-  .wl .f1 { left: 12%; top: -1rem; } .wl .f2 { right: 14%; top: 1rem; animation-delay: -4s; }
+  .wl .f1 { left: 9%; top: 3.5rem; } .wl .f2 { right: 12%; top: 3rem; animation-delay: -4s; }
   @keyframes flit { 0% { transform: translate(0, 0); } 50% { transform: translate(3rem, -2rem); } 100% { transform: translate(-2rem, -.5rem); } }
   .wl .links { margin: 0; padding: 1rem; text-align: center; background: #ffe9dc; }
   .wl .links a { color: #4b3a8c; font-weight: 700; }
@@ -743,34 +814,37 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     .wl .hello { font-size: .72rem; width: 62%; max-width: none; left: -2%; top: -12%; padding: .5rem .8rem; }
     .wl .pouch { padding: .2rem .3rem .1rem; font-size: .65rem; }
     .wl .pouch img { width: 1.9rem; }
-    .wl .hurry { margin-bottom: 1rem; }
     .wl .sun { top: .6rem; right: 1%; width: 3.6rem; }
     .wl .root { min-height: 17rem; }
     .wl .dr { height: calc(var(--dh) * 10rem); width: calc(var(--dh) * 10rem * var(--ar)); }
-    .wl .thinker { grid-template-columns: 1fr; justify-items: center; }
-    .wl .ask { grid-column: 1; grid-row: 1; width: min(90vw, 18rem); min-height: 5rem; margin-bottom: .6rem; }
+    .wl .thinker { justify-items: center; }
+    .wl .ask { grid-column: 1 / 3; grid-row: 1; margin-top: 0; width: min(90vw, 18rem); min-height: 5rem; margin-bottom: .6rem; }
     .wl .ask::before { left: 50%; bottom: -.55rem; margin-left: -.7rem; transform: rotate(-45deg); }
-    .wl .bubbles { grid-row: 2; }
+    .wl .bubbles { grid-column: 1 / 3; grid-row: 2; }
     .wl .sit { grid-row: 3; }
+    .wl .guide { grid-row: 3; }
+    .wl .thinker::after { content: ""; position: absolute; left: 50%; bottom: -.9rem; width: 21rem; height: 3.4rem; translate: -50% 0; border-radius: 50%; background: #93ad80; z-index: -1; }
+    .wl .sitter { margin-top: 5rem; }
     .wl .things li { width: calc(var(--s) * .8); }
     .wl .links { padding-bottom: 4.5rem; }
   }
 
-  @media (max-width: 24rem) {
-    .wl .ways { gap: .6rem; }
-    .wl .way .ticket { font-size: .88rem; padding: .3rem .9rem .4rem; }
-    .wl .way .note { font-size: .76rem; }
+  @media (max-width: 30rem) {
+    .wl .ways { gap: .15rem; }
+    .wl .way .ticket { font-size: .74rem; padding: .3rem .6rem .4rem; }
+    .wl .way .note { font-size: .74rem; }
+    .wl .way .door { width: 4.6rem; }
   }
 
   /* Motion off (Pause motion or reduced motion): a still picture book, open, with nothing moving. The fall becomes a short band. */
-  html[data-motion="off"] .wl .book, html[data-motion="off"] .wl .flip, html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transition: none; }
+  html[data-motion="off"] .wl .book, html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transition: none; }
   html[data-motion="off"] .wl .book { transform: none; }
-  html[data-motion="off"] .wl .flip { display: none; }
+  html[data-motion="off"] .wl .turning { display: none; }
+  html[data-motion="off"] .wl .half.left { visibility: visible; }
   html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transform: none; opacity: 1; }
   html[data-motion="off"] .wl .qb.popped .ball { transform: none; opacity: .35; }
   html[data-motion="off"] .wl .burst, html[data-motion="off"] .wl .popf { display: none; }
   html[data-motion="off"] .wl .rim { position: relative; left: auto; top: auto; translate: none; transform: none; opacity: 1; width: 12rem; order: -1; }
-  html[data-motion="off"] .wl .face.back { display: none; }
   html[data-motion="off"] .wl .fall { height: auto; }
   html[data-motion="off"] .wl .shaft { position: relative; height: auto; min-height: 70vh; padding: 3rem 1rem 6rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
   html[data-motion="off"] .wl .fsky { background: linear-gradient(#ffdcc8, #c9b6f2 55%, #2a2540); }
