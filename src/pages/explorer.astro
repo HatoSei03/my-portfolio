@@ -290,9 +290,10 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     <div class="veil" id="veil" aria-hidden="true"></div>
 
     <!-- the seed pouch: fills as the page loads more; it leads to the light path -->
-    <a class="pouch" id="pouch" title="Seed pouch: data this page has downloaded so far. Tap for the light path." href={u('low-carbon/')} aria-label="Seed pouch: this page has loaded some data so far. Open the light path.">
+    <a class="pouch" id="pouch" href={u('low-carbon/')} aria-label="Seed pouch: this page has loaded some data so far. Open the light path.">
       {pouch.map((p, i) => <img data-i={i} src={p.src} width={p.w} height={p.h} alt="" decoding="async" hidden={i > 0} />)}
       <span class="kb" id="kb">0 KB</span>
+      <span class="tip" aria-hidden="true"><strong>Seed pouch</strong>This page has loaded <b id="kb-tip">0 KB</b> so far. The more it loads, the more the plant grows. <em>The light path needs under 40&nbsp;KB. Click to take it.</em></span>
     </a>
   </div>
 </Base>
@@ -512,6 +513,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     for (const en of performance.getEntriesByType('resource') as PerformanceResourceTiming[]) bytes += en.transferSize || en.encodedBodySize || 0;
     const k = Math.round(bytes / 1024);
     kb.textContent = `${k} KB`;
+    $<HTMLElement>('#kb-tip').textContent = `${k} KB`;
     pouchEl.setAttribute('aria-label', `Seed pouch: this page has loaded ${k} KB so far. Open the light path, under 40 KB.`);
     const lvl = steps.filter((s) => k >= s).length;
     $$<HTMLImageElement>('img', pouchEl).forEach((im) => { im.hidden = Number(im.dataset.i) !== lvl; });
@@ -849,6 +851,13 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   /* the seed pouch */
   .wl .pouch { position: fixed; left: .6rem; bottom: .6rem; z-index: 44; display: grid; justify-items: center; min-width: 44px; padding: .3rem .4rem .2rem; border-radius: 18px; background: rgba(255, 251, 245, .92); box-shadow: 0 0 0 3px #c9b6f2; color: var(--ink); text-decoration: none; font-size: .75rem; font-weight: 800; }
   .wl .pouch img { width: 2.6rem; height: auto; }
+  /* what the number means: on hover and on keyboard focus (a tap goes straight to the light path, which explains it too) */
+  .wl .pouch .tip { position: absolute; left: 0; bottom: calc(100% + .7rem); width: 15.5rem; padding: .8rem 1rem .9rem; border-radius: 18px; background: #fffbf5; box-shadow: 0 0 0 3px #c9b6f2, 0 10px 22px rgba(0, 0, 0, .22); color: #3e3552; font-family: var(--font-body, inherit); font-size: .95rem; font-weight: 400; line-height: 1.4; text-align: left; visibility: hidden; opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s, visibility 0s .2s; }
+  .wl .pouch .tip::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .8rem; } /* the pointer can travel to the tip */
+  .wl .pouch .tip strong { display: block; font-size: 1.05rem; font-weight: 800; }
+  .wl .pouch .tip em { display: block; margin-top: .4rem; font-style: normal; font-weight: 700; color: #4b3a8c; }
+  .wl .pouch:focus-visible .tip { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  @media (hover: hover) { .wl .pouch:hover .tip { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; } }
   .wl .pouch img[hidden] { display: none; }
 
   @media (max-width: 40rem) {

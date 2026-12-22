@@ -395,3 +395,9 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - **Owner's correction**: the site illustrations were made with ChatGPT, not Nano Banana 3 (the tool planned in the art brief). Credits, README and
   AGENTS.md corrected. Hai-Lin (Nano Banana 2, Hyper3D, AccuRIG) is a different artwork and is unchanged.
 - Cost: text only.
+
+### 2026-12-22 · v0.6.22 · Seed pouch explains itself; "Low-carbon" is now "Light path"
+- **Owner's words**: "khi hover vào chỗ đo dung lượng, chưa có sự giải thích nào. Low carbon nên đổi thành tên nhất quán với the light path".
+- **Change**: a small card opens on hover and on keyboard focus and says what the number means; it replaces the browser's slow `title` hint. The
+  mode is called "Light path" in the top bar, on the start page and on its own page. The address `/low-carbon/` stays, so links keep working.
+- Cost: one CSS transition (opacity, transform), no new files.

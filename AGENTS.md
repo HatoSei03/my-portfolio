@@ -42,7 +42,7 @@ Language: site content English by default; code, file names, commit messages in 
 
 ## Sustainable HCI and accessibility (non-negotiable)
 - WCAG 2.2 AA: contrast, full keyboard navigation, visible focus, alt text and text alternatives for illustrations, touch targets ≥ 44 px, mobile-first (test at ~375 px, no horizontal scroll).
-- Two modes, Explorer and Low-carbon; each shows all five projects. Reviewer mode is hidden for now (owner, 2026-12-22; `src/pages/_reviewer.astro` says how to bring it back). Low-carbon is the semantic HTML version that works without JS or animation.
+- Two modes, Explorer and Low-carbon; each shows all five projects. On the site, Low-carbon is called "Light path" (owner, 2026-12-22); the address stays `/low-carbon/`. Reviewer mode is hidden for now (owner, 2026-12-22; `src/pages/_reviewer.astro` says how to bring it back). Low-carbon is the semantic HTML version that works without JS or animation.
 - Use the W3C WSG checklist for UX design, media, animation, hosting; record each item as done / partial / not done.
 - Sustainable Interaction Design (Blevis 2007): reuse and renewal (content as data, changelog) and explain the resource impact of the design itself.
 - Targets: Lighthouse mobile ≥ 90 for Performance and Accessibility; also test with 4× CPU throttling.

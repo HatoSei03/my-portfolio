@@ -8,13 +8,13 @@ import { u } from '../lib/url';
 const five = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
 const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map((n: any) => [n.id, n]));
 ---
-<Base title="Low-carbon view: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
+<Base title="Light path: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
   <div class="wrap">
-    <p class="kick">The light path: text only</p>
+    <p class="kick">The light path: low-carbon, text only</p>
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
     {profile.site.summary.map((p: string) => <p>{p}</p>)}
-    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href="#why">Why there is a low-carbon version</a></p>
+    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href="#why">Why there is a light path</a></p>
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
     <h2>My research questions</h2>
@@ -80,10 +80,10 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <p>Draft: {profile.seedbank_todo}</p>
     END OF HIDDEN SECTION */}
 
-    <h2 id="why">Why there is a low-carbon version</h2>
+    <h2 id="why">Why there is a light path</h2>
     <p>A portfolio about sustainability should also look at its own cost. Blevis (2007) argues that sustainability should be a central focus of interaction design. Preist, Schien and Blevis (2016) add that common design habits, such as always offering the richest version, push servers and networks to keep growing. So I leave the choice to you: the picture book when you want the story, or this page when you only need the content.</p>
     <ul>
-      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads less than 40 KB. The Explorer loads about 1 MB at first and about 1.4 MB if you scroll to the end (measured on 22 December 2026).</li>
+      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads less than 40 KB. The Explorer loads about 1 MB at first and about 1.4 MB if you scroll to the end (measured on 22 December 2026). The seed pouch in its corner shows how much has loaded so far.</li>
       <li><strong>A lighter Explorer too.</strong> Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
       <li><strong>What I do not claim.</strong> The Sustainable Web Design Model estimates emissions from data transfer, and its authors describe its limits. I measured kilobytes, not emissions, so I do not claim a carbon saving.</li>
     </ul>
