@@ -359,3 +359,9 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 ### 2026-12-22 · v0.6.15 · JUJU: the owner pitched at the final
 - **Owner's words**: "mình pitch ở JUJU". Added to the JUJU role list and credits, the skills list and the CV.
 - Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.16 · AISS section and skills: only the five main projects
+- **Owner's words**: "những event, projects không thuộc 5 projects chính thì không cần list vào". Removed Vietnam Datathon, S:Tour, the ASEAN
+  team, the film festival and the tutoring job from `fit` and `skills_by_evidence`. They stay in the CV. The JUJU page keeps S:Tour, because
+  JUJU grew out of it.
+- Cost: text only; page size not measured again.

@@ -99,13 +99,13 @@ direction:
 # project pages; `next` is what the author has not done yet. Shown on Explorer and Low-carbon.
 fit:
   - theme: AI and data science
-    have: "First author of a Springer paper on text-to-3D generation: images that match the text better and a key step that runs 35% faster, tested on 50 prompts (3DGS). Built the dataset and the retrieval system behind a conversational travel assistant (JUJU). Fine-tuned the recognition model of the app that won First Prize at Vietnam Datathon 2023."
+    have: "First author of a Springer paper on text-to-3D generation: images that match the text better and a key step that runs 35% faster, tested on 50 prompts (3DGS). Built the dataset and the retrieval system behind a conversational travel assistant (JUJU)."
     next: "geographic and environmental data, to work with real places as well as generated ones."
   - theme: Sustainable digital societies
     have: "An app that connects discharged patients with their doctors, aimed at Sustainable Development Goals 3 and 11, Top 4 in the Southern region of Vietnam (LOGiT). An AI travel companion that leads visitors to local shops and culture, one of 15 finalist teams from 13 countries (JUJU). A vision of how biodiversity could have a seat in land decisions, one of four finalists at OzCHI 2025 (Miva)."
     next: "measuring impact over time, to show what really changes for people and for nature."
   - theme: Active citizenship and participatory design
-    have: "Fieldwork in Taijiang, with three interviews and a structured observation that shaped the agent and its scenarios (Hai-Lin). A scenario that gives nature a voice in a public decision, presented to an HCI jury in Sydney (Miva). Beyond the projects, I led a team from four ASEAN countries and hosted film screenings on net-zero and the circular economy for over 100 people."
+    have: "Fieldwork in Taijiang, with three interviews and a structured observation that shaped the agent and its scenarios (Hai-Lin). A scenario that gives nature a voice in a public decision, presented to an HCI jury in Sydney (Miva)."
     next: "co-design as a research method, with residents as partners from the first day."
   - theme: Ethics and responsible AI
     have: "An agent that informs but never recommends, praises or blames, and an experiment that gives the text version the same facts (Hai-Lin). The values behind each option are written down and open to question (Hai-Lin). Power, authenticity and the cost of AI were part of our design discussion, and our use of AI tools is disclosed (Miva)."
@@ -123,13 +123,13 @@ questions:
   - If the ecosystem took part in a decision as a voice, instead of appearing as data on a screen, would people look at it, relate to it and decide differently?
   - Compared with a text dashboard that holds the same information, does an embodied VR agent change where people look, how connected they feel to nature, how much empathy they feel, and (exploratory) what they choose?
 values_todo: Values to be added by the author.
-# Skills shown with the project that proves them (Explorer and Low-carbon)
+# Skills shown with the project that proves them (Explorer and Low-carbon). Only the five main projects (owner, 2026-12-22)
 skills_by_evidence:
   - { group: Research, text: "experimental design and questionnaires (Hai-Lin); interviews and field observation (Hai-Lin); desk and problem research (Miva, LOGiT); quantitative evaluation (3DGS); academic writing (3DGS)" }
-  - { group: AI and data, text: "generative AI and 3D reconstruction (3DGS); prompt and retrieval (RAG) design (JUJU); building datasets and test sets (JUJU, 3DGS); fine-tuning a recognition model (Vietnam Datathon 2023)" }
+  - { group: AI and data, text: "generative AI and 3D reconstruction (3DGS); prompt and retrieval (RAG) design (JUJU); building datasets and test sets (JUJU, 3DGS)" }
   - { group: Design, text: "personas (JUJU, LOGiT); app interfaces (JUJU, LOGiT); character design (Miva, Hai-Lin); scenarios and storytelling (Miva, Hai-Lin); speculative design (Miva); poster and video (Miva)" }
-  - { group: Prototyping, text: "immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin); web features for itineraries and coupons (S:Tour)" }
-  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); leading teams of five to two First Prizes (S:Tour, Vietnam Datathon 2023); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, JUJU, Hai-Lin); teaching and event hosting (Sumato Academy, Goethe-Institut)" }
+  - { group: Prototyping, text: "immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin)" }
+  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, JUJU, Hai-Lin)" }
   - { group: Tools and languages, text: "Python, PyTorch, OpenCV, C#, C++, Unity, Flutter, Firebase, Figma, Adobe Illustrator, Git; Vietnamese (native); English (IELTS Academic 6.5)" }
 skills:
   methods: experimental design, interviews, field observation, questionnaires, personas, scenario and speculative design, quantitative evaluation
