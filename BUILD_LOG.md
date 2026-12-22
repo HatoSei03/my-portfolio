@@ -266,3 +266,4 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 ## 2026-12-22 · v0.6.4 (the owner's own questions are back)
 - Owner's request: keep the original research questions, which are more academic. The two research questions in `questions` now have their own section on Reviewer and Low-carbon, word for word. The four door questions and the third bubble are back to the earlier wording. The proposed question in `direction` and two rhetorical questions in the highlights are removed.
 - CV: Hai-Lin is dated May to June 2026 with no claim of remote work; each project opens with the original question; Vietnam Datathon describes the final app, not the early proposal. The owner's role, confirmed by the owner: team leader, business analyst, model fine-tuning.
+- CV, second pass: every project now runs from problem to solution to outcome in fewer words. The research questions stay on Hai-Lin and Miva; the door questions are no longer in the CV.
