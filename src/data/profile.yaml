@@ -208,13 +208,13 @@ bot:
 
 # "Thao in Wonderland" Explorer (2026-12-21). Every line here is a DRAFT the owner will rewrite in their own voice.
 wonderland:
-  hello: "Hi, I'm Thao. I collect questions."
+  hello: "Hi, I'm Thao. I\u00a0wonder\u00a0a\u00a0lot."
   canopy:
     - "Why do we design for nature without asking nature?"
     - "Who speaks for a place that cannot speak?"
     - "What should a good interface leave behind?"
   fall:
-    - "Down the little door we go."
+    - "Down we go, past the easy answers."
     - "Some questions grew into projects."
     - "Every project left me with a better question."
   # one question per door, by project slug
@@ -226,7 +226,7 @@ wonderland:
     logit: "What happens to patients after they leave hospital?"
   bot:
     gate: "Psst. Bring a question."
-    canopy: "Pop a bubble, then follow me through the little door."
-    hall: "Every door grew from a question. Pick one."
+    canopy: "Curious? Follow me down\u00a0to\u00a0the\u00a0roots."
+    hall: "Five doors. Which one makes you curious?"
     garden: "Your turn. Plant a question, I'll water it."
-    bye: "See you next season."
+    bye: "Stay wonder-full."

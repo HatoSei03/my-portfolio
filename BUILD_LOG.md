@@ -311,3 +311,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 ## 2026-12-22 · v0.6.8 (new tagline, AISS language)
 - Tagline and intro chosen by the owner: "Small questions, deep roots." They no longer name VR or HCI.
 - The programme's recurring terms (AISS site, Tallinn, Lusófona, Tampere) were compared with the site and the CV. They were added only where a project gives evidence. New section "Where my work meets AISS" on Reviewer and Low-carbon: each core area, what I have done, and what I still need to learn.
+
+## 2026-12-22 · v0.6.9 (the guide lines of the Explorer)
+- Owner's request: shorter lines with more meaning, playing on wonder, wonders, wonderful. The path now reads "I wonder…" (canopy), "Small wonders" (the five doors), "Your turn to wonder." (garden), "Stay wonder-full." (goodbye).
+- "Pop a bubble" was said three times on one screen; now once. Text only, no change to art or motion.
+- Checked at 1280x800 and 390x844 with reduced motion: no sideways scroll, no page errors.
