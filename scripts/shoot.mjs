@@ -5,7 +5,7 @@ const out = process.argv[3] || '/tmp/shots';
 import { mkdirSync } from 'node:fs';
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
-const pages = ['', 'reviewer/', 'explorer/', 'low-carbon/', 'design-notes/'];
+const pages = ['', 'explorer/', 'low-carbon/', 'design-notes/'];
 for (const [name, vp] of [['mobile', { width: 390, height: 844 }], ['desktop', { width: 1280, height: 800 }]]) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1 });
   for (const p of pages) {

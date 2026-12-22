@@ -80,11 +80,13 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
               <span class="ticket">Explore with me</span>
               <span class="note">With art and motion</span>
             </a>
+            {/* Reviewer hidden (2026-12-22). Delete this line and the closing marker to bring the clock door back.
             <a class="way clock" href={u('reviewer/')} data-sfx="tap" data-hover="tick">
               <ClockDoor class="door" />
               <span class="ticket">In a hurry?</span>
               <span class="note">The 60-second version</span>
             </a>
+            END OF HIDDEN DOOR */}
             <a class="way leaf" href={u('low-carbon/')} data-sfx="tap" data-hover="leaf">
               <WlSprite name="door-leaf" class="door" />
               <span class="ticket">The light path</span>
@@ -276,7 +278,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         </div>
         {[0, 1].map((i) => <span class={`fly f${i + 1}`} aria-hidden="true"><WlSprite name="butterfly" /></span>)}
       </div>
-      <p class="links"><a href={u('reviewer/')}>The 60-second version</a> · <a href={u('low-carbon/')}>The light path</a> · <a href={u('design-notes/')}>Design notes</a></p>
+      {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> · */}
+      <p class="links"><a href={u('low-carbon/')}>The light path</a> · <a href={u('design-notes/')}>Design notes</a></p>
     </section>
 
     <!-- the dark of the hollow stump, between the little door and the hole -->
@@ -617,7 +620,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .hello span:last-child { font-style: italic; font-size: 1.22em; color: #6a52b3; transition-delay: 3.9s; }
   .wl .open .hello span { opacity: 1; transform: none; }
   /* the two doors and the hanging sign */
-  .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(.4rem, 1.4vw, 1rem); }
+  .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 3vw, 2rem); }
   .wl .way { display: grid; justify-items: center; gap: .35rem; text-decoration: none; color: var(--ink); }
   .wl .way .door { width: clamp(5.2rem, min(12vw, 16svh), 8rem); filter: drop-shadow(0 8px 10px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
   .wl .way.leaf .door { width: clamp(3.8rem, 7vw, 5rem); }
@@ -864,7 +867,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   }
 
   @media (max-width: 30rem) {
-    .wl .ways { gap: .15rem; }
+    .wl .ways { gap: 1rem; }
     .wl .kick { font-size: .74rem; letter-spacing: .1em; }
     .wl .way .ticket { font-size: .74rem; padding: .3rem .6rem .4rem; }
     .wl .way .note { font-size: .74rem; }

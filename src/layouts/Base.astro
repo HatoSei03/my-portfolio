@@ -9,7 +9,7 @@ interface Props { title: string; description?: string; mode: 'gate' | 'reviewer'
 const { title, description = profile.site.intro, mode, lowCarbon = false } = Astro.props;
 const site = Astro.site ?? new URL('https://hatosei03.github.io');
 const modes = [
-  { id: 'reviewer', label: 'Reviewer', href: u('reviewer/') },
+  // Reviewer hidden (2026-12-22): { id: 'reviewer', label: 'Reviewer', href: u('reviewer/') },
   { id: 'explorer', label: 'Explorer', href: u('explorer/') },
   { id: 'low-carbon', label: 'Low-carbon', href: u('low-carbon/') },
 ];

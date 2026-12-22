@@ -1,6 +1,6 @@
 # Le Ngoc Thao: portfolio in AI for sustainability (v0)
 
-A small static site (Astro) for an AISS application, offered in three modes: **Reviewer** (60-second page),
+A small static site (Astro) for an AISS application, offered in two modes (a third, Reviewer, is hidden for now):
 **Explorer** (scroll from the canopy to the roots) and **Low-carbon** (text only). Rules: [AGENTS.md](AGENTS.md).
 Decisions and measured costs: [BUILD_LOG.md](BUILD_LOG.md) and the Design notes page.
 

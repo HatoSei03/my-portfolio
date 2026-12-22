@@ -4,7 +4,8 @@ import ProjectArticle from '../components/ProjectArticle.astro';
 import { profile } from '../lib/data';
 import { projects } from '../lib/project';
 import { u } from '../lib/url';
-const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
+// the same five, in the same order, as the doors in the Explorer
+const five = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
 const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map((n: any) => [n.id, n]));
 ---
 <Base title="Low-carbon view: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
@@ -13,27 +14,23 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
     {profile.site.summary.map((p: string) => <p>{p}</p>)}
-    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href={u('reviewer/')}>The 60-second version</a></p>
+    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a></p>
+    {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
     <h2>My research questions</h2>
     <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
 
-    <h2>Three pieces of evidence</h2>
-    {profile.highlights.map((h: any) => (
+    <h2>Five projects, newest first</h2>
+    {five.map((p) => (
       <article>
-        <h3>{h.title}</h3>
-        <p>{h.when}. {h.org}. {h.role}.</p>
-        <p>{h.summary}</p>
-        <ul>{h.points.map((p: string) => <li>{p}</li>)}</ul>
-        <p>Lenses: {h.tags.map((t: string) => lens[t]).join(', ')}. {h.todo && <>Draft: {h.todo}</>}</p>
+        <h3>{p.title}: {p.subtitle}</h3>
+        <p><strong>{p.kicker}.</strong> {p.facts.filter(([k]) => k === 'Role').map(([, v]) => v)}.</p>
+        <p>{p.lede}</p>
+        <details>
+          <summary><strong>Full project notes: {p.title}</strong></summary>
+          <ProjectArticle project={p} variant="text" level={3} />
+        </details>
       </article>
-    ))}
-
-    {projects.map((p) => (
-      <details>
-        <summary><strong>Full project notes (text only): {p.title}</strong></summary>
-        <ProjectArticle project={p} variant="text" level={2} />
-      </details>
     ))}
 
     <h2>How I am learning participatory design</h2>
@@ -98,7 +95,11 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   article h3 { margin-top: 0; }
   details { margin: 0 0 1rem; padding: 0 1rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
   details[open] { padding-bottom: 1rem; }
+  article details { margin: 0; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  article details[open] { padding: 0; }
   summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; color: var(--forest); }
+  summary::before { content: "+"; margin-right: .5rem; font-weight: 700; }
+  details[open] > summary::before { content: "\2212"; }
 </style>
 <style is:global>
   .project table { border-collapse: collapse; margin: 1rem 0; }

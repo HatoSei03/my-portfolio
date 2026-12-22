@@ -14,4 +14,6 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory', inlineStylesheets: 'auto' },
   compressHTML: true,
+  // Reviewer hidden (2026-12-22): old links to it go to the start page
+  redirects: { '/reviewer/': base.replace(/\/?$/, '/') },
 });

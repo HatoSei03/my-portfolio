@@ -9,7 +9,7 @@ import { co2 } from '@tgwf/co2';
 
 const SETTLE_MS = 14000; // every one-off animation on the Explorer has ended by then (the breeze, started at 5.6 s, is the last)
 const base = process.argv[2] || 'http://127.0.0.1:4321/';
-const pages = { gate: '', reviewer: 'reviewer/', explorer: 'explorer/', 'low-carbon': 'low-carbon/', 'design-notes': 'design-notes/' };
+const pages = { gate: '', explorer: 'explorer/', 'low-carbon': 'low-carbon/', 'design-notes': 'design-notes/' };
 const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
 const swd = new co2({ model: 'swd', version: 4 });
 const isText = (t = '') => /(html|css|javascript|json|svg|xml|text)/.test(t);
@@ -132,7 +132,6 @@ out.settleCpuPercent = { 'explorer first 8 s (motion on)': await settleCpu('expl
 console.log('settling CPU %', out.settleCpuPercent);
 
 out.idleCpuPercent = {
-  reviewer: await idleCpu('reviewer/', 'on'),
   'low-carbon': await idleCpu('low-carbon/', 'on'),
   'explorer (motion on)': await idleCpu('explorer/', 'on'),
   'explorer (motion paused)': await idleCpu('explorer/', 'off'),

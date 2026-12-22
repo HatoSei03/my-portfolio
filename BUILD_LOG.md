@@ -333,3 +333,11 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Fix: after sound was switched off and on again, effects stayed silent. The "not twice in a row" check compared times with the old audio clock; a new clock starts at 0. The times are now cleared.
 - Effects play on click, only for things that move. Hover sounds are left on the doors, the letter and the CV; Seed bot's run, fall and landing keep theirs.
 - Checked in Chromium at 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no page errors; every tested effect sounds after off and on, also when switched quickly. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.12 (Reviewer hidden, five projects in both modes)
+- Owner's decision: hide Reviewer for now. Fewer choices are easier for the committee, and that page showed only three of the five projects.
+- Hidden, not deleted: the page is `src/pages/_reviewer.astro` (its first lines say how to bring it back). Its links in the header, start page, Explorer (the clock door), case studies and Low-carbon are commented out and marked "Reviewer hidden". Old links to /reviewer/ go to the start page.
+- Low-carbon: "Three pieces of evidence" is replaced by "Five projects, newest first", all five in the same form (what it was, my role, summary, full notes to open). The text comes from the project files; nothing new was written.
+- Only on Low-carbon now: research questions, participatory design, "Where my work meets AISS", what I want to study next, skills, publication.
+- Design notes, AGENTS.md, README and the measuring scripts follow the change; the old Reviewer numbers stay, labelled as hidden.
+- Checked in Chromium at 1280 and 390 px on every page: no broken internal links, no sideways scroll, no page errors. Not re-measured, as asked earlier.
