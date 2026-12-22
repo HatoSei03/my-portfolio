@@ -110,7 +110,7 @@ More and more travellers plan their own trips instead of joining tours. On Jeju 
 - A language barrier: menus, signs and many local services are in Korean only.
 - Little contact with local culture beyond the famous sights.
 
-Published surveys support these concerns. In McKinsey's 2024 survey of 5,061 travellers in five countries, only 17% had used a travel agent in the past year, and the reason given most often for not using one was wanting full control of the itinerary. An Accenture survey of 8,000 travellers (2024) found that 68% used up to 10 websites when planning a trip.
+A published survey fits this picture. In spring 2024, a few months before the hackathon, McKinsey surveyed 5,061 travellers in five countries. Only 17% had used a travel agent in the past year, and the reason given most often for not using one was wanting full control of the itinerary.
 
 ## My role
 
@@ -184,8 +184,7 @@ The final hackathon and demo day took place in Jeju, South Korea, on 27 – 29 S
 ## Credits and sources
 
 :::refs
-- McKinsey & Company (29 May 2024). The way we travel now. [mckinsey.com](https://www.mckinsey.com/industries/travel/our-insights/the-way-we-travel-now/)
-- Accenture (25 September 2024). Travel industry: the new trip. [accenture.com](https://www.accenture.com/en/insights/travel/travel-industry-new-trip)
+- McKinsey & Company (29 May 2024). The way we travel now. [mckinsey.com](https://www.mckinsey.com/industries/travel/our-insights/the-way-we-travel-now/). Added when I wrote this page; it was not in our pitch.
 - The Korea Times (15 March 2024). Jeju Island considers introducing eco-tourism tax. [koreatimes.co.kr](https://www.koreatimes.co.kr/southkorea/society/20240315/jeju-island-considers-introducing-eco-tourism-tax)
 :::
 

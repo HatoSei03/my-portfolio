@@ -233,8 +233,8 @@ We presented our poster at the demo session, pitched Miva to the judges and answ
 - Giaccardi, E., Redström, J., & Nicenboim, I. (2025). The making(s) of more-than-human design: Introduction to the special issue on more-than-human design and HCI. *Human–Computer Interaction, 40*(1–4), 1–16. [doi:10.1080/07370024.2024.2353357](https://doi.org/10.1080/07370024.2024.2353357)
 - Sharma, S., Sato, K., & Gautam, B. P. (2023). A methodological literature review of acoustic wildlife monitoring using artificial intelligence tools and techniques. *Sustainability, 15*(9), 7128. [doi:10.3390/su15097128](https://doi.org/10.3390/su15097128)
 - World Health Organization (18 February 2025). Biodiversity. [who.int](https://www.who.int/news-room/fact-sheets/detail/biodiversity)
-- Báo Lâm Đồng. Thay thế vườn điều già cỗi ở Cát Tiên. [baolamdong.vn](https://baolamdong.vn/thay-the-vuon-dieu-gia-coi-o-cat-tien-280795.html)
-- Thiên nhiên Môi trường. Hiệu quả từ mô hình trồng xen canh dưới tán điều. [thiennhienmoitruong.vn](https://thiennhienmoitruong.vn/hieu-qua-tu-mo-hinh-trong-xen-canh-duoi-tan-dieu.html)
+- Báo Lâm Đồng (29 March 2021). Thay thế vườn điều già cỗi ở Cát Tiên. [baolamdong.vn](https://baolamdong.vn/thay-the-vuon-dieu-gia-coi-o-cat-tien-280795.html)
+- Thiên nhiên Môi trường (14 September 2024). Hiệu quả từ mô hình trồng xen canh dưới tán điều. [thiennhienmoitruong.vn](https://thiennhienmoitruong.vn/hieu-qua-tu-mo-hinh-trong-xen-canh-duoi-tan-dieu.html)
 - Báo Vĩnh Long (2023). Lão nông hơn 15 năm với ước nguyện bảo tồn đàn vạc. [baovinhlong.com.vn](https://baovinhlong.com.vn/phong-su-ky-su/202305/lao-nong-hon-15-nam-voi-uoc-nguyen-bao-ton-dan-vac-3167257/)
 :::
 

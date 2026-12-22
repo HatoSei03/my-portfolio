@@ -1,7 +1,7 @@
 ---
 # One file per project. The Explorer drawer, the page /projects/<slug>/ and the Low-carbon text all render this file.
 # Facts here come from the owner's project draft (LOGiT_project_draft.md v3, 2026-12-17), Part 2, the team's pitch deck and demo video,
-# and the GDSC-HCMUS post of 3 March 2024 (result). The 2026 VietNamNet report was added on 2026-12-22 with the owner's agreement. Nothing is added by the site.
+# and the GDSC-HCMUS post of 3 March 2024 (result). Hoa et al. (2019) was added on 2026-12-22 as background; every source predates the project (January 2024). Nothing is added by the site.
 id: logit
 slug: logit
 kicker: "GDSC Hackathon Vietnam 2024 · Top 4, Southern region"
@@ -74,11 +74,11 @@ figures:
 
 ## The problem
 
-Upper-level hospitals in Vietnam are overloaded, and news reports describe patients leaving home at 3 or 4 am to queue for a check-up. The queue is only the visible part of the problem. Many patients bypass local clinics and travel to these hospitals, even for common illnesses that could be treated near home.
+Upper-level hospitals in Vietnam are overloaded. In 2023, news reports described patients leaving home at 3 or 4 am to queue for a check-up. The queue is only the visible part of the problem. Many patients bypass local clinics and travel to these hospitals, even when they could be treated closer to home. According to Ministry of Health data from 2015, this was true for 54 to 65% of patients at central hospitals (cited in Hoa et al., 2019).
 
-Why do they go so far? Reporting from 2026 points to low trust in local care. Our team also saw worry as a reason: when patients cannot judge how serious a symptom is, they want a big hospital to check it. This was our reading of the problem, and we did not measure it.
+Why do they go so far? Hoa et al. explain that patients expect better care at large hospitals, and suggest that some are unsure how severe their condition is. Our team saw the same worry: when patients cannot judge a symptom, they want a big hospital to check it. This was our reading of the problem, and we did not measure it.
 
-In 2024 we chose one part of this problem: what happens after patients leave hospital. It still matters. On one day in September 2026, Chợ Rẫy Hospital in Ho Chi Minh City received 10,000 outpatient visits, and 60% of them were follow-ups. We saw four difficulties:
+We chose one part of this problem: what happens after patients leave hospital.
 
 - They forget the details of their symptoms by the time they see the doctor again.
 - They forget their medicine or take the wrong dose.
@@ -161,10 +161,10 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 ## Credits and sources
 
 :::refs
-- Vietnam's major hospitals face overcrowding as trust in local care lags (11 December 2026). VietNamNet. [vietnamnet.vn](https://vietnamnet.vn/en/vietnam-s-major-hospitals-face-overcrowding-as-trust-in-local-care-lags-2584145.html). Read after the project, for this page.
-- Hospitals in HCM City face overcrowding (2023). Viet Nam News. [vietnamnews.vn](https://vietnamnews.vn/society/1485257/hospitals-in-hcm-city-face-overcrowding.html)
-- Bệnh viện Việt Đức quá tải, bệnh nhân tới khám tăng kỷ lục (2023). VietnamPlus. [vietnamplus.vn](https://www.vietnamplus.vn/benh-vien-viet-duc-qua-tai-benh-nhan-toi-kham-tang-ky-luc-post807564.vnp)
-- Why are hospitals so overcrowded and is there anything that can be done about it? The Irish Times. [irishtimes.com](https://www.irishtimes.com/health/2023/01/07/why-are-hospitals-so-overcrowded-and-is-there-anything-that-can-be-done/)
+- Hoa, N. T., Tam, N. M., Derese, A., Markuns, J. F., & Peersman, W. (2019). Patient experiences of primary care quality amongst different types of health care facilities in central Vietnam. *BMC Health Services Research, 19*, 275. [doi:10.1186/s12913-019-4089-y](https://doi.org/10.1186/s12913-019-4089-y). Added when I wrote this page; it was not in our 2024 proposal.
+- Hospitals in HCM City face overcrowding (20 February 2023). Viet Nam News. [vietnamnews.vn](https://vietnamnews.vn/society/1485257/hospitals-in-hcm-city-face-overcrowding.html)
+- Bệnh viện Việt Đức quá tải, bệnh nhân tới khám tăng kỷ lục (25 July 2022). VietnamPlus. [vietnamplus.vn](https://www.vietnamplus.vn/benh-vien-viet-duc-qua-tai-benh-nhan-toi-kham-tang-ky-luc-post807564.vnp)
+- Why are hospitals so overcrowded and is there anything that can be done? (7 January 2023). The Irish Times. [irishtimes.com](https://www.irishtimes.com/health/2023/01/07/why-are-hospitals-so-overcrowded-and-is-there-anything-that-can-be-done/)
 :::
 
 **Credits.** Team LOGiT: Võ Minh Khôi (leader, full-stack), Nhâm Đức Huy (UI design, front end), Lê Ngọc Thảo (product manager, UI design, business analysis), Trần Thiên Phúc (back end). All of us tested the app. Built with Flutter and Firebase.
