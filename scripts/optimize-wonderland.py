@@ -297,6 +297,25 @@ def quarters(im):
     return fr, bs
 
 
+def clock_door():
+    """B07: closed and ajar, cut with the same box so the frame of the door stays put. The painted hand is covered with clean clock face,
+    because ClockDoor.astro draws it as a moving part."""
+    im = load("B07.png")
+    fr = []
+    for x0, (cx, cy) in ((130, (393, 370)), (847, (1060, 375))):
+        w, h = 28, 100                                                 # the area around the hand
+        box = (cx - w, cy - h, cx + w, cy + 28)
+        # above the hub: the face below the hub, turned over; around the hub: the face to its left
+        clean = Image.new("RGBA", (2 * w, h + 28))
+        clean.paste(im.crop((cx - w, cy + 24, cx + w, cy + h)).transpose(Image.FLIP_TOP_BOTTOM), (0, 0))
+        clean.paste(im.crop((cx - w - 48, cy - 26, cx + w - 48, cy + 28)), (0, h - 26))
+        m = Image.new("L", clean.size, 0)
+        m.paste(255, (4, 0, 2 * w - 4, h + 24))
+        im.paste(clean, box[:2], m.filter(ImageFilter.GaussianBlur(1.5)))
+        fr.append(im.crop((x0, 75, x0 + 530, 922)))
+    sprite(fr, "door-clock", box=(240, 384))
+
+
 def story():
     """the third batch (2026-12-22): Seed bot runs into the hollow stump and jumps down the hole"""
     k = cells(load("K03.png"))
@@ -307,6 +326,7 @@ def story():
     sprite([f.crop((0, y0, f.width, y1)) for f in fr], "bot-run", box=(300, 230))
     fr, bs = quarters(load("S12.png"))                                 # peeking, leaping, surprised, seen from above
     sprite([f.crop(x) for f, x in zip(fr, bs)], "bot-jump", box=(220, 260))
+    clock_door()
     save(fit(load("R07.png").convert("RGBA"), w=1500), "hollow", 74)    # the stump's floor seen from above
 
 
@@ -337,6 +357,6 @@ if __name__ == "__main__" and os.environ.get("WL_ONLY") == "extras":
         extras()
     report["_total_bytes"] = sum(v[v["use"]] for k, v in report.items() if k != "_total_bytes")
     json.dump(report, open("src/data/wl-manifest.json", "w"), indent=1, sort_keys=True)
-    print({k: report[k] for k in ["stump", "bot-run", "bot-jump", "hollow", "book-curl", "tree", "book-in", "book-pl", "book-pr", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
+    print({k: report[k] for k in ["door-clock", "stump", "bot-run", "bot-jump", "hollow", "book-curl", "tree", "book-in", "book-pl", "book-pr", "qb-pop-lilac", "qb-pop-peach", "rim", "arch", "bot-land", "thao-talk", "grow-2", "grow-6"]})
 else:
     main()

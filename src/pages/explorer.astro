@@ -606,9 +606,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .way { display: grid; justify-items: center; gap: .35rem; text-decoration: none; color: var(--ink); }
   .wl .way .door { width: clamp(5.2rem, min(12vw, 16svh), 8rem); filter: drop-shadow(0 8px 10px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
   .wl .way.leaf .door { width: clamp(3.8rem, 7vw, 5rem); }
-  .wl .way.clock .door { width: clamp(4rem, 7.4vw, 5.2rem); height: auto; }
-  .wl .way.clock .sec { transform-origin: 90px 92px; }
-  .wl .way.clock:hover .sec, .wl .way.clock:focus-visible .sec { transform: rotate(360deg); transition: transform 1.6s cubic-bezier(.4, 0, .3, 1); }
+  .wl .way.clock .door { width: clamp(4.2rem, 7.6vw, 5.4rem); }
   .wl .way:hover .door, .wl .way:focus-visible .door, .wl .way.opening .door { transform: translateY(-4px) scale(1.04); }
   .wl .way:hover .door img, .wl .way:focus-visible .door img, .wl .way.opening .door img { transform: translateX(-50%); }
   .wl .way .ticket { font-size: .92rem; padding: .3rem .95rem .45rem; white-space: nowrap; }

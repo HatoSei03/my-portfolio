@@ -1,23 +1,24 @@
 ---
-// A round-topped door with a clock face: the way in for readers with 60 seconds. Drawn in code as a stand-in until the owner's
-// paper-cut version (B07 in the art brief) arrives; then this becomes a WlSprite. The second hand sweeps once on hover or focus.
+import WlSprite from './WlSprite.astro';
+// The clock door (B07), the way in for readers with 60 seconds. On hover, focus or press of its link the door opens and the hand
+// goes once around the dial. The hand is its own part: in the open frame it lies on the turned door, so it is moved and narrowed with it.
 interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
-const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
-const arch = 'M14 226V88a76 76 0 0 1 152 0v138a8 8 0 0 1-8 8H22a8 8 0 0 1-8-8Z';
 ---
-<svg class:list={['clockdoor', cls]} viewBox="0 0 180 244" width="180" height="244" aria-hidden="true">
-  <path d={arch} fill="#fff6e6" stroke="#fff6e6" stroke-width="16" stroke-linejoin="round" />
-  <path d={arch} fill="#cdb391" />
-  <path d="M26 224V88a64 64 0 0 1 128 0v136Z" fill="#ffc9b5" />
-  <path d="M58 40v184M90 24v200M122 40v184" stroke="#eeb19b" stroke-width="2.5" />
-  <circle cx="90" cy="92" r="47" fill="#a58be0" />
-  <circle cx="90" cy="92" r="39" fill="#fffbf5" />
-  {ticks.map((t) => <path d={t % 90 ? 'M90 58v4' : 'M90 57v8'} transform={`rotate(${t} 90 92)`} stroke="#6b5aa6" stroke-width={t % 90 ? 2.5 : 4} stroke-linecap="round" />)}
-  <path d="M90 92 73 82" stroke="#3e3552" stroke-width="6" stroke-linecap="round" />
-  <path d="M90 92 107 73" stroke="#3e3552" stroke-width="4.5" stroke-linecap="round" />
-  <path class="sec" d="M90 100V62" stroke="#e0785a" stroke-width="2.5" stroke-linecap="round" />
-  <circle cx="90" cy="92" r="4.5" fill="#ffd76a" />
-  <circle cx="140" cy="164" r="7.5" fill="#ffd76a" stroke="#e2b23c" stroke-width="2" />
-  <path d="M36 208c0-15 10-19 12-28 7 10 6 20-1 28M48 210c2-11 10-15 17-17-1 10-7 17-17 17" fill="#a9d18e" stroke="#fff6e6" stroke-width="2.5" />
-</svg>
+<span class:list={['clockdoor', cls]} aria-hidden="true">
+  <WlSprite name="door-clock" />
+  <svg viewBox="0 0 530 847">
+    <g class="dial"><g class="hand"><path d="M0 0V-80" stroke-width="25" stroke-linecap="round" /><circle r="18" /></g></g>
+  </svg>
+</span>
+<style is:global>
+  .clockdoor { position: relative; display: block; aspect-ratio: 530 / 847; }
+  .clockdoor .spr { width: 100%; }
+  .clockdoor svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .clockdoor .hand { stroke: #a87864; fill: #a87864; }
+  .clockdoor circle { stroke: none; }
+  .clockdoor .dial { transform: translate(263px, 295px); }
+  :is(a:hover, a:focus-visible, a:active) .clockdoor .spr img { transform: translateX(-50%); }
+  :is(a:hover, a:focus-visible, a:active) .clockdoor .dial { transform: translate(213px, 300px) scale(.81, .965); }
+  :is(a:hover, a:focus-visible, a:active) .clockdoor .hand { transform: rotate(360deg); transition: transform 1.6s cubic-bezier(.4, 0, .3, 1); }
+</style>

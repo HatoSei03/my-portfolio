@@ -213,7 +213,7 @@ Flow: Seed bot đứng cạnh Thảo → bấm vào bot hoặc gốc cây → bo
 | B08 | Sách | Trang phải khi lật: trang phẳng và trang cong góc, hai hình cạnh nhau | theo hình đã vẽ | 2 |
 | B09 | Sách | Mặt sau của trang vừa lật (trang trái), đủ góc cong và các lớp giấy | theo hình đã vẽ | 1 |
 
-Trạng thái ngày 2026-12-22: đã nhận và đã dùng B05c, B08, B09, K03b, R07, S12, S13. **Còn thiếu B07** (cửa đồng hồ): trang đang dùng cửa vẽ bằng mã.
+Trạng thái ngày 2026-12-22: đã nhận và đã dùng đủ B05c, B07, B08, B09, K03b, R07, S12, S13.
 
 ## Hoạt hình theo khung
 
