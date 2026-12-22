@@ -210,6 +210,10 @@ Flow: Seed bot đứng cạnh Thảo → bấm vào bot hoặc gốc cây → bo
 | R07 | Cú rơi | Bên trong gốc cây nhìn từ trên xuống: vân gỗ và rễ bao quanh, giữa là miệng hố trong suốt đặt vừa R05. Thay nền trời ở đầu cú rơi | 1800×1200 | 1 |
 | S12 | Seed bot | Nhảy xuống hố: ló đầu nhìn xuống, nhún, bật lên, rơi xuống nhìn từ trên. Bốn khung cùng canvas, cùng điểm neo | 320×320 mỗi khung | 4 · 8 fps |
 | S13 | Seed bot | (Tuỳ chọn) Chạy nhanh ôm hạt, bước dài hơn S04, lá bạt về sau | 320×320 mỗi khung | 4 · 8 fps |
+| B08 | Sách | Trang phải khi lật: trang phẳng và trang cong góc, hai hình cạnh nhau | theo hình đã vẽ | 2 |
+| B09 | Sách | Mặt sau của trang vừa lật (trang trái), đủ góc cong và các lớp giấy | theo hình đã vẽ | 1 |
+
+Trạng thái ngày 2026-12-22: đã nhận và đã dùng B05c, B08, B09, K03b, R07, S12, S13. **Còn thiếu B07** (cửa đồng hồ): trang đang dùng cửa vẽ bằng mã.
 
 ## Hoạt hình theo khung
 

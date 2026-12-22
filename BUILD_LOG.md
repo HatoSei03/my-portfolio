@@ -277,3 +277,10 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Gate: the wooden sign is replaced by a third door with a clock face, drawn in code (ClockDoor.astro, no download) until the owner's art B07 arrives; also used for Reviewer on the mode page. At 390 px the gate no longer runs past the right edge.
 - Art brief: batch 3 (B07, K03b, R07, S12, S13).
 - Checked frame by frame in Chromium at 1280x720 and 390x844; layout at 968x578, 768, 320 and reduced motion. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.3 (batch 3 of the owner's art)
+- Book: the turning left page was cut out of B05a by colour, which lost its curved corners. It is now the owner's own drawing (B09), with its corners and page edges whole. The corner of the right page lifts first (B08), then the page turns. The endpaper is the redrawn B05c. New book-in, book-pl, book-pr and book-curl.
+- Canopy to fall: Seed bot runs with its own frames (S13), the door opens on a hole in the floor (K03b), and after the dark moment the same hole is seen from above inside the stump (R07). Seed bot peeks, leaps and drops in (S12), then the falling frames take over.
+- Reduced motion: the run, the jump and R07 are not shown; the third line of the fall is now dark, because cream on lilac was hard to read.
+- Still missing: B07, so the clock door stays drawn in code.
+- Book filmed frame by frame at 1280x720; run and jump at 1280x720, 968x578 and 390x844; layout at 768, 320 and reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
