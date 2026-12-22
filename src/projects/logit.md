@@ -146,7 +146,7 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 :::cards
 - **Design for two sides.** Patients want reassurance and simple reminders; doctors want fewer, clearer alerts. A feature that helps one side can overload the other, for example too many symptom reports.
 - **Health data needs more than a secure database.** We relied on Firebase security, but a real system would also need clear rules on consent, who sees what, and what happens if an urgent symptom is missed.
-- **Personas are not people.** Our personas were reasonable guesses, checked only by one doctor. Since then, in my research projects, I have tried to start with real people: interviews and fieldwork before design.
+- **Personas are not people.** Our personas were reasonable guesses, checked only by one doctor. It took me until Hai-Lin, in 2026, to really act on this lesson and let interviews and fieldwork shape the design.
 - **Sustainability is also social.** Fewer unnecessary trips and hospital stays save patients time and money and ease pressure on health workers. This was my first project framed around the Sustainable Development Goals.
 - **Digital is not yet easier.** Hospitals in Vietnam are moving to digital records, which is a good sign. But in this middle stage, staff often keep paper records and also upload them to the system, so going digital can add work before it saves any. An app like LOGiT only reduces the load on doctors if it fits into how hospitals really work.
 - **The real goal is healthier communities.** I kept asking how a tool like this could truly reduce the burden on doctors and hospitals, and help people understand their own health better, not just send more messages to a busy clinic.

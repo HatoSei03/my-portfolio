@@ -12,7 +12,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <p class="kick">The light path: text only</p>
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
-    <p>{profile.site.goal}</p>
+    {profile.site.summary.map((p: string) => <p>{p}</p>)}
     <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href={u('reviewer/')}>The 60-second version</a></p>
 
     <h2>Three pieces of evidence</h2>
@@ -33,16 +33,24 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
       </details>
     ))}
 
-    <h2>How I work with people</h2>
+    <h2>How I learned to work with people</h2>
+    <p>{profile.participatory_intro}</p>
     <ul>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
-    <p>Draft: {profile.participatory_todo}</p>
+
+    <h2>What I want to study next</h2>
+    <p><strong>{profile.direction.question}</strong></p>
+    {profile.direction.text.map((p: string) => <p>{p}</p>)}
+    {!profile.direction.confirmed && <p>Draft: proposed wording, to be confirmed by the author.</p>}
+
+    <h2>Skills, and where I used them</h2>
+    <ul>{profile.skills_by_evidence.map((s: any) => <li><strong>{s.group}:</strong> {s.text}</li>)}</ul>
 
     <p>Research interests: {profile.site.research_interests}</p>
     {/* HIDDEN at the owner's request (2026-12-20): "Research question", skills and values (the trunk). Delete this line and the closing marker to bring it back.
     <h2>Research question</h2>
     <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
     <p>Methods: {profile.skills.methods}.<br />Technical: {profile.skills.technical}.<br />Languages: {profile.skills.languages}.</p>
-    <p>Draft: {profile.site.statement_todo} {profile.values_todo}</p>
+    <p>Draft: {profile.values_todo}</p>
     END OF HIDDEN SECTION */}
 
     <h2>Timeline, newest first</h2>

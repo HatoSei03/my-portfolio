@@ -89,7 +89,7 @@ figures:
 
 Taijiang is a wetland on the coast of Tainan. People farm hard clams in the ponds of Qigu and oysters along the Da-Chao-Gou canal. Wintering waterbirds, including the Black-faced Spoonbill, feed in the shallow water. The area is also a target for new solar farms.
 
-Most tools for this kind of decision show nature as data: maps, numbers and scores. Nature is something to manage, not someone to listen to.
+Tools for this kind of decision often show nature as data: maps, numbers and scores. Nature becomes something to manage, not someone to listen to.
 
 In May 2026 I visited Taijiang and interviewed two local residents and a national park officer, who is also a boat captain on the Sicao waterways. Three ideas came up again and again:
 
@@ -213,7 +213,7 @@ I have no results on the hypotheses yet. The pilot has only been partly run. Wha
 - **What people notice first.** At the Birdwatching Pavilion, the three people on the field trip with me wrote down what they noticed in the first ten seconds. They noticed birds, bird movement and the open lake first. Then they noticed man-made things: railings, sandbags, supports for plants damaged by typhoons, a big red ball in the water. All three were surprised to see jellyfish in the river. I used this list to decide what Hai-Lin should point at.
 - **What "hurts" the place.** When asked what Hai-Lin would point at to show she is hurting, all three named construction: new buildings and solar panels.
 - **The interviews** gave me the three themes above: love for the place, difficulty seeing it as living nature, and a feeling of helplessness.
-- **Pilot.** One person from the lab tried the opening part, where you meet Hai-Lin, but not the decision scenarios yet. They enjoyed the VR scene and talking with the agent. This is a good sign, but it is also the novelty effect that the design needs to control.
+- **Pilot.** One person from the lab tried the opening part, where you meet Hai-Lin, but not the decision scenarios yet. They enjoyed the VR scene and talking with the agent. This is a good sign, but it may also be a novelty effect: people often enjoy VR simply because it is new. I need to keep this in mind when I read the results.
 
 :::note
 These are notes from a small number of people, not study results.
