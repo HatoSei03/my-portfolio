@@ -1,10 +1,10 @@
 # Content for the whole site. Source of truth for facts: the owner's AISS CV
-# (gradstudy/aiss/CV_LeNgocThao_AISS_2026-12-13.tex). Do not add facts that are not in the CV
+# (projects/CV_LeNgocThao_AISS_2026-12-22.tex). Do not add facts that are not in the CV
 # or confirmed by the owner. `todo:` items render as visible "Draft" notes in v0.
 
 person:
   name: Le Ngoc Thao
-  location: Ho Chi Minh City, Viet Nam
+  location: Ho Chi Minh City, Vietnam
   email: lengocthao.dev@gmail.com
   linkedin: https://www.linkedin.com/in/thao-le-ngoc-dev
   github: https://github.com/HatoSei03
@@ -12,12 +12,17 @@ person:
 site:
   # provisional: owner picks from options on 2026-12-15; defaults = recommended options
   tagline: Small interfaces, big roots.
+  # Shown to search engines and link previews. Written for the reader, not as a brief to ourselves.
   goal: >-
-    In 60 seconds, show the AISS committee that I design VR and AI with local communities
-    for sustainability, so they read my full application as a strong fit.
-  intro: I design embodied AI and VR experiences for sustainability, working with the people and places they are about to represent.
+    Portfolio of Le Ngoc Thao for the Erasmus Mundus programme AI for Sustainable Societies (AISS):
+    five projects in VR, AI and design, with their methods, results and limits.
+  intro: I study how AI and VR can bring nature's side into decisions about a place, without putting words in its mouth.
+  # "In 60 seconds" on the Reviewer and Low-carbon pages
+  summary:
+    - "I trained in computer vision, and my B.Sc. thesis became a conference paper published by Springer. It showed that my system scored better. It could not tell me whether people would find it useful. That gap led me to human–computer interaction."
+    - "Since then I have worked on giving nature a voice in decisions, instead of showing it only as data. Miva imagined that voice for a national park in Vietnam. Hai-Lin, a VR study I designed in Taiwan, is built to test it for a wetland."
+    - "I also ask what the technology itself costs. Headsets and large AI models have a footprint, so “is it worth it?” is part of the question, and this site has a text-only version."
   research_interests: Sustainable human–computer interaction (HCI); more-than-human design; human–AI interaction; embodied agents and virtual reality (VR).
-  statement_todo: Research statement to be added by the author.
   xr_note: >-
     The skyline above is an illustration of my XR direction, not a demo. Immersive tools can stand in
     for trips and physical prototypes, but headsets, rendering and the networks behind them have a footprint
@@ -39,13 +44,13 @@ highlights:
     when: May – Jun 2026
     role: "Research Intern (supervisor: Distinguished Prof. Cheng-Ta Yang)"
     summary: >-
-      A VR study that compares an agent who speaks for the Taijiang wetland with a text dashboard that holds the
-      same information. It looks at where people look, how connected to nature they feel, their empathy and their choices.
-      I wrote the proposal, built the Unity prototype and ran the fieldwork. The prototype is built and partly piloted; there are no results yet.
+      People in Taijiang told me that fast development makes their wetland hard to picture as living nature, and that they feel
+      too small to change anything. This VR study compares Hai-Lin, an agent who speaks for the wetland, with a text dashboard that
+      gives the same facts and options. I wrote the proposal, did the fieldwork and built the Unity prototype.
     points:
-      - Interviewed two local residents and a national park officer, and ran a field observation form, so the agent's scenarios start from local views. These informed the design; they did not co-design it.
-      - Built the Unity prototype (scenario flow, dialogue state machine, animation, eye tracking, choice logging) and gave both conditions the same facts, options and consequence cards, so the only difference is how they are delivered.
-      - 'Chose the measures and the sample (adapted state empathy as the main outcome, N = 36) and states the limits plainly: eye tracking is not yet accurate, and the main study needs ethics approval.'
+      - "Grounded in the place: I interviewed two residents and a national park officer, and used a field observation form, so the scenarios start from local views."
+      - "Built for a fair comparison: 36 people will try both versions, in a counterbalanced order, and Hai-Lin never recommends an option."
+      - "Where it stands: the prototype runs and the pilot has started. Eye tracking is not accurate yet, and the main study needs ethics approval, so there are no results yet."
     tags: [xr, empathy, sustain, ai]
   - id: miva
     title: "Miva: an ecological representative for planetary futures"
@@ -53,12 +58,11 @@ highlights:
     when: Sep – Dec 2025
     role: Project Lead, three-person team
     summary: >-
-      An imagined AI character that speaks for Cát Tiên National Park when people decide about it. One of four
-      finalists, and the only team from outside Australia. Miva is a speculative artefact that invites discussion;
-      it was not built or tested as a system.
+      Decisions about land often rest on detailed data about people but only estimates about wildlife, so nature's side is easily
+      left out. Miva is an imagined AI character that speaks for Cát Tiên when people make decisions about it. We were one of four finalists and the only team from outside Australia.
     points:
-      - Led a team of three; designed the character Miva by hand, with feedback from my teammates, and wrote the scenario of Miva at the decision table.
-      - 'Method: desk research and speculative design, so the concept has not been tested with users. Presented it through a poster, a video and a pitch at OzCHI in Sydney.'
+      - "I led the team, drew Miva by hand, wrote its story and co-presented the pitch in Sydney."
+      - "Miva is speculative design: it was made to start a discussion, not to be used. It left us with hard questions about power, authenticity and the cost of AI, and the next project grew from them."
     tags: [ai, sustain, empathy]
   - id: soict
     title: Text-driven 3D interior scene generation
@@ -66,17 +70,29 @@ highlights:
     when: 2024 – 2025
     role: "First and corresponding author; main contributor, working with one teammate (supervisor: Assoc. Prof. Quoc-Ngoc Ly)"
     summary: >-
-      Panorama selection, depth-regularised 3D Gaussian Splatting and inpainting optimisations,
-      evaluated on 50 English/Vietnamese prompts covering 34 room types.
+      Methods that turn text into a 3D room often repeat or break objects, and they are slow. I extended an existing pipeline that
+      turns one sentence, in English or Vietnamese, into a 3D room you can look around in. I improved how the first image is chosen, added depth guidance to the 3D step and made the slowest step 35% faster.
     points:
-      - "Better panorama choice (CLIP 55.69 to 60.03; discontinuity 111.48 to 45.24) and a closer 3D fit to the input views (PSNR +1.01 dB, SSIM +0.019; LPIPS slightly worse). The inpainting step is 35% faster (122 to 80 s), which offsets the extra time of Best-of-N."
-      - "No users took part. The project showed me the limits of judging a system only by machine scores, which led me to human-centred studies such as Hai-Lin."
+      - "Tested on 50 prompts for 34 room types: a closer match to the text (CLIP 55.69 to 60.03) and a closer 3D fit to the input views (PSNR +1.01 dB). One perceptual score, LPIPS, became slightly worse, and the paper reports it."
+      - "What it taught me: a better score is not the same as a better experience. No users took part, which is why Hai-Lin is designed to measure how people respond."
     tags: [ai]
 
+# How the way of working changed from project to project, oldest first
+participatory_intro: "I am still learning participatory design. Each project showed me something I had missed."
 participatory:
-  - "Taijiang (NCKU): three formative interviews (two residents and a park officer who is also a boat captain) and a field observation form shaped the agent. They informed the design but did not co-design it. Next step: bring the consequence cards and scores back to them for review."
-  - "Miva (OzCHI 2025): a speculative design project built on desk research and collaborative work within the team. No community took part in shaping it: we designed for Cát Tiên without involving its people, which is one reason I began the next project with fieldwork in Taijiang."
-participatory_todo: A concrete co-design account (participants, what they changed) will be added by the author.
+  - "LOGiT (2024): we designed for patients we had imagined. One doctor confirmed that the problem was real, but no patient saw the app."
+  - "JUJU (2024): we used our own app as visitors in Jeju. It was useful, but a team cannot be its own only test group."
+  - "Miva (2025): we gave a voice to Cát Tiên without talking to the people who live there."
+  - "Hai-Lin (2026): I went to Taijiang first and interviewed two residents and a park officer. They informed the design, but they did not co-design it."
+  - "Next: take the scenarios and scores back to Taijiang, so that local people can check them and change them."
+
+# Research direction. The idea was confirmed by the author on 2026-12-22; this wording was rewritten the same day at the author's request.
+direction:
+  confirmed: true
+  text:
+    - "In Taijiang, people told me how much they love their wetland, and that they feel too small to change anything. I want to develop AI for people like them: AI that helps a community be heard when its wetland or forest is being decided on, and does not speak over it."
+    - "My first step is small and practical. I wrote Hai-Lin's rules alone: no recommendation, no praise, no blame. I want to take them back to Taijiang, rewrite them with residents and park staff, and then test whether people trust the new Hai-Lin more and weigh their choices more carefully. The AI should also be light enough to be worth its own footprint."
+    - "I can already build a prototype and plan an experiment. I still need to learn how to design with a community, and how to read the environmental data behind its story. AISS teaches both, side by side with AI. My projects have brought me to this door, and AISS is the key I am missing."
 
 publications:
   - authors: Ngoc-Thao Le, Cat-Thanh Hoang-Le, and Quoc-Ngoc Ly
@@ -85,11 +101,17 @@ publications:
     doi: 10.1007/978-981-92-2597-2_8
     note: First and corresponding author.
 
-# Explorer trunk
+# The author's own research questions. Keep the wording (owner, 2026-12-22). Shown on Reviewer and Low-carbon.
 questions:
   - If the ecosystem took part in a decision as a voice, instead of appearing as data on a screen, would people look at it, relate to it and decide differently?
   - Compared with a text dashboard that holds the same information, does an embodied VR agent change where people look, how connected they feel to nature, how much empathy they feel, and (exploratory) what they choose?
 values_todo: Values to be added by the author.
+# Skills shown with the project that proves them (Reviewer and Low-carbon pages)
+skills_by_evidence:
+  - { group: Research, text: "experimental design, interviews and field observation (Hai-Lin); quantitative evaluation (3DGS); speculative design (Miva)" }
+  - { group: Building, text: "VR prototyping in Unity (Hai-Lin); generative AI and 3D reconstruction (3DGS); prompt and retrieval design (JUJU)" }
+  - { group: Design, text: "character and story design (Miva, Hai-Lin); personas (LOGiT); app interfaces (JUJU, LOGiT)" }
+  - { group: Languages, text: "Vietnamese (native); English (IELTS Academic 6.5)" }
 skills:
   methods: experimental design, interviews, field observation, questionnaires, speculative design, quantitative evaluation
   technical: Python, C#, C++, Dart/Flutter, PyTorch, OpenCV, Unity, Figma, Firebase, Git
@@ -99,16 +121,16 @@ skills:
 # below with '  # '; remove that prefix to show one again. `weather` only where the owner confirms a real challenge (none yet).
 roots:
   - { id: ncku, when: "May – Jun 2026", title: "Hai-Lin: a VR agent that speaks for a wetland", org: "TEEP research internship, NCKU Visual Cognition and Modeling Lab", kind: project, text: "A VR study that compares an agent speaking for a Taiwanese wetland with a text dashboard. Prototype built, partly piloted, no results yet." }
-  # - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Viet Nam." }
+  # - { id: apcc, when: "2025 – 2026", title: Peace Ambassador, org: "Asian-Pacific Children's Convention, Fukuoka, Japan", kind: experience, text: "Led a delegation of six Junior Ambassadors representing Vietnam." }
   - { id: miva, when: "Sep – Dec 2025", title: "Project Lead, Miva", org: "OzCHI 2025 Student Design Challenge (finalist)", kind: project, text: "An imagined AI character that speaks for Cát Tiên National Park; speculative design based on desk research; poster, video and pitch." }
   - { id: soict, when: "2024 – 2025", title: "B.Sc. thesis and SOICT 2025 paper", org: "HCMUS and Springer", kind: paper, text: "Text-driven 3D interior scene generation: panorama selection, depth-guided 3D Gaussian Splatting, and an inpainting step that is 35% faster. Machine scores only; no users took part." }
   # - { id: asean, when: "2024 – 2025", title: VNU-HCM Delegate, org: "ASEAN Future Innovators Challenge (Malaysia); ASEAN Youth Cultural Forum (Brunei)", kind: experience, text: "Led a team from four ASEAN countries proposing a platform linking student initiatives with funders." }
-  - { id: juju, when: "2024", title: "JUJU: an AI travel companion for Jeju", org: "Global AI Week AI Hackathon 2024, finalist (top 15), the only team from Vietnam", kind: award, text: "Team leader (four members in the qualifying rounds, three in the final); designed the prompts and the retrieval system for the itinerary planner and chatbot, and the interface, of a Flutter/Firebase travel app for Jeju. Not tested with other travellers." }
-  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens of a two-sided app (symptom diary, medication reminders, patient–doctor messaging) aimed at reducing avoidable visits to overcrowded hospitals." }
+  - { id: juju, when: "2024", title: "JUJU: an AI travel companion for Jeju", org: "Global AI Week AI Hackathon 2024, finalist (top 15), the only team from Vietnam", kind: award, text: "Team leader (four members in the qualifying rounds, three in the final); designed the prompts, the retrieval system and the interface of an app for independent travellers who face Korean-only signs, too many choices and little local culture. Not tested with other travellers." }
+  - { id: logit, when: "2024", title: "LOGiT: follow-up care at home", org: "GDSC Hackathon Vietnam 2024, Top 4 in the Southern region", kind: award, text: "Upper-level hospitals are overloaded, partly because patients who worry about a symptom often bypass local clinics. Discharged patients log symptoms at home, and their doctor is alerted when one is unusual. Product manager in a four-person team; researched the problem, wrote the personas and designed the main screens." }
   # - { id: film, when: "2024", title: Science Film Festival Ambassador, org: "Goethe-Institut, HCMUS", kind: experience, text: "Hosted screenings and recycling role-play for 100+ attendees on net-zero and the circular economy." }
   # - { id: scholar, when: "2022 – 2026", title: Scholarships and training, org: "TEEP (2026); JST Sakura Science (2024); KMS Back2School (2024); Bosch Activator (2023); Female Developer Innovation Tournament, Champion (2022)", kind: award, text: "" }
   # - { id: stour, when: "2023", title: "S:Tour: heritage and artisan tourism", org: "WebDev Adventure, First Prize", kind: award, text: "Led a five-person team; designed the UI and built itinerary and coupon features promoting local heritage and artisans." }
-  # - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Led a five-person team linking text-generated room images to IKEA product retrieval." }
+  # - { id: interior, when: "2023", title: Smart Interior Consultant, org: "VietnamDatathon, First Prize", kind: award, text: "Team leader and business analyst of a five-person team; fine-tuned the furniture recognition model for a web app that turns a room description into an image and a list of matching furniture." }
   # - { id: sab, when: "2021 – 2024", title: "Vice President, Student Activities Board", org: HCMUS, kind: experience, text: "Co-planned activities for about 70 members; founded the event-host department." }
 
 # Mycelium graph ("The mushroom network"). Hidden on the pages for now (see explorer.astro and low-carbon.astro); the data stays here. Positions are in a 800x520 viewBox. kind: person | project | paper | community | me
@@ -176,8 +198,8 @@ wonderland:
     - "What should a good interface leave behind?"
   fall:
     - "Down the little door we go."
-    - "Every project began as a question."
-    - "It gets dark down here. The roots glow."
+    - "Some questions grew into projects."
+    - "Every project left me with a better question."
   # one question per door, by project slug
   doors:
     hailin: "What if a wetland could speak for itself?"

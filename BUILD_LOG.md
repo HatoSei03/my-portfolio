@@ -246,3 +246,26 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Hall: the arch (darkened to the night palette, faded at both ends) carries the fall's walls into the hall's roof.
 - Garden: each planted question grows in the colour of its seed, during the planting and in the bed afterwards.
 - Checked in Chromium at 968x578, 1280, 768, 390, 320 and reduced motion: no horizontal overflow, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.2 (content review as an AISS committee)
+**Why.** Owner's request: read the whole site as the AISS professors and improve the content, more academic and professional but still in the owner's voice.
+- Overclaims removed from the first lines: "I design VR and AI with local communities" and "working with the people and places" contradicted the project pages, which say that people informed the design and did not co-design it.
+- `site.goal` was an internal brief ("so they read my full application as a strong fit") shown to the committee. It is now a neutral description for search engines and link previews. Reviewer opens with "In 60 seconds" (`site.summary`).
+- Highlights: what was done first, the limit once, no repeated disclaimers. "The only difference is how they are delivered" is gone, because the agent also uses gaze, the participant's name and feelings.
+- "How I work with people" is now a short line of what each project missed, from LOGiT to Hai-Lin. The "co-design account will be added" draft note is gone: there was no co-design to report.
+- New on Reviewer and Low-carbon: "What I want to study next" (`direction`; shows a Draft note until `confirmed: true`) and "Skills, and where I used them" (`skills_by_evidence`).
+- Explorer: new words for one bubble, two fall lines, four doors and the hall line.
+- Project pages: LOGiT no longer says every later project started with fieldwork (Miva did not); Hai-Lin treats the pilot reaction as a possible novelty effect; Miva cites the WHO fact sheet and two papers already listed on the OzCHI poster; one JUJU sentence toned down.
+- Design notes: a plain warning that all numbers and several decisions describe the Explorer before the redesign. They still need to be measured again.
+**Cost.** Text only, not re-measured.
+
+## 2026-12-22 · v0.6.3 (new CV, "What I want to study next")
+- `direction` confirmed by the owner and rewritten at the owner's request: it starts from what people in Taijiang said, names one practical first study, and says what AISS would add. The Draft note is gone.
+- `public/cv/CV_LeNgocThao_AISS.pdf` replaced with the version of 2026-12-22 (two pages, AISS rule). It now agrees with the site on Miva (no user research), LOGiT (product manager, Top 4), JUJU (no claim to the photo translation) and the 35% (one step only). Each project opens with the question it started from.
+
+## 2026-12-22 · v0.6.4 (the owner's own questions are back)
+- Owner's request: keep the original research questions, which are more academic. The two research questions in `questions` now have their own section on Reviewer and Low-carbon, word for word. The four door questions and the third bubble are back to the earlier wording. The proposed question in `direction` and two rhetorical questions in the highlights are removed.
+- CV: Hai-Lin is dated May to June 2026 with no claim of remote work; each project opens with the original question; Vietnam Datathon describes the final app, not the early proposal. The owner's role, confirmed by the owner: team leader, business analyst, model fine-tuning.
+- CV, second pass: every project now runs from problem to solution to outcome in fewer words. The research questions stay on Hai-Lin and Miva; the door questions are no longer in the CV.
+- CV and site now use the same project titles, the same problem statements and the same spelling (Vietnam). The LOGiT page explains why patients bypass local clinics; worry as a reason is marked as the team's own reading.
+- Source dates checked against project dates (owner's request). LOGiT: the 2026 article was replaced by a 2019 study, and the VietnamPlus date corrected to 2022. JUJU: the Accenture report was removed, because it came out two days before the final. Miva: dates added to two articles.

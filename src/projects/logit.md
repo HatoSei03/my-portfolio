@@ -1,14 +1,15 @@
 ---
 # One file per project. The Explorer drawer, the page /projects/<slug>/ and the Low-carbon text all render this file.
 # Facts here come from the owner's project draft (LOGiT_project_draft.md v3, 2026-12-17), Part 2, the team's pitch deck and demo video,
-# and the GDSC-HCMUS post of 3 March 2024 (result). Nothing is added by the site.
+# and the GDSC-HCMUS post of 3 March 2024 (result). Hoa et al. (2019) was added on 2026-12-22 as background; every source predates the project (January 2024). Nothing is added by the site.
 id: logit
 slug: logit
 kicker: "GDSC Hackathon Vietnam 2024 · Top 4, Southern region"
 title: LOGiT
 subtitle: A health diary that connects patients and doctors after discharge
 lede: >-
-  At GDSC Hackathon Vietnam 2024, our team of four built a mobile app that helps discharged patients log symptoms
+  Upper-level hospitals in Vietnam are overloaded, partly because patients who worry about a symptom often bypass local
+  clinics and go straight to them. At GDSC Hackathon Vietnam 2024, our team of four built a mobile app that helps discharged patients log symptoms
   and take their medicine on time, and alerts their doctor when something looks wrong. I researched the problem,
   wrote the personas and designed the main screens. We finished in the Top 4 of the Southern region.
 tags: [sustain]
@@ -73,14 +74,18 @@ figures:
 
 ## The problem
 
-Big hospitals in Vietnam are often overcrowded. News reports describe patients leaving home at 3 or 4 am to queue for a check-up. After people leave hospital, the follow-up is hard:
+Upper-level hospitals in Vietnam are overloaded. In 2023, news reports described patients leaving home at 3 or 4 am to queue for a check-up. The queue is only the visible part of the problem. Many patients bypass local clinics and travel to these hospitals, even when they could be treated closer to home. According to a 2015 Ministry of Health review, this was true for 54 to 65% of patients at central hospitals (cited in Hoa et al., 2019).
+
+Why do they go so far? Hoa et al. explain that patients expect better care at large hospitals, and suggest that some are unsure how severe their condition is. Our team saw the same worry: when patients cannot judge a symptom, they want a big hospital to check it. This was our reading of the problem, and we did not measure it.
+
+We chose one part of this problem: what happens after patients leave hospital. We saw four difficulties:
 
 - They forget the details of their symptoms by the time they see the doctor again.
 - They forget their medicine or take the wrong dose.
 - Some travel long distances just to ask whether a symptom is serious.
 - Doctors are overloaded and find it hard to see which patients need help first.
 
-Some hospital stays and visits could be avoided if patients and doctors could stay in touch between appointments.
+This led to our idea: if patients and doctors can stay in touch between appointments, the doctor can judge whether a symptom needs a visit, and some trips to a crowded hospital can be avoided.
 
 ## The Sustainable Development Goals
 
@@ -146,7 +151,7 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 :::cards
 - **Design for two sides.** Patients want reassurance and simple reminders; doctors want fewer, clearer alerts. A feature that helps one side can overload the other, for example too many symptom reports.
 - **Health data needs more than a secure database.** We relied on Firebase security, but a real system would also need clear rules on consent, who sees what, and what happens if an urgent symptom is missed.
-- **Personas are not people.** Our personas were reasonable guesses, checked only by one doctor. Since then, in my research projects, I have tried to start with real people: interviews and fieldwork before design.
+- **Personas are not people.** Our personas were reasonable guesses, checked only by one doctor. It took me until Hai-Lin, in 2026, to really act on this lesson and let interviews and fieldwork shape the design.
 - **Sustainability is also social.** Fewer unnecessary trips and hospital stays save patients time and money and ease pressure on health workers. This was my first project framed around the Sustainable Development Goals.
 - **Digital is not yet easier.** Hospitals in Vietnam are moving to digital records, which is a good sign. But in this middle stage, staff often keep paper records and also upload them to the system, so going digital can add work before it saves any. An app like LOGiT only reduces the load on doctors if it fits into how hospitals really work.
 - **The real goal is healthier communities.** I kept asking how a tool like this could truly reduce the burden on doctors and hospitals, and help people understand their own health better, not just send more messages to a busy clinic.
@@ -156,9 +161,10 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 ## Credits and sources
 
 :::refs
-- Hospitals in HCM City face overcrowding (2023). Viet Nam News. [vietnamnews.vn](https://vietnamnews.vn/society/1485257/hospitals-in-hcm-city-face-overcrowding.html)
-- Bệnh viện Việt Đức quá tải, bệnh nhân tới khám tăng kỷ lục (2023). VietnamPlus. [vietnamplus.vn](https://www.vietnamplus.vn/benh-vien-viet-duc-qua-tai-benh-nhan-toi-kham-tang-ky-luc-post807564.vnp)
-- Why are hospitals so overcrowded and is there anything that can be done about it? The Irish Times. [irishtimes.com](https://www.irishtimes.com/health/2023/01/07/why-are-hospitals-so-overcrowded-and-is-there-anything-that-can-be-done/)
+- Hoa, N. T., Tam, N. M., Derese, A., Markuns, J. F., & Peersman, W. (2019). Patient experiences of primary care quality amongst different types of health care facilities in central Vietnam. *BMC Health Services Research, 19*, 275. [doi:10.1186/s12913-019-4089-y](https://doi.org/10.1186/s12913-019-4089-y). Added when I wrote this page; it was not in our 2024 proposal.
+- Hospitals in HCM City face overcrowding (20 February 2023). Viet Nam News. [vietnamnews.vn](https://vietnamnews.vn/society/1485257/hospitals-in-hcm-city-face-overcrowding.html)
+- Bệnh viện Việt Đức quá tải, bệnh nhân tới khám tăng kỷ lục (25 July 2022). VietnamPlus. [vietnamplus.vn](https://www.vietnamplus.vn/benh-vien-viet-duc-qua-tai-benh-nhan-toi-kham-tang-ky-luc-post807564.vnp)
+- Why are hospitals so overcrowded and is there anything that can be done? (7 January 2023). The Irish Times. [irishtimes.com](https://www.irishtimes.com/health/2023/01/07/why-are-hospitals-so-overcrowded-and-is-there-anything-that-can-be-done/)
 :::
 
 **Credits.** Team LOGiT: Võ Minh Khôi (leader, full-stack), Nhâm Đức Huy (UI design, front end), Lê Ngọc Thảo (product manager, UI design, business analysis), Trần Thiên Phúc (back end). All of us tested the app. Built with Flutter and Firebase.

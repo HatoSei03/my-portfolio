@@ -19,7 +19,7 @@ const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf 
           <WlSprite name="bot-faces" class="bot" f={0} eager label="Seed bot, a little seed with lilac leaves" />
         </div>
         <div class="words">
-          <p class="kick enter" style="--i:0">The 60-second version</p>
+          <p class="kick enter" style="--i:0">For the reader in a hurry</p>
           <h1 class="enter" style="--i:1">{profile.person.name}</h1>
           <p class="tagline enter" style="--i:2">{profile.site.tagline}</p>
           <p class="enter" style="--i:3">{profile.site.intro}</p>
@@ -34,9 +34,14 @@ const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf 
 
     <div class="wrap page">
       <section class="note rv" aria-labelledby="goal">
-        <h2 id="goal">Why this page</h2>
-        <p>{profile.site.goal}</p>
+        <h2 id="goal">In 60 seconds</h2>
+        {profile.site.summary.map((p: string) => <p>{p}</p>)}
         <p class="edu">B.Sc. in Information Technology (Computer Vision), HCMUS, 2025. GPA 8.36/10 (3.64/4.0); thesis 9.8/10. Research interests: {profile.site.research_interests}</p>
+      </section>
+
+      <section class="note rv" aria-labelledby="rq">
+        <h2 id="rq">My research questions</h2>
+        <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
       </section>
 
       <section aria-labelledby="three">
@@ -45,9 +50,20 @@ const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf 
       </section>
 
       <section class="note rv" aria-labelledby="how">
-        <h2 id="how">How I work with people</h2>
+        <h2 id="how">How I learned to work with people</h2>
+        <p>{profile.participatory_intro}</p>
         <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
-        <p><span class="draft">Draft: {profile.participatory_todo}</span></p>
+      </section>
+
+      <section class="note rv" aria-labelledby="dir">
+        <h2 id="dir">What I want to study next</h2>
+        {profile.direction.text.map((p: string) => <p>{p}</p>)}
+        {!profile.direction.confirmed && <p><span class="draft">Draft: proposed wording, to be confirmed by the author</span></p>}
+      </section>
+
+      <section class="note rv" aria-labelledby="skills">
+        <h2 id="skills">Skills, and where I used them</h2>
+        <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.skills_by_evidence.map((s: any) => <li><strong>{s.group}:</strong> {s.text}</li>)}</ul>
       </section>
 
       <section class="note rv" aria-labelledby="pub">

@@ -145,7 +145,7 @@ This was a speculative design project. Its aim was to give people something conc
 
 ### Desk research
 
-We read about biodiversity loss, the global trend of giving legal rights to nature (for example, rivers and forests recognised as legal persons), AI for ecological monitoring such as acoustic wildlife monitoring, and more-than-human design in HCI. At the time, the sources cited on our poster reported that around one million species face extinction and that species are disappearing 10 to 100 times faster than normal because of human activities.
+We read about biodiversity loss, the global trend of giving legal rights to nature (for example, rivers and forests recognised as legal persons), AI for ecological monitoring such as acoustic wildlife monitoring, and more-than-human design in HCI. Our starting point was a World Health Organization fact sheet (2025), which reports that about one million species are at risk of extinction and that extinctions are 10 to 100 times higher than the natural baseline.
 
 ### Working as a team
 
@@ -230,8 +230,11 @@ We presented our poster at the demo session, pitched Miva to the judges and answ
 ## Credits and sources
 
 :::refs
-- Báo Lâm Đồng. Thay thế vườn điều già cỗi ở Cát Tiên. [baolamdong.vn](https://baolamdong.vn/thay-the-vuon-dieu-gia-coi-o-cat-tien-280795.html)
-- Thiên nhiên Môi trường. Hiệu quả từ mô hình trồng xen canh dưới tán điều. [thiennhienmoitruong.vn](https://thiennhienmoitruong.vn/hieu-qua-tu-mo-hinh-trong-xen-canh-duoi-tan-dieu.html)
+- Giaccardi, E., Redström, J., & Nicenboim, I. (2025). The making(s) of more-than-human design: Introduction to the special issue on more-than-human design and HCI. *Human–Computer Interaction, 40*(1–4), 1–16. [doi:10.1080/07370024.2024.2353357](https://doi.org/10.1080/07370024.2024.2353357)
+- Sharma, S., Sato, K., & Gautam, B. P. (2023). A methodological literature review of acoustic wildlife monitoring using artificial intelligence tools and techniques. *Sustainability, 15*(9), 7128. [doi:10.3390/su15097128](https://doi.org/10.3390/su15097128)
+- World Health Organization (18 February 2025). Biodiversity. [who.int](https://www.who.int/news-room/fact-sheets/detail/biodiversity)
+- Báo Lâm Đồng (29 March 2021). Thay thế vườn điều già cỗi ở Cát Tiên. [baolamdong.vn](https://baolamdong.vn/thay-the-vuon-dieu-gia-coi-o-cat-tien-280795.html)
+- Thiên nhiên Môi trường (14 September 2024). Hiệu quả từ mô hình trồng xen canh dưới tán điều. [thiennhienmoitruong.vn](https://thiennhienmoitruong.vn/hieu-qua-tu-mo-hinh-trong-xen-canh-duoi-tan-dieu.html)
 - Báo Vĩnh Long (2023). Lão nông hơn 15 năm với ước nguyện bảo tồn đàn vạc. [baovinhlong.com.vn](https://baovinhlong.com.vn/phong-su-ky-su/202305/lao-nong-hon-15-nam-voi-uoc-nguyen-bao-ton-dan-vac-3167257/)
 :::
 

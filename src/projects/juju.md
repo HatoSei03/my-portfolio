@@ -8,7 +8,8 @@ kicker: "Global AI Week AI Hackathon 2024 · Finalist (top 15)"
 title: JUJU
 subtitle: An AI travel companion for independent travellers in Jeju
 lede: >-
-  At the Global AI Week AI Hackathon 2024 in Jeju, our team built a mobile app for independent travellers. An AI plans
+  Independent travellers in Jeju face Korean-only signs and too many choices, and see little local culture beyond the
+  famous sights. At the Global AI Week AI Hackathon 2024, our team built a mobile app for them. An AI plans
   a trip that you can then edit, the app translates Korean menus and signs from a photo, and a culture quiz unlocks
   vouchers at local shops. We were one of the 15 finalist teams and the only team from Vietnam. I led the team and
   designed the AI prompts, the retrieval system and the interface.
@@ -109,7 +110,7 @@ More and more travellers plan their own trips instead of joining tours. On Jeju 
 - A language barrier: menus, signs and many local services are in Korean only.
 - Little contact with local culture beyond the famous sights.
 
-Published surveys support these concerns. In McKinsey's 2024 survey of 5,061 travellers in five countries, only 17% had used a travel agent in the past year, and the reason given most often for not using one was wanting full control of the itinerary. An Accenture survey of 8,000 travellers (2024) found that 68% used up to 10 websites when planning a trip.
+A published survey fits this picture. In spring 2024, a few months before the hackathon, McKinsey surveyed 5,061 travellers in five countries. Only 17% had used a travel agent in the past year, and the reason given most often for not using one was wanting full control of the itinerary.
 
 ## My role
 
@@ -175,7 +176,7 @@ The final hackathon and demo day took place in Jeju, South Korea, on 27 – 29 S
 - **AI should suggest, people should decide.** Travellers who plan their own trips want control over them. So the AI makes a first plan, and the user can change every part of it.
 - **A travel AI can be confidently wrong.** We grounded the chatbot in our own Jeju dataset to reduce this, but we did not measure how much it helped. A real product would need checks before it sends someone to a closed restaurant.
 - **"Sustainable tourism" needs a clearer meaning.** Our vouchers send visitors to local shops, which is meant to support the local economy. But Jeju already struggles with too many tourists: in 2024 the island discussed an eco-tourism tax because of pollution and sewage from more than 10 million visitors a year. An app that makes travel easier could add to that pressure. Today I would design JUJU to spread visitors across quieter places and seasons, and I would measure whether it does.
-- **Language access is a design issue.** For a visitor who cannot read Korean, a menu or a bus sign is a real barrier. Removing it with a photo is a small feature, but it changes who can travel on their own.
+- **Language access is a design issue.** For a visitor who cannot read Korean, a menu or a bus sign is a real barrier. Translating it from a photo is a small feature, but it can make travelling alone less stressful.
 - **Using what you built.** In Jeju we became our own users and planned our trips with JUJU. It showed us quickly where a plan felt rushed or a route made no sense. It also showed me why a team cannot be its own only test group.
 - **Learning from the room.** We were the only Vietnamese team among the final 15. Watching the international teams pitch taught me a lot about how to present an idea and which new tools other teams were using.
 :::
@@ -183,8 +184,7 @@ The final hackathon and demo day took place in Jeju, South Korea, on 27 – 29 S
 ## Credits and sources
 
 :::refs
-- McKinsey & Company (29 May 2024). The way we travel now. [mckinsey.com](https://www.mckinsey.com/industries/travel/our-insights/the-way-we-travel-now/)
-- Accenture (25 September 2024). Travel industry: the new trip. [accenture.com](https://www.accenture.com/en/insights/travel/travel-industry-new-trip)
+- McKinsey & Company (29 May 2024). The way we travel now. [mckinsey.com](https://www.mckinsey.com/industries/travel/our-insights/the-way-we-travel-now/). Added when I wrote this page; it was not in our pitch.
 - The Korea Times (15 March 2024). Jeju Island considers introducing eco-tourism tax. [koreatimes.co.kr](https://www.koreatimes.co.kr/southkorea/society/20240315/jeju-island-considers-introducing-eco-tourism-tax)
 :::
 
