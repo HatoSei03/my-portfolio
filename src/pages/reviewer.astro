@@ -39,6 +39,11 @@ const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf 
         <p class="edu">B.Sc. in Information Technology (Computer Vision), HCMUS, 2025. GPA 8.36/10 (3.64/4.0); thesis 9.8/10. Research interests: {profile.site.research_interests}</p>
       </section>
 
+      <section class="note rv" aria-labelledby="rq">
+        <h2 id="rq">My research questions</h2>
+        <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
+      </section>
+
       <section aria-labelledby="three">
         <h2 id="three" class="rv">Three pieces of evidence</h2>
         <Highlights />
@@ -52,7 +57,6 @@ const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf 
 
       <section class="note rv" aria-labelledby="dir">
         <h2 id="dir">What I want to study next</h2>
-        <p><strong>{profile.direction.question}</strong></p>
         {profile.direction.text.map((p: string) => <p>{p}</p>)}
         {!profile.direction.confirmed && <p><span class="draft">Draft: proposed wording, to be confirmed by the author</span></p>}
       </section>

@@ -20,7 +20,7 @@ site:
   # "In 60 seconds" on the Reviewer and Low-carbon pages
   summary:
     - "I trained in computer vision, and my B.Sc. thesis became a conference paper published by Springer. It showed that my system scored better. It could not tell me whether people would find it useful. That gap led me to human–computer interaction."
-    - "Since then I have followed one question: what changes when an ecosystem takes part in a decision as a voice, and not only as data? Miva imagined that voice for a national park in Vietnam. Hai-Lin, a VR study I designed in Taiwan, is built to test it for a wetland."
+    - "Since then I have worked on giving nature a voice in decisions, instead of showing it only as data. Miva imagined that voice for a national park in Vietnam. Hai-Lin, a VR study I designed in Taiwan, is built to test it for a wetland."
     - "I also ask what the technology itself costs. Headsets and large AI models have a footprint, so “is it worth it?” is part of the question, and this site has a text-only version."
   research_interests: Sustainable human–computer interaction (HCI); more-than-human design; human–AI interaction; embodied agents and virtual reality (VR).
   xr_note: >-
@@ -44,7 +44,7 @@ highlights:
     when: May – Jun 2026
     role: "Research Intern (supervisor: Distinguished Prof. Cheng-Ta Yang)"
     summary: >-
-      Does it matter who tells you about a wetland? This VR study compares Hai-Lin, an agent who speaks for Taijiang,
+      This VR study compares Hai-Lin, an agent who speaks for Taijiang,
       with a text dashboard that gives the same facts and options. I wrote the proposal, did the fieldwork and built the Unity prototype.
     points:
       - "Grounded in the place: I interviewed two residents and a national park officer, and used a field observation form, so the scenarios start from local views."
@@ -57,7 +57,7 @@ highlights:
     when: Sep – Dec 2025
     role: Project Lead, three-person team
     summary: >-
-      What if a national park had a seat at the table? Miva is an imagined AI character that speaks for Cát Tiên
+      Miva is an imagined AI character that speaks for Cát Tiên
       when people make decisions about it. We were one of four finalists and the only team from outside Australia.
     points:
       - "I led the team, drew Miva by hand, wrote its story and co-presented the pitch in Sydney."
@@ -88,7 +88,6 @@ participatory:
 # Research direction. The idea was confirmed by the author on 2026-12-22; this wording was rewritten the same day at the author's request.
 direction:
   confirmed: true
-  question: "Who decides what an agent for nature is allowed to say?"
   text:
     - "In Taijiang, people told me how much they love their wetland, and that they feel too small to change anything. I want to develop AI for people like them: AI that helps a community be heard when its wetland or forest is being decided on, and does not speak over it."
     - "My first step is small and practical. I wrote Hai-Lin's rules alone: no recommendation, no praise, no blame. I want to take them back to Taijiang, rewrite them with residents and park staff, and then test whether people trust the new Hai-Lin more and weigh their choices more carefully. The AI should also be light enough to be worth its own footprint."
@@ -101,7 +100,7 @@ publications:
     doi: 10.1007/978-981-92-2597-2_8
     note: First and corresponding author.
 
-# Explorer trunk
+# The author's own research questions. Keep the wording (owner, 2026-12-22). Shown on Reviewer and Low-carbon.
 questions:
   - If the ecosystem took part in a decision as a voice, instead of appearing as data on a screen, would people look at it, relate to it and decide differently?
   - Compared with a text dashboard that holds the same information, does an embodied VR agent change where people look, how connected they feel to nature, how much empathy they feel, and (exploratory) what they choose?
@@ -195,18 +194,18 @@ wonderland:
   canopy:
     - "Why do we design for nature without asking nature?"
     - "Who speaks for a place that cannot speak?"
-    - "And who checks what they say?"
+    - "What should a good interface leave behind?"
   fall:
     - "Down the little door we go."
     - "Some questions grew into projects."
     - "Every project left me with a better question."
   # one question per door, by project slug
   doors:
-    hailin: "Would you decide differently if a wetland could talk to you?"
-    miva: "What if a forest had a seat at the table?"
+    hailin: "What if a wetland could speak for itself?"
+    miva: "What if an ecosystem had a representative?"
     3dgs: "Can a sentence become a room?"
-    juju: "Can a travel app lead visitors to local people, not only to famous sights?"
-    logit: "Who looks after patients once they go home?"
+    juju: "Can a travel app lead visitors to local hands, not only famous sights?"
+    logit: "What happens to patients after they leave hospital?"
   bot:
     gate: "Psst. Bring a question."
     canopy: "Pop a bubble, then follow me through the little door."

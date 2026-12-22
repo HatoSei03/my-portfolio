@@ -262,3 +262,7 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 ## 2026-12-22 · v0.6.3 (new CV, "What I want to study next")
 - `direction` confirmed by the owner and rewritten at the owner's request: it starts from what people in Taijiang said, names one practical first study, and says what AISS would add. The Draft note is gone.
 - `public/cv/CV_LeNgocThao_AISS.pdf` replaced with the version of 2026-12-22 (two pages, AISS rule). It now agrees with the site on Miva (no user research), LOGiT (product manager, Top 4), JUJU (no claim to the photo translation) and the 35% (one step only). Each project opens with the question it started from.
+
+## 2026-12-22 · v0.6.4 (the owner's own questions are back)
+- Owner's request: keep the original research questions, which are more academic. The two research questions in `questions` now have their own section on Reviewer and Low-carbon, word for word. The four door questions and the third bubble are back to the earlier wording. The proposed question in `direction` and two rhetorical questions in the highlights are removed.
+- CV: Hai-Lin is dated May to June 2026 with no claim of remote work; each project opens with the original question; Vietnam Datathon describes the final app, not the early proposal.

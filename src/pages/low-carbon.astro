@@ -15,6 +15,9 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     {profile.site.summary.map((p: string) => <p>{p}</p>)}
     <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href={u('reviewer/')}>The 60-second version</a></p>
 
+    <h2>My research questions</h2>
+    <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
+
     <h2>Three pieces of evidence</h2>
     {profile.highlights.map((h: any) => (
       <article>
@@ -38,7 +41,6 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <ul>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
 
     <h2>What I want to study next</h2>
-    <p><strong>{profile.direction.question}</strong></p>
     {profile.direction.text.map((p: string) => <p>{p}</p>)}
     {!profile.direction.confirmed && <p>Draft: proposed wording, to be confirmed by the author.</p>}
 
@@ -46,9 +48,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <ul>{profile.skills_by_evidence.map((s: any) => <li><strong>{s.group}:</strong> {s.text}</li>)}</ul>
 
     <p>Research interests: {profile.site.research_interests}</p>
-    {/* HIDDEN at the owner's request (2026-12-20): "Research question", skills and values (the trunk). Delete this line and the closing marker to bring it back.
-    <h2>Research question</h2>
-    <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
+    {/* HIDDEN at the owner's request (2026-12-20): skills and values (the trunk). Delete this line and the closing marker to bring it back.
     <p>Methods: {profile.skills.methods}.<br />Technical: {profile.skills.technical}.<br />Languages: {profile.skills.languages}.</p>
     <p>Draft: {profile.values_todo}</p>
     END OF HIDDEN SECTION */}
