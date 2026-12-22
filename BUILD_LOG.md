@@ -347,3 +347,37 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Participatory design: a stem that climbs from LOGiT to Hai-Lin, one sprout per project; "Next" is a seed that is not planted yet. AISS: four cards, a filled half for what is done and a dashed half for what is still to learn. Study next: a letter beside Thao, with the key it speaks about. Skills: four cards; each project label leads back to that project's door.
 - Words come from `profile.yaml`, the same source as Low-carbon, so the two modes cannot drift apart. New images on the page: Thao sitting, the key and three leaves (about 28 KB, loaded when near); the rest is reused.
 - Checked in Chromium at 1900, 1280, 768, 390, 320 px and with reduced motion: no sideways scroll, no page errors. Not re-measured, as asked earlier.
+
+### 2026-12-22 · v0.6.14 · Next study starts in Vietnam; AISS section and skills say what was done
+- **Owner's feedback**: the plan is not to go back to Taijiang. The next study starts in a local setting in Vietnam (perhaps Cát Tiên)
+  with systematic co-design; Taijiang only if there is a chance, with the lab. "Where my work meets AISS" underrated the work, and the
+  skills were incomplete (personas also belong to JUJU).
+- **Change**: `participatory` (Next), `direction`, `fit` and `skills_by_evidence` rewritten; three lines in `hailin.md` aligned; skill cards
+  go from four to six groups, so the grid is three columns wide. CV skills updated to match. Every claim comes from a project page or the CV.
+- Cost: text and one CSS value only; page size not measured again.
+
+### 2026-12-22 · v0.6.15 · JUJU: the owner pitched at the final
+- **Owner's words**: "mình pitch ở JUJU". Added to the JUJU role list and credits, the skills list and the CV.
+- Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.16 · AISS section and skills: only the five main projects
+- **Owner's words**: "những event, projects không thuộc 5 projects chính thì không cần list vào". Removed Vietnam Datathon, S:Tour, the ASEAN
+  team, the film festival and the tutoring job from `fit` and `skills_by_evidence`. They stay in the CV. The JUJU page keeps S:Tour, because
+  JUJU grew out of it.
+- Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.17 · Speculative design is a research skill
+- **Owner's words**: "là của research mà". Moved from the Design card back to the Research card.
+- Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.18 · Skills: LOGiT presented, app MVPs, tools grouped by purpose
+- **Owner's words**: "Presenting to juries and research groups: có logit luôn. Prototyping không có liên quan đến MVP của app juju, logit sao?
+  Tools and languages trình bày chưa logic". LOGiT added to presenting (also on its page), JUJU and LOGiT MVPs added to prototyping, tools
+  sorted by what they are for, and Vietnamese and English moved to the communication card. CV updated to match.
+- Cost: text and one bold label only; page size not measured again.
+
+### 2026-12-22 · v0.6.19 · Tools and AI skills completed with the owner
+- **Owner's request**: add AccuRIG, VR headsets, NumPy, pandas, Matplotlib, Canva, Spline, Docker, Vercel, prompting and AI agents; order the
+  programming languages by proficiency ("Python, C++, Dart, C#"). Wording agreed before the edit. "Juries" became "judges".
+- **Web** row says "with AI agent support", because agents helped to write that code. Versions of Meta Quest are not named (not remembered).
+- CV updated to match. Cost: text only; page size not measured again.

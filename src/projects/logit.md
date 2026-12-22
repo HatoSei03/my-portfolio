@@ -103,6 +103,7 @@ Our proposal named two of the United Nations' Sustainable Development Goals. The
 - **Personas and solution.** I wrote the personas and worked out the solution together with the team.
 - **UI design.** I designed the main feature screens of the app.
 - **Testing.** Like everyone in the team, I tested the app on the Android emulator.
+- **Presenting.** I presented LOGiT with my team at the Southern region Demo Day.
 
 ## What we built
 

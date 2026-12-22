@@ -85,31 +85,31 @@ participatory:
   - "JUJU (2024): we used our own app as visitors in Jeju. It was useful, but a team cannot be its own only test group."
   - "Miva (2025): we gave a voice to Cát Tiên without talking to the people who live there."
   - "Hai-Lin (2026): I went to Taijiang first and interviewed two residents and a park officer. They informed the design, but they did not co-design it."
-  - "Next: take the scenarios and scores back to Taijiang, so that local people can check them and change them."
+  - "Next: start at home, in Vietnam, and plan co-design as part of the method. I want residents to help define the problem, shape the agent and judge the result."
 
 # Research direction. The idea was confirmed by the author on 2026-12-22; this wording was rewritten the same day at the author's request.
 direction:
   confirmed: true
   text:
     - "In Taijiang, people told me how much they love their wetland, and that they feel too small to change anything. I want to develop AI that supports active citizenship: it helps a community be heard when its wetland or forest is being decided on, and it does not speak over that community."
-    - "My first step is small and practical. I wrote Hai-Lin's rules alone: no recommendation, no praise, no blame. I want to take them back to Taijiang, rewrite them with residents and park staff through participatory design, and then test whether people trust the new Hai-Lin more and weigh their choices more carefully. The AI should also be light enough to be worth its own footprint."
-    - "I can already build a prototype and plan an experiment. I still need to learn how to design with a community, and how to read the environmental data behind its story. AISS teaches both, side by side with AI: Civic Engagement, Sustainable Design, Geographic Information Systems and statistics are all in its study plan. My projects have brought me to this door, and AISS is the key I am missing."
+    - "I want to start in my own country. Cát Tiên would be a natural first place, because Miva spoke for it without the people who live there. This time, co-design comes first: residents, farmers and park staff help define the problem, write the agent's rules and check its scenarios. Then a controlled study can test whether people trust the agent and weigh their choices more carefully. If I have the chance to work with the lab in Taiwan again, I would like to bring the same process to Taijiang."
+    - "I can already build working prototypes, design a controlled experiment and lead a team from an idea to an international final. I still need to learn co-design as a research method, and how to read the environmental data behind a place. AISS teaches both, side by side with AI: Civic Engagement, Sustainable Design, Geographic Information Systems and statistics are all in its study plan. My projects have brought me to this door, and AISS is the key I am missing."
 
 # How the projects meet the core areas of AISS (tuni.fi, aissprogram.eu and ulusofona.pt, read 2026-12-22). `have` is evidence from the
 # project pages; `next` is what the author has not done yet. Shown on Explorer and Low-carbon.
 fit:
   - theme: AI and data science
-    have: "A text-to-3D pipeline tested on 50 prompts, including the score that became worse (3DGS). A conversational assistant grounded in our own dataset about Jeju (JUJU)."
-    next: "statistics and geographic data, to understand a real environment and not only a generated one."
+    have: "First author of a Springer paper on text-to-3D generation: images that match the text better and a key step that runs 35% faster, tested on 50 prompts (3DGS). Built the dataset and the retrieval system behind a conversational travel assistant (JUJU)."
+    next: "geographic and environmental data, to work with real places as well as generated ones."
   - theme: Sustainable digital societies
-    have: "Follow-up care at home, aimed at Sustainable Development Goals 3 and 11 (LOGiT). Visitors guided to local shops (JUJU). Biodiversity brought into decisions about land (Miva, Hai-Lin)."
-    next: "measuring impact. None of these projects has shown a social or environmental effect yet."
+    have: "An app that connects discharged patients with their doctors, aimed at Sustainable Development Goals 3 and 11, Top 4 in the Southern region of Vietnam (LOGiT). An AI travel companion that leads visitors to local shops and culture, one of 15 finalist teams from 13 countries (JUJU). A vision of how biodiversity could have a seat in land decisions, one of four finalists at OzCHI 2025 (Miva)."
+    next: "measuring impact over time, to show what really changes for people and for nature."
   - theme: Active citizenship and participatory design
-    have: "Interviews with two residents and a park officer before the design (Hai-Lin)."
-    next: "designing with a community from the first day, as partners."
+    have: "Fieldwork in Taijiang, with three interviews and a structured observation that shaped the agent and its scenarios (Hai-Lin). A scenario that gives nature a voice in a public decision, presented to the judges at OzCHI in Sydney (Miva)."
+    next: "co-design as a research method, with residents as partners from the first day."
   - theme: Ethics and responsible AI
-    have: "Written rules for what an agent must not say: no recommendation, no praise, no blame (Hai-Lin)."
-    next: "checking these rules with the people of the place the agent speaks for."
+    have: "An agent that informs but never recommends, praises or blames, and an experiment that gives the text version the same facts (Hai-Lin). The values behind each option are written down and open to question (Hai-Lin). Power, authenticity and the cost of AI were part of our design discussion, and our use of AI tools is disclosed (Miva)."
+    next: "letting a community, and not only the designer, decide what an agent may say."
 
 publications:
   - authors: Ngoc-Thao Le, Cat-Thanh Hoang-Le, and Quoc-Ngoc Ly
@@ -123,15 +123,17 @@ questions:
   - If the ecosystem took part in a decision as a voice, instead of appearing as data on a screen, would people look at it, relate to it and decide differently?
   - Compared with a text dashboard that holds the same information, does an embodied VR agent change where people look, how connected they feel to nature, how much empathy they feel, and (exploratory) what they choose?
 values_todo: Values to be added by the author.
-# Skills shown with the project that proves them (Explorer and Low-carbon)
+# Skills shown with the project that proves them (Explorer and Low-carbon). Only the five main projects (owner, 2026-12-22)
 skills_by_evidence:
-  - { group: Research, text: "experimental design, interviews and field observation (Hai-Lin); quantitative evaluation (3DGS); speculative design (Miva)" }
-  - { group: Building, text: "immersive (VR) prototyping in Unity (Hai-Lin); generative AI and 3D reconstruction (3DGS); conversational AI with prompt and retrieval design (JUJU)" }
-  - { group: Design, text: "character and story design (Miva, Hai-Lin); personas (LOGiT); app interfaces (JUJU, LOGiT)" }
-  - { group: Languages, text: "Vietnamese (native); English (IELTS Academic 6.5)" }
+  - { group: Research, text: "experimental design and questionnaires (Hai-Lin); interviews and field observation (Hai-Lin); desk and problem research (Miva, LOGiT); speculative design (Miva); quantitative evaluation (3DGS); academic writing (3DGS)" }
+  - { group: AI and data, text: "generative AI and 3D reconstruction (3DGS); prompt design (JUJU, Miva, Hai-Lin); retrieval (RAG) design (JUJU); building datasets and test sets (JUJU, 3DGS); using AI agents to support coding and literature surveys" }
+  - { group: Design, text: "personas (JUJU, LOGiT); app interfaces (JUJU, LOGiT); character design (Miva, Hai-Lin); scenarios and storytelling (Miva, Hai-Lin); poster and video (Miva)" }
+  - { group: Prototyping, text: "mobile app MVPs, from screens to testing (JUJU, LOGiT); immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin)" }
+  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to judges and research groups (Miva, JUJU, LOGiT, Hai-Lin); Languages: Vietnamese (native), English (IELTS Academic 6.5)" }
+  - { group: Tools, text: "Programming: Python, C++, Dart, C#; AI and computer vision: PyTorch, OpenCV; Data analysis and charts: NumPy, pandas, Matplotlib; Apps and deployment: Flutter, Firebase, Docker, Vercel, Git; Web, with AI agent support: React, TypeScript, Astro, FastAPI, PostgreSQL; VR and 3D: Unity, AccuRIG, HTC Vive Pro 2, Meta Quest; Design and video: Figma, Canva, Spline, Adobe Illustrator, CapCut" }
 skills:
-  methods: experimental design, interviews, field observation, questionnaires, speculative design, quantitative evaluation
-  technical: Python, C#, C++, Dart/Flutter, PyTorch, OpenCV, Unity, Figma, Firebase, Git
+  methods: experimental design, interviews, field observation, questionnaires, personas, scenario and speculative design, prototyping, quantitative evaluation
+  technical: Python, C++, Dart, C#, PyTorch, OpenCV, NumPy, pandas, Matplotlib, Flutter, Firebase, Docker, Unity, Figma, Git
   languages: Vietnamese (native); English (IELTS Academic 6.5)
 
 # Roots: newest first. Only the five main projects are shown (owner's request, 2026-12-20). The other entries are commented out

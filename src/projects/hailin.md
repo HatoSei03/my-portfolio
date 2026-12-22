@@ -163,7 +163,7 @@ Each option has six cards: energy, livelihood, production, habitat, landscape an
 
 ### Values made visible
 
-I scored each option from 1 to 5 on each criterion, and my supervisor reviewed the scores. Experts in Taijiang have not reviewed them yet; that is a next step. The main set of weights puts habitat first (0.25), then livelihood (0.20). This is one stated set of values, not the truth, so I also test four other weight sets to see whether the results change.
+I scored each option from 1 to 5 on each criterion, and my supervisor reviewed the scores. Experts in Taijiang have not reviewed them, which is a limit of this version. The main set of weights puts habitat first (0.25), then livelihood (0.20). This is one stated set of values, not the truth, so I also test four other weight sets to see whether the results change.
 
 ### Measures
 
@@ -226,7 +226,7 @@ These are notes from a small number of people, not study results.
 - **Giving nature a voice also gives it influence.** A friendly bird with sad eyes can push people more than a chart can. That is why I wrote clear rules about what Hai-Lin must not say.
 - **Gaze is not empathy.** Eye tracking shows where people look, not why. So I added a self-report measure instead of reading feelings from eye movements.
 - **Measures depend on language.** The same questionnaire item can read differently in English and in Chinese, and to Western and East Asian respondents. Many of the questions from my lab were about this.
-- **Interviews informed the design, but people did not design it with me.** Next time, I want to bring the cards and the scores back to residents and park staff and let them check and change them.
+- **Interviews informed the design, but people did not design it with me.** In my next study, co-design comes first: local people should help define the problem, the options and the scores before anything is built.
 - **VR has its own footprint.** A headset study about solar panels on a wetland is not carbon-free. The goal is to test whether this kind of interface helps people weigh trade-offs, before anyone uses it on a larger scale.
 - **Everything was new to me.** Unity, experimental design in HCI and the way a psychology lab works were all new. The hardest skill was writing the research question: I made it narrower step by step until it was specific and possible to test. Empathy toward nature is still an open problem, and studying it well needs more interviews, more participants and more time.
 :::
@@ -243,7 +243,7 @@ I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Explori
 
 - **Sustainability:** a conflict between renewable energy, habitat and livelihoods, with the values written down and tested.
 - **Empathy:** presenting nature as a subject in a decision interface, and measuring how people feel in the moment.
-- **Participation:** a field observation form and interviews in Taijiang. Asking local people and experts to review the scenarios is the next step; it has not happened yet.
+- **Participation:** a field observation form and interviews in Taijiang. Local people and experts have not reviewed the scenarios. I want to co-design my next study from the start, beginning with a place in Vietnam.
 - **XR and AI:** an embodied agent that follows design rules so that it informs people without pushing them.
 
 ## References and credits

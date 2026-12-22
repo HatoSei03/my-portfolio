@@ -15,12 +15,12 @@ const steps = profile.participatory.map((line: string) => {
   return { name, year, text: cap(text), c: slug ? tint[slug] : '#c9b6f2', art: wl(slug ? `sprout-${slug}` : 'seed-1'), next: !slug };
 });
 const fit = profile.fit.map((f: any, i: number) => ({ ...f, next: cap(f.next), leaf: wl(['leaf-a', 'leaf-b', 'leaf-c', 'leaf-a'][i % 4]) }));
-// "interviews (Hai-Lin)": the project in brackets becomes a coloured label; other brackets stay in the sentence
+// "interviews (Hai-Lin)": the project in brackets becomes a coloured label; other brackets stay in the sentence. "Tools: a, b" gets a bold label
 const skills = profile.skills_by_evidence.map((s: any) => ({
   group: s.group,
   items: s.text.split('; ').map((t: string) => {
     const m = t.match(/^(.*) \(([^()]+)\)$/), from = m ? m[2].split(', ') : [];
-    return m && from.every((n) => names[n]) ? { text: cap(m[1]), from } : { text: cap(t), from: [] };
+    return m && from.every((n) => names[n]) ? { text: cap(m[1]), from } : { label: t.match(/^([^:]+): /)?.[1], text: cap(t.replace(/^[^:]+: /, '')), from: [] };
   }),
 }));
 const thao = wl('thao-sit'), key = wl('key');
@@ -66,7 +66,7 @@ const thao = wl('thao-sit'), key = wl('key');
       {skills.map((s: any, i: number) => (
         <li class="skill rv" style={`--i:${i}`}>
           <h3>{s.group}</h3>
-          <ul role="list">{s.items.map((t: any) => <li>{t.text}{t.from.length > 0 && <span class="from"><span class="vh"> in </span>{t.from.map((n: string) => <a href={`#door-${names[n]}`} style={`--c:${tint[names[n]]}`}>{n}</a>)}</span>}</li>)}</ul>
+          <ul role="list">{s.items.map((t: any) => <li>{t.label && <strong>{t.label}: </strong>}{t.text}{t.from.length > 0 && <span class="from"><span class="vh"> in </span>{t.from.map((n: string) => <a href={`#door-${names[n]}`} style={`--c:${tint[names[n]]}`}>{n}</a>)}</span>}</li>)}</ul>
         </li>
       ))}
     </ul>
@@ -136,5 +136,5 @@ const thao = wl('thao-sit'), key = wl('key');
   .from a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; border-radius: 99px; background: var(--c); color: #2a2540; font-size: .88rem; font-weight: 800; text-decoration: none; }
   .from a:hover { text-decoration: underline; }
   @media (min-width: 40rem) { .skills { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 64rem) { .skills { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 64rem) { .skills { grid-template-columns: repeat(3, 1fr); } }
 </style>
