@@ -2,7 +2,7 @@
 
 A small static site (Astro) for an AISS application, offered in two modes (a third, Reviewer, is hidden for now):
 **Explorer** (scroll from the canopy to the roots) and **Low-carbon** (text only). Rules: [AGENTS.md](AGENTS.md).
-Decisions and measured costs: [BUILD_LOG.md](BUILD_LOG.md) and the Design notes page.
+Decisions and measured costs: [BUILD_LOG.md](BUILD_LOG.md) and `src/pages/_design-notes.astro` (private, not built).
 
 ```sh
 npm install
@@ -16,6 +16,6 @@ scripts/lighthouse.sh   # Lighthouse per page -> src/data/lighthouse.json
 Content lives in `src/data/profile.yaml`. Items marked `todo` render as visible "Draft" notes.
 Each full case study is one Markdown file in `src/projects/` (see `hailin.md` for the allowed syntax). It becomes the Explorer drawer, the page `/projects/<slug>/` and the text-only notes in Low-carbon. To add one: copy the file, set `id` to the matching id in `profile.yaml`, put the photos in `projects/<Name>/visualization`, add a block for the project in `PROJECTS` in `scripts/optimize-photos.py` and run `python3 -I scripts/optimize-photos.py <project>` (the manifest is merged, so other projects are not touched). Photo originals stay out of the deployed site.
 Deploy: Vercel (Hobby, free; framework preset Astro, no env vars needed: `VERCEL` makes the base path `/`). The old GitHub Pages workflow was removed because Pages is not used.
-Illustrations are AI-generated (Nano Banana 3, prompts by the author) and disclosed on the Design notes page.
+Illustrations are AI-generated (Nano Banana 3, prompts by the author) and disclosed in the Credits on the Low-carbon page.
 
 Local preview: install Node.js 22 LTS, then `npm install` once and `npm run dev` (http://localhost:4321/). On Windows, `dev.cmd` does the same and also copes with an older Node earlier in PATH. `npm run build` then `npm run preview` shows the exact production build.

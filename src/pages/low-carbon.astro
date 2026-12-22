@@ -14,7 +14,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
     {profile.site.summary.map((p: string) => <p>{p}</p>)}
-    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a></p>
+    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href="#why">Why there is a low-carbon version</a></p>
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
     <h2>My research questions</h2>
@@ -80,6 +80,28 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <p>Draft: {profile.seedbank_todo}</p>
     END OF HIDDEN SECTION */}
 
+    <h2 id="why">Why there is a low-carbon version</h2>
+    <p>A portfolio about sustainability should also look at its own cost. Blevis (2007) argues that sustainability should be a central focus of interaction design. Preist, Schien and Blevis (2016) add that common design habits, such as always offering the richest version, push servers and networks to keep growing. So I leave the choice to you: the picture book when you want the story, or this page when you only need the content.</p>
+    <ul>
+      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads less than 40 KB. The Explorer loads about 1 MB at first and about 1.4 MB if you scroll to the end (measured on 22 December 2026).</li>
+      <li><strong>A lighter Explorer too.</strong> Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
+      <li><strong>What I do not claim.</strong> The Sustainable Web Design Model estimates emissions from data transfer, and its authors describe its limits. I measured kilobytes, not emissions, so I do not claim a carbon saving.</li>
+    </ul>
+    <h3>Sources</h3>
+    <ul class="refs">
+      <li>Blevis, E. (2007). Sustainable interaction design: Invention &amp; disposal, renewal &amp; reuse. <em>CHI 2007</em>, 503–512. <a href="https://doi.org/10.1145/1240624.1240705">doi:10.1145/1240624.1240705</a></li>
+      <li>Preist, C., Schien, D., &amp; Blevis, E. (2016). Understanding and mitigating the effects of device and cloud service design decisions on the environmental footprint of digital infrastructure. <em>CHI 2016</em>, 1324–1337. <a href="https://doi.org/10.1145/2858036.2858378">doi:10.1145/2858036.2858378</a></li>
+      <li>W3C Sustainable Web Interest Group (2026). <a href="https://www.w3.org/TR/2026/DNOTE-web-sustainability-guidelines-20261016/">Web Sustainability Guidelines</a>. Group Note Draft, 16 October 2026.</li>
+      <li>Sustainable Web Design (2024). <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Estimating digital emissions</a>, version 4.</li>
+    </ul>
+
+    <h2 id="credits">Credits</h2>
+    <ul>
+      <li><strong>Music in the Explorer:</strong> “Bring Me The Sky” by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a>. I shortened the silence at both ends, evened out the volume and compressed the file for the web.</li>
+      <li><strong>Illustrations in the Explorer:</strong> AI-generated with Google's Nano Banana 3 from my prompts, then selected and edited by me. They are not hand-drawn.</li>
+      <li><strong>Fonts and code:</strong> Fraunces and Nunito (SIL Open Font License 1.1), and Astro (MIT). I built the site with Claude (Anthropic) as a coding assistant.</li>
+    </ul>
+
     <h2>Contact</h2>
     <p><a href={`mailto:${profile.person.email}`}>{profile.person.email}</a> · <a href={profile.person.linkedin}>LinkedIn</a> · <a href={profile.person.github}>GitHub</a> · <a href={u(profile.site.cv_href)}>CV (PDF)</a></p>
   </div>
@@ -90,6 +112,8 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   .kick { margin: 0; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #5a4d9a; }
   h1 { margin-top: .2rem; }
   h2 { margin-top: 2rem; padding-bottom: .2rem; border-bottom: 3px dotted var(--lilac); }
+  .refs { font-size: .95rem; }
+  .refs a { overflow-wrap: anywhere; }
   .why { padding: .8rem 1rem; border-radius: 18px; background: #f4eeff; }
   article { margin-bottom: 1.2rem; padding: 1rem 1.2rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
   article h3 { margin-top: 0; }

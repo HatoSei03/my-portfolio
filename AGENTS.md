@@ -37,7 +37,7 @@ Language: site content English by default; code, file names, commit messages in 
 - No trackers, cookies or third-party CDNs. Check green hosting (Green Web Foundation).
 - Budgets (measure, then propose changes with reasons): entry page ≤ ~500 KB transferred; JS ≤ ~50 KB gzip; full Explorer lazy-loaded by scroll, total ≤ ~3 MB; CPU ~0 when no animation runs.
 - Tools: Playwright (screenshots, tests), CO2.js (gCO₂e per SWDM v4), Chrome DevTools (Performance, Paint flashing, FPS meter).
-- Art: the owner decided (2026-12-15) to use AI-generated illustration (Nano Banana 3, prompts written by the owner, then selected and post-processed). This replaces the original "no AI art" rule and comes with a duty to disclose: Design notes and Credits must name the model, say the prompts were the owner's, and describe the selection and post-processing; never present the art as hand-drawn. Still no tracing or redrawing of third-party reference images, and no third-party artwork fed into the generator. Memory-window scenes (H04) are used only if they match real events. Sources in `/art-src` (never deployed). One shared tileable paper-grain texture (made by code). Full credits.
+- Art: the owner decided (2026-12-15) to use AI-generated illustration (Nano Banana 3, prompts written by the owner, then selected and post-processed). This replaces the original "no AI art" rule and comes with a duty to disclose: the Credits on Low-carbon must name the model, say the prompts were the owner's, and describe the selection and post-processing; never present the art as hand-drawn. Still no tracing or redrawing of third-party reference images, and no third-party artwork fed into the generator. Memory-window scenes (H04) are used only if they match real events. Sources in `/art-src` (never deployed). One shared tileable paper-grain texture (made by code). Full credits.
 - Persistence: mode choice in `localStorage`, always inside `try/catch`.
 
 ## Sustainable HCI and accessibility (non-negotiable)
@@ -47,7 +47,9 @@ Language: site content English by default; code, file names, commit messages in 
 - Sustainable Interaction Design (Blevis 2007): reuse and renewal (content as data, changelog) and explain the resource impact of the design itself.
 - Targets: Lighthouse mobile ≥ 90 for Performance and Accessibility; also test with 4× CPU throttling.
 
-## Design notes page (footer link)
+## Design notes page (private since 2026-12-22)
+Owner's decision, on a mentor's advice: the notes are not public. `src/pages/_design-notes.astro` is not built. The public site keeps only a short
+"Why there is a low-carbon version" with its sources, and the credits, on Low-carbon. The list below applies to the private notes.
 1. "Informed by": Blevis (2007) Sustainable Interaction Design; W3C Web Sustainability Guidelines (state clearly: a Draft Note, not a W3C Recommendation); WCAG 2.2; Sustainable Web Design Model v4. Say "informed by", never "compliant with" draft documents.
 2. Real measurements: size per mode; gCO₂e per view (state it is an estimate from transferred bytes and does not fully reflect CPU/GPU); CPU/frame results; Lighthouse scores.
 3. Decision and trade-off table: feature, measured cost, why kept, alternatives dropped.

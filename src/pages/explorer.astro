@@ -91,7 +91,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             <a class="way leaf" href={u('low-carbon/')} data-sfx="tap" data-hover="leaf">
               <WlSprite name="door-leaf" class="door" />
               <span class="ticket">The light path</span>
-              <span class="note">Text only, about 30 KB</span>
+              <span class="note">Text only, under 40 KB</span>
             </a>
           </nav>
         </div>
@@ -283,7 +283,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         {[0, 1].map((i) => <span class={`fly f${i + 1}`} aria-hidden="true"><WlSprite name="butterfly" /></span>)}
       </div>
       {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> · */}
-      <p class="links"><a href={u('low-carbon/')}>The light path</a> · <a href={u('design-notes/')}>Design notes</a></p>
+      <p class="links"><a href={u('low-carbon/')}>The light path</a> · <a href={u('low-carbon/') + '#credits'}>Credits</a><small>Music: “Bring Me The Sky” by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a></small></p>
     </section>
 
     <!-- the dark of the hollow stump, between the little door and the hole -->
@@ -512,7 +512,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     for (const en of performance.getEntriesByType('resource') as PerformanceResourceTiming[]) bytes += en.transferSize || en.encodedBodySize || 0;
     const k = Math.round(bytes / 1024);
     kb.textContent = `${k} KB`;
-    pouchEl.setAttribute('aria-label', `Seed pouch: this page has loaded ${k} KB so far. Open the light path, about 30 KB.`);
+    pouchEl.setAttribute('aria-label', `Seed pouch: this page has loaded ${k} KB so far. Open the light path, under 40 KB.`);
     const lvl = steps.filter((s) => k >= s).length;
     $$<HTMLImageElement>('img', pouchEl).forEach((im) => { im.hidden = Number(im.dataset.i) !== lvl; });
   }
@@ -844,6 +844,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   @keyframes flit { 0% { transform: translate(0, 0); } 50% { transform: translate(3rem, -2rem); } 100% { transform: translate(-2rem, -.5rem); } }
   .wl .links { margin: 0; padding: 1rem; text-align: center; background: #ffe9dc; }
   .wl .links a { color: #4b3a8c; font-weight: 700; }
+  .wl .links small { display: block; margin-top: .6rem; font-size: .9rem; color: #3e3552; }
 
   /* the seed pouch */
   .wl .pouch { position: fixed; left: .6rem; bottom: .6rem; z-index: 44; display: grid; justify-items: center; min-width: 44px; padding: .3rem .4rem .2rem; border-radius: 18px; background: rgba(255, 251, 245, .92); box-shadow: 0 0 0 3px #c9b6f2; color: var(--ink); text-decoration: none; font-size: .75rem; font-weight: 800; }

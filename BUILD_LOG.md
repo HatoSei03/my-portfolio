@@ -381,3 +381,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   programming languages by proficiency ("Python, C++, Dart, C#"). Wording agreed before the edit. "Juries" became "judges".
 - **Web** row says "with AI agent support", because agents helped to write that code. Versions of Meta Quest are not named (not remembered).
 - CV updated to match. Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.20 · Design notes private; Low-carbon explains itself; music credit
+- **Owner's words**: the mentor advised "không nên để design note public trên web, chỉ nên giữ cho riêng mình"; the reason for a low-carbon version
+  should be explained briefly on that page, with the related frameworks and papers. Credit line for the music given by the owner.
+- **Change**: the notes moved to `_design-notes.astro` (not built); `/design-notes/` now redirects to `/low-carbon/#why`. Low-carbon has "Why there
+  is a low-carbon version" (four sources, each checked) and "Credits" (music, AI illustrations, fonts, code). The Explorer shows the music credit
+  at the end. Footer link "Design notes" became "Credits".
+- **Measured** (headless Chromium, 390x844 @2x, fresh cache, text gzip-estimated, until the network is idle):
+  Low-carbon 37.5 KB in 3 requests; Explorer 1,047.3 KB in 63 requests at first and 1,459.5 KB in 95 requests after scrolling to the end.
