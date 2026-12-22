@@ -390,3 +390,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   at the end. Footer link "Design notes" became "Credits".
 - **Measured** (headless Chromium, 390x844 @2x, fresh cache, text gzip-estimated, until the network is idle):
   Low-carbon 37.5 KB in 3 requests; Explorer 1,047.3 KB in 63 requests at first and 1,459.5 KB in 95 requests after scrolling to the end.
+
+### 2026-12-22 · v0.6.21 · Correct tool in the art credit
+- **Owner's correction**: the site illustrations were made with ChatGPT, not Nano Banana 3 (the tool planned in the art brief). Credits, README and
+  AGENTS.md corrected. Hai-Lin (Nano Banana 2, Hyper3D, AccuRIG) is a different artwork and is unchanged.
+- Cost: text only.
