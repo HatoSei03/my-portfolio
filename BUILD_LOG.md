@@ -284,3 +284,9 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Reduced motion: the run, the jump and R07 are not shown; the third line of the fall is now dark, because cream on lilac was hard to read.
 - Still missing: B07, so the clock door stays drawn in code.
 - Book filmed frame by frame at 1280x720; run and jump at 1280x720, 968x578 and 390x844; layout at 768, 320 and reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.4 (the clock door)
+- The clock door drawn in code is replaced by the owner's B07 (door-clock, 14 KB), at the gate and on the mode page. On hover, keyboard focus or press the door opens and the hand goes once around the dial (1.6 s). The painted hand is covered in the picture and redrawn as a moving part, narrowed with the door when it stands open.
+- Mode page: the Reviewer card now opens its door too; the old rule skipped it.
+- Reduced motion: the door still opens, the hand stays still.
+- Checked in Chromium at 1280x720, 968x578, 390x844, 320x640 and reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
