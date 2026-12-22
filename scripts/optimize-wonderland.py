@@ -245,6 +245,69 @@ def main():
     print(f"{len(report) - 1} files, total {total / 1024:.0f} KB")
 
 
+def steady(v, ok, lo, hi):
+    """a line across the page, one height per column: gaps filled, small bumps smoothed, level beyond lo and hi (the round corner, the spine)"""
+    x = np.arange(len(v))
+    v = np.interp(x, x[ok], v[ok])
+    v = np.array([np.median(v[max(0, k - 4):k + 5]) for k in x])
+    pad = np.pad(v, 6, mode="reflect", reflect_type="odd")
+    v = np.convolve(pad, np.ones(13) / 13, "valid")
+    v[:lo], v[hi:] = v[lo], v[hi]
+    return v
+
+
+def page_lines(a):
+    """the lines that must meet at the spine, for a left half: page top, both hills, foot of the meadow, foot of the page stack"""
+    r, g, bl = (a[..., k].astype(int) for k in range(3))
+    on = (a[..., 3] > 200) & ~((bl > g + 12) & (bl > r - 25))
+    h, w = on.shape
+    low = np.arange(h)[:, None] > h * 0.6
+    hill, sea = on & low & (g > r + 1) & (g > bl + 6), on & low & (g > r + 18)
+    first = lambda m: (m.argmax(0), m.any(0))
+    last = lambda m: (h - m[::-1].argmax(0), m.any(0))
+    return [steady(v.astype(float), ok, 110, w - 3) for v, ok in (first(on), first(hill), first(sea), last(sea), last(on))]
+
+
+def board_lines(a):
+    on = a[..., 3] > 128
+    return [steady(v.astype(float), on.any(0), 60, a.shape[1] - 3) for v in (on.argmax(0), len(on) - on[::-1].argmax(0))]
+
+
+def bend(a, have, want):
+    """moves each column up and down so that its lines land on the wanted ones; between two lines it stretches evenly"""
+    h, w = a.shape[:2]
+    f = a.astype(np.float32)
+    f[..., :3] *= f[..., 3:] / 255
+    out = np.zeros_like(f)
+    y = np.arange(h, dtype=float)
+    for x in range(w):
+        t, s = [v[x] for v in want], [v[x] for v in have]
+        src = np.interp(y, [t[0] - 200, *t, t[-1] + 200], [s[0] - 200, *s, s[-1] + 200])
+        for c in range(4):
+            out[:, x, c] = np.interp(src, y, f[:, x, c], left=0, right=0)
+    out[..., :3] /= np.maximum(out[..., 3:], 1) / 255
+    return np.clip(out, 0, 255).astype("uint8")
+
+
+def relight(a, ref, page):
+    """gives the page the soft light of the spread, so its shade runs on across the spine"""
+    m = (a[..., 3] > 250) & page
+    def soft(v):
+        big = np.pad(v.astype(np.float32), 40, mode="symmetric")       # mirrored at the spine, so the edge keeps its own shade
+        k = np.exp(-0.5 * (np.arange(-30, 31) / 10) ** 2)
+        for ax in (0, 1):
+            big = np.apply_along_axis(np.convolve, ax, big, k / k.sum(), "same")
+        return big[40:-40, 40:-40]
+    n = soft(m)
+    out = a.astype(np.float32)
+    for c in range(3):
+        want, have = soft(ref[..., c] * m), soft(a[..., c] * m)
+        light = np.where(n > 0.05, want / np.maximum(have, 1), 1)
+        near = np.clip((np.arange(a.shape[1]) - 90) / 130, 0, 1)       # the outer edge lies elsewhere in the spread: only the overall colour there
+        out[..., c] *= light * near + np.median(light[150:500, 200:500]) * (1 - near)
+    return np.clip(out, 0, 255).astype("uint8")
+
+
 def book_parts():
     """the moving parts of the opening book, each on the canvas of its half of the spread (B05a), so every edge lines up:
     book-in = the cover's inside (B05c), book-pr / book-curl = the turning page, flat and with its corner lifted (B08), book-pl = its back (B09)"""
@@ -265,7 +328,10 @@ def book_parts():
         return c
 
     left, right = area(page[:, :half]), area(page[:, half:])
-    left = (left[0] - 18, left[1] - 13, left[2], left[3] + 9)         # up to the cream line of the board, so no strip of endpaper shows around the page
+    left = (left[0] - 18, left[1], left[2], left[3])                   # out to the cream line of the board, so no strip of endpaper shows beside the page
+    spread = np.asarray(b)
+    want_l, want_r = page_lines(spread[:, :half]), page_lines(spread[:, half:][:, ::-1])
+
     # the board without its sticker outline (the spread has none), except along the spine, where it is cut straight
     e = trim(load("B05c.png"))
     pad = Image.new("RGBA", (e.width + 30, e.height + 40), (0, 0, 0, 0))
@@ -275,18 +341,23 @@ def book_parts():
     grown.paste(pad.getchannel("A"), (20, 0))
     pad.putalpha(grown.filter(ImageFilter.MinFilter(21)).crop((20, 0, 20 + pad.width, pad.height)).filter(ImageFilter.GaussianBlur(0.8)))
     e = trim(pad.crop((0, 0, e.width, pad.height)))
-    save(place(e, (0, 0, half + 10, b.height)), "book-in")             # a little past the spine, so no gap shows there
+    e = np.asarray(place(e, (0, 0, half + 10, b.height)))              # a little past the spine, so no gap shows there
+    e = bend(e, board_lines(e), board_lines(spread[:, :half])).astype(np.float32)
+    # near the spine the rim of the board turns into the spread's own, so both halves share one edge there
+    k = np.clip((np.arange(half) - (half - 110)) / 80, 0, 1)
+    m = np.where(~page[:, :half] | (spread[:, :half, 3] <= 200), k * k * (3 - 2 * k), 0)
+    m = np.asarray(Image.fromarray((m * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(1.2)))[..., None] / 255
+    save(Image.fromarray((e * (1 - m) + spread[:, :half] * m).astype("uint8")), "book-in")
     for im, n in zip(split_touching(trim(load("B08.png")), 2), ("book-pr", "book-curl")):
-        save(place(im, right), n)
-    # the back of the page: without the cut edge along the spine, in the paper colour of the spread, with its shade towards the spine
+        a = np.asarray(place(im, right))[:, ::-1]
+        if n == "book-pr":
+            have = page_lines(a)                                       # the curled page is the same drawing, so it takes the same bend
+        save(Image.fromarray(bend(a, have, want_r)[:, ::-1]), n)
+    # the back of the page: without the cut edge along the spine, in the light of the spread
     p = trim(load("B09.png"))
-    p = place(p.crop((0, 0, round(p.width * 0.975), p.height)), left)
-    a = np.asarray(p).astype(float)
-    ref = np.asarray(b).astype(float)
-    want, have = ref[250:450, 150:500, :3].mean((0, 1)), a[250:450, 150:500, :3].mean((0, 1))
-    shade = 1 - 0.16 * np.clip((np.arange(half) - half * 0.86) / (half * 0.14), 0, 1) ** 1.6
-    a[..., :3] = np.clip(a[..., :3] * (want / have) * shade[None, :, None], 0, 255)
-    save(Image.fromarray(a.astype("uint8")), "book-pl")
+    a = np.asarray(place(p.crop((0, 0, round(p.width * 0.975), p.height)), left))
+    a = bend(a, page_lines(a), want_l)
+    save(Image.fromarray(relight(a, spread[:, :half], page[:, :half])), "book-pl")
 
 
 def quarters(im):
@@ -349,7 +420,9 @@ if __name__ == "__main__" and os.environ.get("WL_ONLY") == "extras":
     # quick run of the second batch only, merged into the existing manifest
     report.update(json.load(open("src/data/wl-manifest.json")))
     report.pop("endpaper", None)
-    if os.environ.get("WL_STEP") == "story":                           # only the book and the third batch
+    if os.environ.get("WL_STEP") == "book":                            # only the parts of the opening book
+        book_parts()
+    elif os.environ.get("WL_STEP") == "story":                         # only the book and the third batch
         book_parts()
         story()
     else:

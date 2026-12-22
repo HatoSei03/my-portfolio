@@ -582,10 +582,14 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .open .cov { transform: rotateY(-180deg) translateZ(2px); }
   .wl .open .leaf1 { transform: rotateY(-180deg) translateZ(1px); }
   .wl .face { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-  .wl .face.back { transform: rotateY(180deg); }
+  .wl .face.back { transform: rotateY(180deg); left: -1px; width: calc(100% + 1px); } /* 1 px over the spine, so no hairline shows between the halves */
   /* the page's corner lifts for a moment before it turns (B08) */
   .wl .curl { opacity: 0; transform: translateZ(.5px); }
   .wl .open .curl { opacity: 1; transition: opacity 0s .75s; }
+  /* while the book is closed, the inside stays tucked in behind the cover's round corners at the spine; it is let out when the cover stands on edge */
+  .wl .half.right, .wl .leaf1 .front { clip-path: inset(0 0 0 2% round 14% 0 0 14% / 9% 0 0 9%); }
+  .wl .open .half.right, .wl .open .leaf1 .front { clip-path: inset(0 0 0 0 round 0% 0 0 0% / 0% 0 0 0%); transition: clip-path 0s .5s; }
+  .wl .open .leaf1 .curl { transition: opacity 0s .75s, clip-path 0s .5s; }
   /* pop-ups: they lie flat on the page, then stand up after the cover has turned; a soft shadow and a paper tab hold them to the page */
   .wl .pages { position: absolute; inset: 8% 6% 14%; perspective: 900px; z-index: 2; }
   .wl .pu { position: absolute; bottom: 9%; transform-origin: 50% 100%; transform: rotateX(84deg); opacity: 0; transition: transform .8s var(--spring), opacity .3s; }
@@ -852,6 +856,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   /* Motion off (Pause motion or reduced motion): a still picture book, open, with nothing moving. The fall becomes a short band. */
   html[data-motion="off"] .wl .book, html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transition: none; }
   html[data-motion="off"] .wl .book { transform: none; }
+  html[data-motion="off"] .wl .half.right { clip-path: none; }
   html[data-motion="off"] .wl .turning { display: none; }
   html[data-motion="off"] .wl .half.left { visibility: visible; }
   html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello { transform: none; opacity: 1; }

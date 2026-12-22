@@ -1,5 +1,5 @@
 {
- "_total_bytes": 2241731,
+ "_total_bytes": 2238876,
  "arch": {
   "avif": 63876,
   "h": 1200,
@@ -31,25 +31,25 @@
   "w": 1400
  },
  "book-curl": {
-  "avif": 17466,
+  "avif": 16660,
   "h": 842,
   "use": "avif",
   "w": 700
  },
  "book-in": {
-  "avif": 30161,
+  "avif": 28371,
   "h": 842,
   "use": "avif",
   "w": 700
  },
  "book-pl": {
-  "avif": 13600,
+  "avif": 14186,
   "h": 842,
   "use": "avif",
   "w": 700
  },
  "book-pr": {
-  "avif": 16670,
+  "avif": 15825,
   "h": 842,
   "use": "avif",
   "w": 700

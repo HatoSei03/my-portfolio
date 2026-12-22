@@ -290,3 +290,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Mode page: the Reviewer card now opens its door too; the old rule skipped it.
 - Reduced motion: the door still opens, the hand stays still.
 - Checked in Chromium at 1280x720, 968x578, 390x844, 320x640 and reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.5 (the spine)
+- Open book: the left half was its own drawing with its own curve, so the cover edge, page edge, both hills and page stack jumped at the spine. Every moving part (B05c, B08, B09) is now bent, column by column, onto the lines of the painted spread (B05a), takes its light, and shares its rim near the spine.
+- Closed book: the inside showed past the cover's round corner and as a thin strip along the spine. It is now clipped behind the cover until the cover stands on edge.
+- `WL_STEP=book` rebuilds only the book parts. Checked frame by frame at 1280x720 (2x), and at 768, 390 and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
