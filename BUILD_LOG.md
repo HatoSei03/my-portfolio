@@ -365,3 +365,7 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   team, the film festival and the tutoring job from `fit` and `skills_by_evidence`. They stay in the CV. The JUJU page keeps S:Tour, because
   JUJU grew out of it.
 - Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.17 · Speculative design is a research skill
+- **Owner's words**: "là của research mà". Moved from the Design card back to the Research card.
+- Cost: text only; page size not measured again.

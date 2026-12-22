@@ -125,9 +125,9 @@ questions:
 values_todo: Values to be added by the author.
 # Skills shown with the project that proves them (Explorer and Low-carbon). Only the five main projects (owner, 2026-12-22)
 skills_by_evidence:
-  - { group: Research, text: "experimental design and questionnaires (Hai-Lin); interviews and field observation (Hai-Lin); desk and problem research (Miva, LOGiT); quantitative evaluation (3DGS); academic writing (3DGS)" }
+  - { group: Research, text: "experimental design and questionnaires (Hai-Lin); interviews and field observation (Hai-Lin); desk and problem research (Miva, LOGiT); speculative design (Miva); quantitative evaluation (3DGS); academic writing (3DGS)" }
   - { group: AI and data, text: "generative AI and 3D reconstruction (3DGS); prompt and retrieval (RAG) design (JUJU); building datasets and test sets (JUJU, 3DGS)" }
-  - { group: Design, text: "personas (JUJU, LOGiT); app interfaces (JUJU, LOGiT); character design (Miva, Hai-Lin); scenarios and storytelling (Miva, Hai-Lin); speculative design (Miva); poster and video (Miva)" }
+  - { group: Design, text: "personas (JUJU, LOGiT); app interfaces (JUJU, LOGiT); character design (Miva, Hai-Lin); scenarios and storytelling (Miva, Hai-Lin); poster and video (Miva)" }
   - { group: Prototyping, text: "immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin)" }
   - { group: Leadership and communication, text: "leading a team (Miva, JUJU); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, JUJU, Hai-Lin)" }
   - { group: Tools and languages, text: "Python, PyTorch, OpenCV, C#, C++, Unity, Flutter, Firebase, Figma, Adobe Illustrator, Git; Vietnamese (native); English (IELTS Academic 6.5)" }
