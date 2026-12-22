@@ -401,3 +401,10 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - **Change**: a small card opens on hover and on keyboard focus and says what the number means; it replaces the browser's slow `title` hint. The
   mode is called "Light path" in the top bar, on the start page and on its own page. The address `/low-carbon/` stays, so links keep working.
 - Cost: one CSS transition (opacity, transform), no new files.
+
+### 2026-12-22 · v0.6.23 · Seed pouch: a heavier page shrinks the plant; how the data is counted
+- **Owner's words**: "dung lượng càng nặng là càng high-carbon chứ? Nếu ghi plant grows thì nó lại mang nghĩa tích cực quá không? Ở light path hay
+  thông tin tooltip chưa giải thích cách tính dung lượng này".
+- **Change**: the five pouch pictures now run from the flower to the empty pouch (same files, reverse order; steps at 900, 1200, 1500 and 1800 KB). The card and the Light path page say
+  how the number is counted and how data relates to carbon.
+- **Numbers**: CO2.js, Sustainable Web Design Model v4, global-average grid: 1,047.3 KB = 0.159 g CO2e; 37.5 KB = 0.006 g CO2e. Estimates from bytes only.
