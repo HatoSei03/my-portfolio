@@ -1,0 +1,38 @@
+---
+// The ground cut open: the reader scrolls from the grass, through layers of paper earth, into the dark of the burrow. Drawn in code
+// (no download). The lowest layer has the colour of the burrow (R07), so the two run together; its wavy foot hangs over the next scene.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+// a soft wave from left to right: height y, swing a, about n half-waves, starting up (1) or down (-1)
+const wave = (y: number, a: number, n: number, up = 1) => {
+  let d = '';
+  for (let x = 0; x <= 1800; x += 24) { const t = (x / 1800) * Math.PI * n; d += `${x ? 'L' : 'M'}${x} ${(y - up * a * (Math.sin(t) + 0.3 * Math.sin(t * 0.43 + n))).toFixed(1)}`; }
+  return d;
+};
+const band = (y: number, a: number, n: number, up = 1) => `${wave(y, a, n, up)}V50H0Z`;
+const layers = [
+  { d: band(376, 22, 8, 1), c: '#7b5f93' },
+  { d: band(276, 26, 7, -1), c: '#9a7fb8' },
+  { d: band(200, 26, 6, 1), c: '#a97b5e' },
+  { d: band(118, 24, 7, -1), c: '#c4946f' },
+];
+const stones = [[150, 160, 17, 10], [186, 172, 9, 6], [560, 82, 12, 7], [905, 166, 15, 9], [1010, 78, 9, 6], [1420, 158, 18, 11], [1690, 84, 11, 7], [380, 244, 11, 7], [1160, 250, 14, 8], [770, 318, 9, 5], [1560, 322, 11, 6]];
+const tufts = [[70, 1], [118, .7], [372, .85], [640, 1.05], [690, .7], [1010, .8], [1500, 1], [1712, .75]]; // place, size
+---
+<svg class:list={['soil', cls]} viewBox="0 0 1800 400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+  {layers.map((l) => <><path d={l.d} transform="translate(0 8)" fill="#3e3552" opacity=".16" /><path d={l.d} fill={l.c} /></>)}
+  <path d={`${wave(26, 13, 6, 1)}V60H0Z`} fill="#c4946f" />
+  <path d={wave(26, 13, 6, 1)} fill="none" stroke="#fbeed8" stroke-width="7" />
+  {/* roots of the stump and of the grass */}
+  <g fill="none" stroke="#e0b088" stroke-linecap="round">
+    <g transform="translate(34 0)">
+      <path d="M1290 30c-4 46 22 62 6 104s-34 48-22 92" stroke-width="15" />
+      <path d="M1296 96c26 12 34 34 62 40M1284 160c-26 8-40 6-58 30" stroke-width="9" />
+      <path d="M1225 28c2 34-26 46-20 82M1350 30c0 24 24 36 20 64" stroke-width="10" />
+    </g>
+    <path d="M470 30c4 30-18 44-8 78M476 74c16 6 20 18 36 20" stroke-width="8" />
+    <path d="M800 26c-4 22 14 34 8 56M200 26c4 20-12 30-6 52M1620 28c4 22-14 32-6 58" stroke-width="7" />
+  </g>
+  {stones.map(([x, y, a, b]) => <><ellipse cx={x} cy={y + 4} rx={a} ry={b} fill="#3e3552" opacity=".18" /><ellipse cx={x} cy={y} rx={a} ry={b} fill="#f3e2c8" /></>)}
+  {tufts.map(([x, k], i) => <path transform={`translate(${x} 34) scale(${k})`} d={`M-20 0c-4-16-12-24-20-30 16 2 24 8 28 18 0-14 4-24 12-34 6 12 8 22 6 34 6-10 14-16 28-18-10 8-16 18-18 30Z`} fill={i % 2 ? '#a9c46c' : '#b9cf73'} stroke="#fbeed8" stroke-width="3" stroke-linejoin="round" />)}
+</svg>

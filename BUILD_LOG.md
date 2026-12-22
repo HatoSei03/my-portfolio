@@ -295,3 +295,10 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Open book: the left half was its own drawing with its own curve, so the cover edge, page edge, both hills and page stack jumped at the spine. Every moving part (B05c, B08, B09) is now bent, column by column, onto the lines of the painted spread (B05a), takes its light, and shares its rim near the spine.
 - Closed book: the inside showed past the cover's round corner and as a thin strip along the spine. It is now clipped behind the cover until the cover stands on edge.
 - `WL_STEP=book` rebuilds only the book parts. Checked frame by frame at 1280x720 (2x), and at 768, 390 and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.6 (from the grass into the ground, for readers who only scroll)
+- Before: grass, a full-width city strip and the purple burrow met in two straight cuts, and the city lay under the ground. Now the city stands far off behind the hill (paler, behind the leaves), and below the grass the ground is cut open: layers of paper earth with roots and stones (SoilCut.astro, drawn in code, no download) that end in the colour of the burrow (R07).
+- The burrow is dark at first and comes to light as it scrolls in (`--e`, opacity only). The way in through the stump is unchanged.
+- The hint above the stump sits on its own paper label, so it stays readable in front of the city.
+- Reduced motion: the soil's wavy foot hangs over the still fall page.
+- Checked by scrolling at 1900x900, 1280x720, 968x578, 768x1024, 390x844, 320x640 and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
