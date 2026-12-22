@@ -63,7 +63,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           <header class="title">
             <p class="kick">A picture book by {profile.person.name}</p>
             <h1 id="wl-title"><span>Thao in</span> <em>Wonderland</em></h1>
-            <p class="lede">Wonder, as in "I wonder why". Every project here began as a question.</p>
+            <p class="lede">Every project here began with “I wonder”.</p>
           </header>
           <nav class="ways" aria-label="Choose a way in">
             <a class="way big" href="#canopy" id="go-explore">
@@ -112,8 +112,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         <img class="lv front" src={cfr.src} srcset={cfr.srcset} sizes="100vw" width={cfr.w} height={cfr.h} alt="" loading="lazy" decoding="async" />
       </div>
       <div class="wrap">
-        <h2 id="wl-q">It starts with a question</h2>
-        <p class="sub">Pop a bubble. Thao will say what was inside.</p>
+        <h2 id="wl-q">I wonder…</h2>
+        <p class="sub">Pop a bubble to hear a question I keep asking.</p>
       </div>
       <div class="scene">
         <img class="city" src={city.src} srcset={city.srcset} sizes="100vw" width={city.w} height={city.h} alt="A pastel city of the near future, with wind turbines and green roofs" loading="lazy" decoding="async" />
@@ -130,7 +130,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
               </li>
             ))}
           </ul>
-          <p class="say ask" id="q-out" role="status" aria-live="polite" data-c="0"><span>Pop a bubble above my head.</span></p>
+          <p class="say ask" id="q-out" role="status" aria-live="polite" data-c="0"><span>A good question changes what you see.</span></p>
           <WlSprite name="thao-talk" class="sit" label="Thao pointing up at the bubbles above her head" />
           <button type="button" class="guide" id="guide" aria-describedby="stump-hint">
             <WlSprite name="bot-walk" class="carry" />
@@ -189,8 +189,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
       <div class="flies" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i style={`--fx:${(i * 37) % 100}%;--fy:${(i * 53) % 90}%;--fd:${4 + (i % 5)}s;--fw:${-(i * 0.7).toFixed(1)}s`}></i>)}</div>
       <div class="wrap">
         <div class="hallhead">
-          <h2 id="wl-hall">The hall of doors</h2>
-          <p class="sub">Newest first: what I made, what I learned, what I still do not know.</p>
+          <h2 id="wl-hall">Small wonders</h2>
+          <p class="sub">Five doors, newest first. Inside: what I asked, what I made and what I still wonder.</p>
         </div>
         <ol class="doors" role="list">
           {rooms.map(({ r, p, slug, q, c, door, shell, pic }: any) => (
@@ -225,8 +225,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     <section class="garden" id="garden" aria-labelledby="wl-garden">
       <div class="dawn" aria-hidden="true">{ncl.map((c, i) => <img class={`ncl n${i + 1}`} src={c.src} width={c.w} height={c.h} alt="" loading="lazy" decoding="async" />)}</div>
       <div class="wrap">
-        <h2 id="wl-garden">Your turn. <em>What do you wonder?</em></h2>
-        <p class="sub">Plant a question in the seed garden. It stays on this device. If you like, send it to me as well: I read every one.</p>
+        <h2 id="wl-garden">Your turn <em>to wonder.</em></h2>
+        <p class="sub">Plant one question. It stays on this device, unless you send it to me.</p>
         <form class="plant" id="plant">
           <label for="wq">Your question</label>
           <textarea id="wq" name="q" rows="3" maxlength="280" required placeholder="I wonder why..."></textarea>
@@ -241,7 +241,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
           <button type="submit" class="tk">Plant it</button>
         </form>
         <div class="planted" id="planted" hidden>
-          <p role="status" id="planted-msg">Planted. It is growing on this device.</p>
+          <p role="status" id="planted-msg">Planted. Good questions take time to grow.</p>
           <a class="tk send" id="send" href={`mailto:${mail}`}>Send it to Thao</a>
         </div>
       </div>

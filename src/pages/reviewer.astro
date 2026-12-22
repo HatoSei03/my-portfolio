@@ -9,7 +9,7 @@ import { u } from '../lib/url';
 const pub = profile.publications[0];
 const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf = wl('leaf-a'), letter = wl('letter'), cv = wl('cv');
 ---
-<Base title="Reviewer view: Le Ngoc Thao, Sustainable HCI" mode="reviewer" description={profile.site.goal}>
+<Base title="Reviewer view: Le Ngoc Thao, AI for sustainability" mode="reviewer" description={profile.site.goal}>
   <div class="rvw">
     <header class="hero">
       <img class="cl" src={cloud.src} width={cloud.w} height={cloud.h} alt="" aria-hidden="true" />
@@ -50,9 +50,14 @@ const thao = wl('thao-sit'), cloud = wl('cloud-1'), meadow = wl('meadow'), leaf 
       </section>
 
       <section class="note rv" aria-labelledby="how">
-        <h2 id="how">How I learned to work with people</h2>
+        <h2 id="how">How I am learning participatory design</h2>
         <p>{profile.participatory_intro}</p>
         <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.participatory.map((p: string) => <li>{p}</li>)}</ul>
+      </section>
+
+      <section class="note rv" aria-labelledby="fit">
+        <h2 id="fit">Where my work meets AISS</h2>
+        <ul class="leafy" style={`--leaf:url(${leaf.src})`}>{profile.fit.map((f: any) => <li><strong>{f.theme}.</strong> {f.have} <em>Still to learn:</em> {f.next}</li>)}</ul>
       </section>
 
       <section class="note rv" aria-labelledby="dir">

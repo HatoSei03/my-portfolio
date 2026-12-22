@@ -307,3 +307,12 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Grass follows the edge of the ground, leans with its slope and has its foot in the earth; no tuft on a path. Each tuft has its own fine roots right under it.
 - The big root sits under the tree stump at every width (a small script moves it when the layout changes); roots branch from their parent, thin out to a point and show only inside the earth. Stones lie inside one layer.
 - Checked at 2400, 1900, 1280, 968, 768, 390, 320 px and with reduced motion: no sideways scroll, no console errors. Not re-measured, as asked earlier.
+
+## 2026-12-22 · v0.6.8 (new tagline, AISS language)
+- Tagline and intro chosen by the owner: "Small questions, deep roots." They no longer name VR or HCI.
+- The programme's recurring terms (AISS site, Tallinn, Lusófona, Tampere) were compared with the site and the CV. They were added only where a project gives evidence. New section "Where my work meets AISS" on Reviewer and Low-carbon: each core area, what I have done, and what I still need to learn.
+
+## 2026-12-22 · v0.6.9 (the guide lines of the Explorer)
+- Owner's request: shorter lines with more meaning, playing on wonder, wonders, wonderful. The path now reads "I wonder…" (canopy), "Small wonders" (the five doors), "Your turn to wonder." (garden), "Stay wonder-full." (goodbye).
+- "Pop a bubble" was said three times on one screen; now once. Text only, no change to art or motion.
+- Checked at 1280x800 and 390x844 with reduced motion: no sideways scroll, no page errors.

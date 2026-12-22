@@ -10,19 +10,19 @@ person:
   github: https://github.com/HatoSei03
 
 site:
-  # provisional: owner picks from options on 2026-12-15; defaults = recommended options
-  tagline: Small interfaces, big roots.
+  # Tagline and intro chosen by the owner on 2026-12-22 (kept broad on purpose: no VR or HCI)
+  tagline: Small questions, deep roots.
   # Shown to search engines and link previews. Written for the reader, not as a brief to ourselves.
   goal: >-
     Portfolio of Le Ngoc Thao for the Erasmus Mundus programme AI for Sustainable Societies (AISS):
     five projects in VR, AI and design, with their methods, results and limits.
-  intro: I study how AI and VR can bring nature's side into decisions about a place, without putting words in its mouth.
+  intro: I want to build AI with the people it affects, so that better technology also means a better place to live.
   # "In 60 seconds" on the Reviewer and Low-carbon pages
   summary:
-    - "I trained in computer vision, and my B.Sc. thesis became a conference paper published by Springer. It showed that my system scored better. It could not tell me whether people would find it useful. That gap led me to human–computer interaction."
-    - "Since then I have worked on giving nature a voice in decisions, instead of showing it only as data. Miva imagined that voice for a national park in Vietnam. Hai-Lin, a VR study I designed in Taiwan, is built to test it for a wetland."
-    - "I also ask what the technology itself costs. Headsets and large AI models have a footprint, so “is it worth it?” is part of the question, and this site has a text-only version."
-  research_interests: Sustainable human–computer interaction (HCI); more-than-human design; human–AI interaction; embodied agents and virtual reality (VR).
+    - "I trained in computer vision, and my B.Sc. thesis became a conference paper published by Springer. It showed that my system scored better. It could not tell me whether people would find it useful. That gap led me to study what AI does for people, and not only what it can do."
+    - "Data-driven decisions about land can leave out biodiversity and the people who live there. Miva imagined a voice for a national park in Vietnam. Hai-Lin, a VR study I designed in Taiwan, is built to test whether such a voice changes what people notice, feel and decide."
+    - "Responsible AI also means asking what the technology itself costs. Headsets and large AI models have a footprint, so “is it worth it?” is part of the question, and this site has a text-only version."
+  research_interests: AI for sustainability; participatory and more-than-human design; responsible AI; human–AI interaction; immersive and conversational interfaces.
   xr_note: >-
     The skyline above is an illustration of my XR direction, not a demo. Immersive tools can stand in
     for trips and physical prototypes, but headsets, rendering and the networks behind them have a footprint
@@ -48,8 +48,9 @@ highlights:
       too small to change anything. This VR study compares Hai-Lin, an agent who speaks for the wetland, with a text dashboard that
       gives the same facts and options. I wrote the proposal, did the fieldwork and built the Unity prototype.
     points:
-      - "Grounded in the place: I interviewed two residents and a national park officer, and used a field observation form, so the scenarios start from local views."
-      - "Built for a fair comparison: 36 people will try both versions, in a counterbalanced order, and Hai-Lin never recommends an option."
+      - "Local stakeholders first: I interviewed two residents and a national park officer, and used a field observation form, so the scenarios start from local views."
+      - "Built for a fair comparison: 36 people will try both versions, in a counterbalanced order. This gives about 83% power to detect a medium effect."
+      - "Responsible by design: Hai-Lin never recommends an option, and never praises or judges a choice."
       - "Where it stands: the prototype runs and the pilot has started. Eye tracking is not accurate yet, and the main study needs ethics approval, so there are no results yet."
     tags: [xr, empathy, sustain, ai]
   - id: miva
@@ -58,8 +59,8 @@ highlights:
     when: Sep – Dec 2025
     role: Project Lead, three-person team
     summary: >-
-      Decisions about land often rest on detailed data about people but only estimates about wildlife, so nature's side is easily
-      left out. Miva is an imagined AI character that speaks for Cát Tiên when people make decisions about it. We were one of four finalists and the only team from outside Australia.
+      Data-driven decisions about land often rest on detailed data about people but only estimates about wildlife, so biodiversity is
+      easily left out. Miva is an imagined AI character that speaks for Cát Tiên when people make decisions about it. We were one of four finalists and the only team from outside Australia.
     points:
       - "I led the team, drew Miva by hand, wrote its story and co-presented the pitch in Sydney."
       - "Miva is speculative design: it was made to start a discussion, not to be used. It left us with hard questions about power, authenticity and the cost of AI, and the next project grew from them."
@@ -78,7 +79,7 @@ highlights:
     tags: [ai]
 
 # How the way of working changed from project to project, oldest first
-participatory_intro: "I am still learning participatory design. Each project showed me something I had missed."
+participatory_intro: "Each project showed me something I had missed."
 participatory:
   - "LOGiT (2024): we designed for patients we had imagined. One doctor confirmed that the problem was real, but no patient saw the app."
   - "JUJU (2024): we used our own app as visitors in Jeju. It was useful, but a team cannot be its own only test group."
@@ -90,9 +91,25 @@ participatory:
 direction:
   confirmed: true
   text:
-    - "In Taijiang, people told me how much they love their wetland, and that they feel too small to change anything. I want to develop AI for people like them: AI that helps a community be heard when its wetland or forest is being decided on, and does not speak over it."
-    - "My first step is small and practical. I wrote Hai-Lin's rules alone: no recommendation, no praise, no blame. I want to take them back to Taijiang, rewrite them with residents and park staff, and then test whether people trust the new Hai-Lin more and weigh their choices more carefully. The AI should also be light enough to be worth its own footprint."
-    - "I can already build a prototype and plan an experiment. I still need to learn how to design with a community, and how to read the environmental data behind its story. AISS teaches both, side by side with AI. My projects have brought me to this door, and AISS is the key I am missing."
+    - "In Taijiang, people told me how much they love their wetland, and that they feel too small to change anything. I want to develop AI that supports active citizenship: it helps a community be heard when its wetland or forest is being decided on, and it does not speak over that community."
+    - "My first step is small and practical. I wrote Hai-Lin's rules alone: no recommendation, no praise, no blame. I want to take them back to Taijiang, rewrite them with residents and park staff through participatory design, and then test whether people trust the new Hai-Lin more and weigh their choices more carefully. The AI should also be light enough to be worth its own footprint."
+    - "I can already build a prototype and plan an experiment. I still need to learn how to design with a community, and how to read the environmental data behind its story. AISS teaches both, side by side with AI: Civic Engagement, Sustainable Design, Geographic Information Systems and statistics are all in its study plan. My projects have brought me to this door, and AISS is the key I am missing."
+
+# How the projects meet the core areas of AISS (tuni.fi, aissprogram.eu and ulusofona.pt, read 2026-12-22). `have` is evidence from the
+# project pages; `next` is what the author has not done yet. Shown on Reviewer and Low-carbon.
+fit:
+  - theme: AI and data science
+    have: "A text-to-3D pipeline tested on 50 prompts, including the score that became worse (3DGS). A conversational assistant grounded in our own dataset about Jeju (JUJU)."
+    next: "statistics and geographic data, to understand a real environment and not only a generated one."
+  - theme: Sustainable digital societies
+    have: "Follow-up care at home, aimed at Sustainable Development Goals 3 and 11 (LOGiT). Visitors guided to local shops (JUJU). Biodiversity brought into decisions about land (Miva, Hai-Lin)."
+    next: "measuring impact. None of these projects has shown a social or environmental effect yet."
+  - theme: Active citizenship and participatory design
+    have: "Interviews with two residents and a park officer before the design (Hai-Lin)."
+    next: "designing with a community from the first day, as partners."
+  - theme: Ethics and responsible AI
+    have: "Written rules for what an agent must not say: no recommendation, no praise, no blame (Hai-Lin)."
+    next: "checking these rules with the people of the place the agent speaks for."
 
 publications:
   - authors: Ngoc-Thao Le, Cat-Thanh Hoang-Le, and Quoc-Ngoc Ly
@@ -109,7 +126,7 @@ values_todo: Values to be added by the author.
 # Skills shown with the project that proves them (Reviewer and Low-carbon pages)
 skills_by_evidence:
   - { group: Research, text: "experimental design, interviews and field observation (Hai-Lin); quantitative evaluation (3DGS); speculative design (Miva)" }
-  - { group: Building, text: "VR prototyping in Unity (Hai-Lin); generative AI and 3D reconstruction (3DGS); prompt and retrieval design (JUJU)" }
+  - { group: Building, text: "immersive (VR) prototyping in Unity (Hai-Lin); generative AI and 3D reconstruction (3DGS); conversational AI with prompt and retrieval design (JUJU)" }
   - { group: Design, text: "character and story design (Miva, Hai-Lin); personas (LOGiT); app interfaces (JUJU, LOGiT)" }
   - { group: Languages, text: "Vietnamese (native); English (IELTS Academic 6.5)" }
 skills:
@@ -191,13 +208,13 @@ bot:
 
 # "Thao in Wonderland" Explorer (2026-12-21). Every line here is a DRAFT the owner will rewrite in their own voice.
 wonderland:
-  hello: "Hi, I'm Thao. I collect questions."
+  hello: "Hi, I'm Thao. I\u00a0wonder\u00a0a\u00a0lot."
   canopy:
     - "Why do we design for nature without asking nature?"
     - "Who speaks for a place that cannot speak?"
     - "What should a good interface leave behind?"
   fall:
-    - "Down the little door we go."
+    - "Down we go, past the easy answers."
     - "Some questions grew into projects."
     - "Every project left me with a better question."
   # one question per door, by project slug
@@ -209,7 +226,7 @@ wonderland:
     logit: "What happens to patients after they leave hospital?"
   bot:
     gate: "Psst. Bring a question."
-    canopy: "Pop a bubble, then follow me through the little door."
-    hall: "Every door grew from a question. Pick one."
+    canopy: "Curious? Follow me down\u00a0to\u00a0the\u00a0roots."
+    hall: "Five doors. Which one makes you curious?"
     garden: "Your turn. Plant a question, I'll water it."
-    bye: "See you next season."
+    bye: "Stay wonder-full."
