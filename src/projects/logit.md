@@ -149,7 +149,7 @@ Our team presented LOGiT at the Southern region Demo Day of GDSC Hackathon Vietn
 ## What I learned
 
 :::cards
-- **Design for two sides.** Patients want reassurance and simple reminders; doctors want fewer, clearer alerts. A feature that helps one side can overload the other, for example too many symptom reports.
+- **Design for more than one stakeholder.** Patients want reassurance and simple reminders; doctors want fewer, clearer alerts. A feature that helps one side can overload the other, for example too many symptom reports.
 - **Health data needs more than a secure database.** We relied on Firebase security, but a real system would also need clear rules on consent, who sees what, and what happens if an urgent symptom is missed.
 - **Personas are not people.** Our personas were reasonable guesses, checked only by one doctor. It took me until Hai-Lin, in 2026, to really act on this lesson and let interviews and fieldwork shape the design.
 - **Sustainability is also social.** Fewer unnecessary trips and hospital stays save patients time and money and ease pressure on health workers. This was my first project framed around the Sustainable Development Goals.

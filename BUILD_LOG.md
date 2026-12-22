@@ -269,3 +269,7 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - CV, second pass: every project now runs from problem to solution to outcome in fewer words. The research questions stay on Hai-Lin and Miva; the door questions are no longer in the CV.
 - CV and site now use the same project titles, the same problem statements and the same spelling (Vietnam). The LOGiT page explains why patients bypass local clinics; worry as a reason is marked as the team's own reading.
 - Source dates checked against project dates (owner's request). LOGiT: the 2026 article was replaced by a 2019 study, and the VietnamPlus date corrected to 2022. JUJU: the Accenture report was removed, because it came out two days before the final. Miva: dates added to two articles.
+
+## 2026-12-22 · v0.6.5 (new tagline, AISS language)
+- Tagline and intro chosen by the owner: "Small questions, deep roots." They no longer name VR or HCI.
+- The programme's recurring terms (AISS site, Tallinn, Lusófona, Tampere) were compared with the site and the CV. They were added only where a project gives evidence. New section "Where my work meets AISS" on Reviewer and Low-carbon: each core area, what I have done, and what I still need to learn.

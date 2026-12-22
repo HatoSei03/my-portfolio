@@ -129,7 +129,7 @@ The user enters dates, budget, number of people and daily hours. The AI suggests
 
 @fig demo-plan
 
-### Chatbot
+### Conversational assistant
 
 A travel assistant that answers questions about Jeju. Its answers draw on a dataset we built about Jeju's places, food and events (retrieval-augmented generation).
 
@@ -176,7 +176,7 @@ The final hackathon and demo day took place in Jeju, South Korea, on 27 – 29 S
 - **AI should suggest, people should decide.** Travellers who plan their own trips want control over them. So the AI makes a first plan, and the user can change every part of it.
 - **A travel AI can be confidently wrong.** We grounded the chatbot in our own Jeju dataset to reduce this, but we did not measure how much it helped. A real product would need checks before it sends someone to a closed restaurant.
 - **"Sustainable tourism" needs a clearer meaning.** Our vouchers send visitors to local shops, which is meant to support the local economy. But Jeju already struggles with too many tourists: in 2024 the island discussed an eco-tourism tax because of pollution and sewage from more than 10 million visitors a year. An app that makes travel easier could add to that pressure. Today I would design JUJU to spread visitors across quieter places and seasons, and I would measure whether it does.
-- **Language access is a design issue.** For a visitor who cannot read Korean, a menu or a bus sign is a real barrier. Translating it from a photo is a small feature, but it can make travelling alone less stressful.
+- **Language access is part of accessibility.** For a visitor who cannot read Korean, a menu or a bus sign is a real barrier. Translating it from a photo is a small feature, but it can make travelling alone less stressful.
 - **Using what you built.** In Jeju we became our own users and planned our trips with JUJU. It showed us quickly where a plan felt rushed or a route made no sense. It also showed me why a team cannot be its own only test group.
 - **Learning from the room.** We were the only Vietnamese team among the final 15. Watching the international teams pitch taught me a lot about how to present an idea and which new tools other teams were using.
 :::

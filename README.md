@@ -1,4 +1,4 @@
-# Le Ngoc Thao: Sustainable HCI portfolio (v0)
+# Le Ngoc Thao: portfolio in AI for sustainability (v0)
 
 A small static site (Astro) for an AISS application, offered in three modes: **Reviewer** (60-second page),
 **Explorer** (scroll from the canopy to the roots) and **Low-carbon** (text only). Rules: [AGENTS.md](AGENTS.md).
