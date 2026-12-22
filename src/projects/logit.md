@@ -74,11 +74,11 @@ figures:
 
 ## The problem
 
-Upper-level hospitals in Vietnam are overloaded. In 2023, news reports described patients leaving home at 3 or 4 am to queue for a check-up. The queue is only the visible part of the problem. Many patients bypass local clinics and travel to these hospitals, even when they could be treated closer to home. According to Ministry of Health data from 2015, this was true for 54 to 65% of patients at central hospitals (cited in Hoa et al., 2019).
+Upper-level hospitals in Vietnam are overloaded. In 2023, news reports described patients leaving home at 3 or 4 am to queue for a check-up. The queue is only the visible part of the problem. Many patients bypass local clinics and travel to these hospitals, even when they could be treated closer to home. According to a 2015 Ministry of Health review, this was true for 54 to 65% of patients at central hospitals (cited in Hoa et al., 2019).
 
 Why do they go so far? Hoa et al. explain that patients expect better care at large hospitals, and suggest that some are unsure how severe their condition is. Our team saw the same worry: when patients cannot judge a symptom, they want a big hospital to check it. This was our reading of the problem, and we did not measure it.
 
-We chose one part of this problem: what happens after patients leave hospital.
+We chose one part of this problem: what happens after patients leave hospital. We saw four difficulties:
 
 - They forget the details of their symptoms by the time they see the doctor again.
 - They forget their medicine or take the wrong dose.
