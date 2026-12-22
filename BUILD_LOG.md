@@ -355,3 +355,7 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - **Change**: `participatory` (Next), `direction`, `fit` and `skills_by_evidence` rewritten; three lines in `hailin.md` aligned; skill cards
   go from four to six groups, so the grid is three columns wide. CV skills updated to match. Every claim comes from a project page or the CV.
 - Cost: text and one CSS value only; page size not measured again.
+
+### 2026-12-22 · v0.6.15 · JUJU: the owner pitched at the final
+- **Owner's words**: "mình pitch ở JUJU". Added to the JUJU role list and credits, the skills list and the CV.
+- Cost: text only; page size not measured again.

@@ -118,6 +118,7 @@ A published survey fits this picture. In spring 2024, a few months before the ha
 - **Prompt design** for the itinerary planner, which the three of us built together.
 - **Retrieval (RAG).** I built the Jeju dataset and connected it to the chatbot, so that its answers are based on real places and events.
 - **UI design** of the app.
+- **Pitch.** I pitched JUJU to the judges at the final in Jeju.
 
 ## What we built
 
@@ -188,6 +189,6 @@ The final hackathon and demo day took place in Jeju, South Korea, on 27 – 29 S
 - The Korea Times (15 March 2024). Jeju Island considers introducing eco-tourism tax. [koreatimes.co.kr](https://www.koreatimes.co.kr/southkorea/society/20240315/jeju-island-considers-introducing-eco-tourism-tax)
 :::
 
-**Credits.** Team HKKT: Võ Minh Khôi (full-stack development, photo translation), Văn Tuấn Kiệt (LLM chat assistant) and Lê Ngọc Thảo (team lead, business analysis, prompt and RAG design, UI design). All three of us built the personalised itinerary planner together. Bui Quoc Huy, our fourth member in the qualifying rounds, helped shape the early AI direction and did not take part in the final. Built with Flutter, Firebase and Upstage Solar models (chat, document parsing, translation, embeddings).
+**Credits.** Team HKKT: Võ Minh Khôi (full-stack development, photo translation), Văn Tuấn Kiệt (LLM chat assistant) and Lê Ngọc Thảo (team lead, business analysis, prompt and RAG design, UI design, pitch). All three of us built the personalised itinerary planner together. Bui Quoc Huy, our fourth member in the qualifying rounds, helped shape the early AI direction and did not take part in the final. Built with Flutter, Firebase and Upstage Solar models (chat, document parsing, translation, embeddings).
 
 **Images.** The clips are cropped from our demo video, which also uses third-party background footage credited as "Mesmerizing Time". That footage is not used on this page. The maps in the app screens are Google Maps. The pitch photo and the group photo were taken by the organisers of the Global AI Week AI Hackathon and are used here with credit. The store data in the app is real, and the vouchers shown in the demo are samples. {{draft: where the place photos in the app screens came from}}

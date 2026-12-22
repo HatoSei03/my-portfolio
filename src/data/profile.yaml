@@ -129,7 +129,7 @@ skills_by_evidence:
   - { group: AI and data, text: "generative AI and 3D reconstruction (3DGS); prompt and retrieval (RAG) design (JUJU); building datasets and test sets (JUJU, 3DGS); fine-tuning a recognition model (Vietnam Datathon 2023)" }
   - { group: Design, text: "personas (JUJU, LOGiT); app interfaces (JUJU, LOGiT); character design (Miva, Hai-Lin); scenarios and storytelling (Miva, Hai-Lin); speculative design (Miva); poster and video (Miva)" }
   - { group: Prototyping, text: "immersive (VR) prototyping in Unity (Hai-Lin); 3D character animation (Hai-Lin); eye-tracking set-up and data logging (Hai-Lin); web features for itineraries and coupons (S:Tour)" }
-  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); leading teams of five to two First Prizes (S:Tour, Vietnam Datathon 2023); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, Hai-Lin); teaching and event hosting (Sumato Academy, Goethe-Institut)" }
+  - { group: Leadership and communication, text: "leading a team (Miva, JUJU); leading teams of five to two First Prizes (S:Tour, Vietnam Datathon 2023); product management (LOGiT); business analysis (JUJU, LOGiT); presenting to juries and research groups (Miva, JUJU, Hai-Lin); teaching and event hosting (Sumato Academy, Goethe-Institut)" }
   - { group: Tools and languages, text: "Python, PyTorch, OpenCV, C#, C++, Unity, Flutter, Firebase, Figma, Adobe Illustrator, Git; Vietnamese (native); English (IELTS Academic 6.5)" }
 skills:
   methods: experimental design, interviews, field observation, questionnaires, personas, scenario and speculative design, quantitative evaluation
