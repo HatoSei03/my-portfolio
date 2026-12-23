@@ -6,15 +6,31 @@ import { projects } from '../lib/project';
 import { u } from '../lib/url';
 // the same five, in the same order, as the doors in the Explorer
 const five = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
+// Size of this page, measured with scripts/measure.mjs's method (2026-12-22). A fixed number, because the page has no script to count it.
+// Measure again when the text changes a lot.
+const KB = 39;
 const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map((n: any) => [n.id, n]));
 ---
-<Base title="Low-carbon view: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
+<Base title="Light path: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
   <div class="wrap">
-    <p class="kick">The light path: text only</p>
+    <p class="kick">The light path: low-carbon, text only</p>
     <h1>{profile.person.name}</h1>
     <p><strong>{profile.site.tagline}</strong> {profile.site.intro}</p>
     {profile.site.summary.map((p: string) => <p>{p}</p>)}
-    <p class="why">This is the text-only edition: the same content as the Explorer, with no images, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a></p>
+    <p class="why">This is the text-only edition: the same content as the Explorer, with no image files, no animation, no scripts and no web fonts. <a href={u('explorer/')}>The picture-book version</a> · <a href="#why">Why there is a light path</a></p>
+    {/* The Explorer's seed pouch, drawn in code so that nothing extra is downloaded: a corner badge on wide screens, a small card in the text elsewhere */}
+    <a class="pouch" href="#why">
+      <svg viewBox="0 0 48 64" width="42" height="56" aria-hidden="true">
+        <path d="M24 38V18" stroke="#5fa98a" stroke-width="2.5" />
+        <path d="M24 32q-9 0-10-7 9-1 10 7M24 27q9 0 10-7-9-1-10 7" fill="#8cc79a" />
+        <g fill="#f5cb62"><circle cx="24" cy="5" r="4.5" /><circle cx="30" cy="9.5" r="4.5" /><circle cx="27.7" cy="16" r="4.5" /><circle cx="20.3" cy="16" r="4.5" /><circle cx="18" cy="9.5" r="4.5" /></g>
+        <circle cx="24" cy="11" r="3.5" fill="#fff3cf" />
+        <path d="M14 41q-10 8-7 17 2 5 17 5t17-5q3-9-7-17z" fill="#c3a5da" />
+        <path d="M11 35q3 3 6 1t7 1 7-1 6-1q0 7-4 8H15q-4-1-4-8z" fill="#a987c6" />
+      </svg>
+      <span class="n">{KB} KB</span>
+      <span class="tip"><strong>Seed pouch</strong> This page loads about {KB}&nbsp;KB, so the flower stays in bloom. The Explorer loads about 1.1 MB at first, and its plant shrinks as you read on. <span class="how">How the data is counted</span></span>
+    </a>
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
     <h2>My research questions</h2>
@@ -80,6 +96,31 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <p>Draft: {profile.seedbank_todo}</p>
     END OF HIDDEN SECTION */}
 
+    <h2 id="why">Why there is a light path</h2>
+    <p>A portfolio about sustainability should also look at its own cost. Blevis (2007) argues that sustainability should be a central focus of interaction design. Preist, Schien and Blevis (2016) add that common design habits, such as always offering the richest version, push servers and networks to keep growing. So I leave the choice to you: the picture book when you want the story, or this page when you only need the content.</p>
+    <ul>
+      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads about {KB}&nbsp;KB. The Explorer loads about 1.1 MB at first and 1.7 MB if you scroll to the end. On a laptop-sized screen, it loads about 1.2 MB and 1.9 MB (measured on 22 December 2026).</li>
+      <li><strong>Compared with other websites.</strong> In July 2025, the median home page was about 2.6 MB on mobile and 2.9 MB on desktop (HTTP Archive). The first load of the Explorer is less than half of that, and it stays below the median even after you scroll to the end.</li>
+      <li><strong>Lighter, but still a picture book.</strong> I want the Explorer to be beautiful and enjoyable to read, so I looked for savings that do not spoil it: well-compressed image formats, smaller pictures for smaller screens, pictures that load only when you scroll near them, and very little code. Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
+      <li><strong>How the data is counted.</strong> The seed pouch in the corner of the Explorer adds up the size of the files that your browser has loaded for that page: text, images, fonts and code. They are counted at their compressed size, as they travel over the network. My figures above come from the same kind of count, on a first visit with nothing saved in the browser. The number in the pouch on this page is one of them: it is fixed, because this page has no script to count with.</li>
+      <li><strong>From data to carbon.</strong> More data means more work for servers, networks and devices, so a heavier page usually has a larger footprint. That is why the plant in the pouch shrinks as the Explorer loads more. With the Sustainable Web Design Model and the world-average electricity mix, the first load of the Explorer is estimated at about 0.16 g of CO₂e, and this page at less than 0.01 g. This is an estimate from data transfer alone, not a measurement of real emissions.</li>
+    </ul>
+    <h3>Sources</h3>
+    <ul class="refs">
+      <li>Blevis, E. (2007). Sustainable interaction design: Invention &amp; disposal, renewal &amp; reuse. <em>CHI 2007</em>, 503–512. <a href="https://doi.org/10.1145/1240624.1240705">doi:10.1145/1240624.1240705</a></li>
+      <li>Preist, C., Schien, D., &amp; Blevis, E. (2016). Understanding and mitigating the effects of device and cloud service design decisions on the environmental footprint of digital infrastructure. <em>CHI 2016</em>, 1324–1337. <a href="https://doi.org/10.1145/2858036.2858378">doi:10.1145/2858036.2858378</a></li>
+      <li>Barret, R., &amp; Indigo, J. (2026). <a href="https://almanac.httparchive.org/en/2025/page-weight">Page weight</a>. In <em>The 2025 Web Almanac</em>, chapter 14. HTTP Archive.</li>
+      <li>W3C Sustainable Web Interest Group (2026). <a href="https://www.w3.org/TR/2026/DNOTE-web-sustainability-guidelines-20261016/">Web Sustainability Guidelines</a>. Group Note Draft, 16 October 2026.</li>
+      <li>Sustainable Web Design (2024). <a href="https://sustainablewebdesign.org/estimating-digital-emissions/">Estimating digital emissions</a>, version 4.</li>
+    </ul>
+
+    <h2 id="credits">Credits</h2>
+    <ul>
+      <li><strong>Music in the Explorer:</strong> “Bring Me The Sky” by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a>. I shortened the silence at both ends, evened out the volume and compressed the file for the web.</li>
+      <li><strong>Illustrations in the Explorer:</strong> AI-generated with ChatGPT from my prompts, then selected and edited by me. They are not hand-drawn.</li>
+      <li><strong>Fonts and code:</strong> Fraunces and Nunito (SIL Open Font License 1.1), and Astro (MIT). I built the site with Claude (Anthropic) as a coding assistant.</li>
+    </ul>
+
     <h2>Contact</h2>
     <p><a href={`mailto:${profile.person.email}`}>{profile.person.email}</a> · <a href={profile.person.linkedin}>LinkedIn</a> · <a href={profile.person.github}>GitHub</a> · <a href={u(profile.site.cv_href)}>CV (PDF)</a></p>
   </div>
@@ -90,7 +131,22 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   .kick { margin: 0; font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: #5a4d9a; }
   h1 { margin-top: .2rem; }
   h2 { margin-top: 2rem; padding-bottom: .2rem; border-bottom: 3px dotted var(--lilac); }
+  .refs { font-size: .95rem; }
+  .refs a { overflow-wrap: anywhere; }
   .why { padding: .8rem 1rem; border-radius: 18px; background: #f4eeff; }
+  .pouch { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; align-items: center; justify-items: center; padding: .7rem 1rem; border-radius: 18px; background: #fffbf5; box-shadow: 0 0 0 3px #c9b6f2; color: #3e3552; text-decoration: none; }
+  .pouch .n { grid-column: 1; font-size: .8rem; font-weight: 800; }
+  .pouch .tip { grid-column: 2; grid-row: 1 / span 2; font-size: .95rem; line-height: 1.45; }
+  .pouch .tip strong { display: block; }
+  .pouch .how { font-weight: 700; color: #4b3a8c; text-decoration: underline; }
+  @media (min-width: 72rem) {
+    .pouch { position: fixed; left: .6rem; bottom: .6rem; z-index: 44; display: block; padding: .3rem .5rem .2rem; text-align: center; }
+    .pouch svg { display: block; margin: 0 auto; }
+    .pouch .tip { position: absolute; left: 0; bottom: 100%; width: 15rem; margin-bottom: .7rem; padding: .8rem 1rem .9rem; border-radius: 18px; background: #fffbf5; box-shadow: 0 0 0 3px #c9b6f2; text-align: left; visibility: hidden; }
+    .pouch .tip::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: .8rem; }
+    .pouch .how { display: block; margin-top: .4rem; }
+    .pouch:hover .tip, .pouch:focus-visible .tip { visibility: visible; }
+  }
   article { margin-bottom: 1.2rem; padding: 1rem 1.2rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }
   article h3 { margin-top: 0; }
   details { margin: 0 0 1rem; padding: 0 1rem; border-radius: 22px; background: #fff; box-shadow: 0 0 0 3px #efe8ff; }

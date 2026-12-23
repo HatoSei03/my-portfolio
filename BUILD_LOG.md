@@ -381,3 +381,46 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   programming languages by proficiency ("Python, C++, Dart, C#"). Wording agreed before the edit. "Juries" became "judges".
 - **Web** row says "with AI agent support", because agents helped to write that code. Versions of Meta Quest are not named (not remembered).
 - CV updated to match. Cost: text only; page size not measured again.
+
+### 2026-12-22 · v0.6.20 · Design notes private; Low-carbon explains itself; music credit
+- **Owner's words**: the mentor advised "không nên để design note public trên web, chỉ nên giữ cho riêng mình"; the reason for a low-carbon version
+  should be explained briefly on that page, with the related frameworks and papers. Credit line for the music given by the owner.
+- **Change**: the notes moved to `_design-notes.astro` (not built); `/design-notes/` now redirects to `/low-carbon/#why`. Low-carbon has "Why there
+  is a low-carbon version" (four sources, each checked) and "Credits" (music, AI illustrations, fonts, code). The Explorer shows the music credit
+  at the end. Footer link "Design notes" became "Credits".
+- **Measured** (headless Chromium, 390x844 @2x, fresh cache, text gzip-estimated, until the network is idle):
+  Low-carbon 37.5 KB in 3 requests; Explorer 1,047.3 KB in 63 requests at first and 1,459.5 KB in 95 requests after scrolling to the end.
+
+### 2026-12-22 · v0.6.21 · Correct tool in the art credit
+- **Owner's correction**: the site illustrations were made with ChatGPT, not Nano Banana 3 (the tool planned in the art brief). Credits, README and
+  AGENTS.md corrected. Hai-Lin (Nano Banana 2, Hyper3D, AccuRIG) is a different artwork and is unchanged.
+- Cost: text only.
+
+### 2026-12-22 · v0.6.22 · Seed pouch explains itself; "Low-carbon" is now "Light path"
+- **Owner's words**: "khi hover vào chỗ đo dung lượng, chưa có sự giải thích nào. Low carbon nên đổi thành tên nhất quán với the light path".
+- **Change**: a small card opens on hover and on keyboard focus and says what the number means; it replaces the browser's slow `title` hint. The
+  mode is called "Light path" in the top bar, on the start page and on its own page. The address `/low-carbon/` stays, so links keep working.
+- Cost: one CSS transition (opacity, transform), no new files.
+
+### 2026-12-22 · v0.6.23 · Seed pouch: a heavier page shrinks the plant; how the data is counted
+- **Owner's words**: "dung lượng càng nặng là càng high-carbon chứ? Nếu ghi plant grows thì nó lại mang nghĩa tích cực quá không? Ở light path hay
+  thông tin tooltip chưa giải thích cách tính dung lượng này".
+- **Change**: the five pouch pictures now run from the flower to the empty pouch (same files, reverse order; steps at 900, 1200, 1500 and 1800 KB). The card and the Light path page say
+  how the number is counted and how data relates to carbon.
+- **Numbers**: CO2.js, Sustainable Web Design Model v4, global-average grid: 1,047.3 KB = 0.159 g CO2e; 37.5 KB = 0.006 g CO2e. Estimates from bytes only.
+
+### 2026-12-22 · v0.6.24 · A seed pouch on the Light path too
+- **Owner's words**: "update seedpouch cho tab light path luôn, để thấy sự khác biệt".
+- **Change**: the same pouch, always in flower, with 39 KB. It is an inline drawing (SVG) and the card opens with CSS only, so the page still has no
+  image files and no scripts; "no images" became "no image files". The number is fixed (`KB` in `low-carbon.astro`) and must be measured again when the
+  text changes a lot. On narrow screens the pouch is a small card in the text, where it covers nothing and needs no hover.
+- **Measured**: 38.6 KB in 3 requests (headless Chromium, fresh cache, text gzip-estimated), before 37.8 KB.
+
+### 2026-12-22 · v0.6.25 · How heavy is a normal website? A comparison, and a corrected number
+- **Owner's words**: "bổ sung thêm bình thường 1 website bao nhiêu data, để cho thấy mode explorer của tôi không quá nặng, tôi cũng đã cố gắng tối ưu nhưng
+  vẫn đảm bảo UI UX thu hút, aesthetic". Added to the Light path page and, in one line, to the pouch card.
+- **Source**: HTTP Archive, Web Almanac 2025, chapter 14: median home page 2,559 KB (mobile) and 2,862 KB (desktop), July 2025. One sentence of that chapter
+  says 2,362 KB for mobile; the two figures, the rounded text (2.6 MB) and the growth rate agree on 2,559, so that one is used.
+- **Correction**: the "1.4 MB after scrolling" of v0.6.20 was too low, because the test scrolled faster than the pictures could load. Measured again with bytes
+  really sent (gzip server, Chrome DevTools `encodedDataLength`, slow scroll, fresh cache): 390x844 @2x 1,059 KB first, 1,671 KB at the end; 1376x768 1,222 KB
+  first, 1,876 KB at the end. The number in the pouch agrees within 1%.

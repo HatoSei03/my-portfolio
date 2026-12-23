@@ -11,7 +11,7 @@ const site = Astro.site ?? new URL('https://hatosei03.github.io');
 const modes = [
   // Reviewer hidden (2026-12-22): { id: 'reviewer', label: 'Reviewer', href: u('reviewer/') },
   { id: 'explorer', label: 'Explorer', href: u('explorer/') },
-  { id: 'low-carbon', label: 'Low-carbon', href: u('low-carbon/') },
+  { id: 'low-carbon', label: 'Light path', href: u('low-carbon/') },
 ];
 ---
 <!doctype html>
@@ -59,7 +59,7 @@ const modes = [
       </div>
     )}
     <footer class="footer">
-      <a href={u('design-notes/')}>Design notes</a>
+      <a href={u('low-carbon/') + '#credits'}>Credits</a>
       <a href={u(profile.site.cv_href)}>CV (PDF)</a>
       <a href={`mailto:${profile.person.email}`}>Contact</a>
     </footer>

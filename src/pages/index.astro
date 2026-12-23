@@ -11,7 +11,7 @@ const cards = [
   // { id: 'reviewer', art: "clock", title: 'Reviewer', time: '60 seconds', text: 'The short version: who I am, three projects, how I work with people, what I want to study next, and my CV.', href: u('reviewer/') },
   // The gate text once also named "the mushroom network and the seed vault"; restore it together with those sections (hidden 2026-12-20).
   { id: 'explorer', art: 'door-big', title: 'Explorer', time: '5 to 10 minutes', text: 'Thao in Wonderland: a pop-up picture book. Pop a question, fall through the roots, open one door per project, plant a question of your own.', href: u('explorer/') },
-  { id: 'low-carbon', art: 'door-leaf', title: 'Low-carbon', time: 'lightest', text: 'The same content as text only: no images, no animation, no scripts.', href: u('low-carbon/') },
+  { id: 'low-carbon', art: 'door-leaf', title: 'Light path', time: 'under 40 KB', text: 'The low-carbon version: the same content as text only, with no image files, no animation and no scripts.', href: u('low-carbon/') },
 ];
 const meadow = wl('meadow'), sun = wl('sun');
 ---
@@ -37,7 +37,7 @@ const meadow = wl('meadow'), sun = wl('sun');
           </li>
         ))}
       </ul>
-      <p class="note enter" style="--i:7">This site is itself a small piece of sustainable interaction design. <a href={u('design-notes/')}>Design notes</a> explain what it costs and what I traded off.</p>
+      <p class="note enter" style="--i:7">This site is itself a small piece of sustainable interaction design. <a href={u('low-carbon/') + '#why'}>Why there is a light path</a></p>
     </div>
     <img class="meadow" src={meadow.src} srcset={meadow.srcset} sizes="100vw" width={meadow.w} height={meadow.h} alt="" aria-hidden="true" />
   </section>
@@ -46,7 +46,7 @@ const meadow = wl('meadow'), sun = wl('sun');
   try {
     const m = localStorage.getItem('mode');
     const el = document.getElementById('last');
-    const names: Record<string, string> = { explorer: 'Explorer', 'low-carbon': 'Low-carbon' };
+    const names: Record<string, string> = { explorer: 'Explorer', 'low-carbon': 'Light path' };
     if (m && names[m] && el) { el.textContent = `Last time you chose ${names[m]}.`; el.hidden = false; }
   } catch (e) {}
 </script>
