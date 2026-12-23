@@ -424,3 +424,33 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - **Correction**: the "1.4 MB after scrolling" of v0.6.20 was too low, because the test scrolled faster than the pictures could load. Measured again with bytes
   really sent (gzip server, Chrome DevTools `encodedDataLength`, slow scroll, fresh cache): 390x844 @2x 1,059 KB first, 1,671 KB at the end; 1376x768 1,222 KB
   first, 1,876 KB at the end. The number in the pouch agrees within 1%.
+
+### 2026-12-23 · v0.6.26 · Structured by the AISS portfolio criteria
+- **Owner's request**: structure the information by the programme's criteria, so the committee can follow the portfolio. Alumni told the owner that a website link is accepted.
+- Every work now opens with the same card, "At a glance": background, my contribution, the skills the project needed with what I did for each, outcome (`brief:` in `src/projects/*.md`, `Brief.astro`). It is on the project pages and, as text, on Low-carbon. The words are shortened from the full studies; nothing new is claimed, and what was not tested is said.
+- Start page: "Five works at a glance", with role and skills per work. Project pages say "Work 1 of 5" and lead to the next work.
+- Fixed: two elements shared one id on the Hai-Lin page.
+- Source of the criteria: aissprogram.eu/application-procedure and tlu.ee/en/dt/aiss, read 2026-12-23.
+- Checked in Chromium at 1280, 390 and 320 px: 7 pages, no broken internal links, no sideways scroll, no page errors. Not re-measured, as asked earlier.
+
+### 2026-12-23 · v0.6.27 · One start button in the Explorer; footer keeps only Credits
+- **Owner's words**: "trong tab explorer lại có cửa explorer nữa thì không logic"; "footer chỉ giữ credits thôi"; "Trong credits có ghi phần music rồi, không cần ghi ở ngoài nữa".
+- **Change**: the Explorer door on the gate is now a "Start the story" button; the leaf door to the Light path stays, smaller. The Explorer's door is only on the start page. The footer lost CV and Contact, which stay at the end of the Explorer and on the Light path. The music line and the second Credits link at the end of the Explorer are gone; the full music credit (title, artist, licence, changes) stays in Credits, one click away in the footer.
+- Cost: one picture less on the first screen of the Explorer. Not re-measured, as asked earlier.
+
+### 2026-12-23 · v0.6.28 · The first visit to the Explorer: right order, less lag
+- **Owner's words**: "khi tôi check qua web incognito thì tab explorer khá lag, nó xuất hiện các object trong sách trước cả việc lật trang sách"; the committee will probably look only once, so the first visit must not go wrong.
+- **Cause**: the opening ran on fixed delays and started after 3 s at most, ready or not. The inside of the book could be painted before its cover, and the pop-ups could rise before the page had landed. While scrolling, every step rewrote variables on the whole page.
+- **Order**: each step now waits for the one before it. The closed book appears when its cover is ready, opens when every picture inside is ready, and the pop-ups rise when the last leaf has landed. If a picture is missing, it is tried once more and then left out; the order stays. If the tab is in the background, the book waits for the reader.
+- **Loading**: cover, book pictures and fonts go first; pictures further down load two screens ahead of the reader once the book is open.
+- **Scrolling**: the fall updates only itself and only when something changes; loops rest while out of sight. In the fall, on a computer slowed 4 times: typical frame 33 ms before, 17 ms after; slowest 5 % 83 ms before, 17 to 33 ms after (headless Chromium, 1280x720).
+- `vercel.json`: art, fonts and music may stay in the browser for a day, hashed files for a year.
+- Checked in Chromium only: 0.4 to 50 Mbps, slow computer, phone size, a dropped and a missing picture, pausing halfway, reduced motion, starting at once. Never a pop-up before the page had landed. Not checked in Safari, Firefox or on a real phone. `measure.mjs` and Lighthouse not run, as asked earlier.
+
+### 2026-12-23 · v0.6.29 · "Next" is about learning research
+- **Owner's words**: the next step should be about "học research sâu hơn để có thể kiểm chứng các giả thiết mà tôi từng đặt ra, hoặc tìm ra hướng đi tốt hơn cho
+  sustainability", together with residents who help define the problem, shape the agent and judge the result.
+- **Change**: the "Next" card now says what the author wants to learn (deeper research), what for (test the hypotheses or find a better direction) and with whom. One matching sentence in "What I want
+  to study next".
+- **Sizes corrected**: the "At a glance" cards (v0.6.26) took the Light path past 40 KB, so "under 40 KB" became "about 40 KB" and the pouch says 41 KB.
+  Measured (gzip server, `encodedDataLength`, slow scroll): Light path 41 KB; Explorer 1,028 KB then 1,641 KB (390x844 @2x), 1,192 KB then 1,845 KB (1376x768).

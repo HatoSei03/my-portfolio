@@ -4,6 +4,7 @@ import WlSprite from '../components/WlSprite.astro';
 import ClockDoor from '../components/ClockDoor.astro';
 import { wl } from '../lib/wl';
 import { profile } from '../lib/data';
+import { works } from '../lib/project';
 import { u } from '../lib/url';
 
 const cards = [
@@ -11,7 +12,7 @@ const cards = [
   // { id: 'reviewer', art: "clock", title: 'Reviewer', time: '60 seconds', text: 'The short version: who I am, three projects, how I work with people, what I want to study next, and my CV.', href: u('reviewer/') },
   // The gate text once also named "the mushroom network and the seed vault"; restore it together with those sections (hidden 2026-12-20).
   { id: 'explorer', art: 'door-big', title: 'Explorer', time: '5 to 10 minutes', text: 'Thao in Wonderland: a pop-up picture book. Pop a question, fall through the roots, open one door per project, plant a question of your own.', href: u('explorer/') },
-  { id: 'low-carbon', art: 'door-leaf', title: 'Light path', time: 'under 40 KB', text: 'The low-carbon version: the same content as text only, with no image files, no animation and no scripts.', href: u('low-carbon/') },
+  { id: 'low-carbon', art: 'door-leaf', title: 'Light path', time: 'about 40 KB', text: 'The low-carbon version: the same content as text only, with no image files, no animation and no scripts.', href: u('low-carbon/') },
 ];
 const meadow = wl('meadow'), sun = wl('sun');
 ---
@@ -37,6 +38,21 @@ const meadow = wl('meadow'), sun = wl('sun');
           </li>
         ))}
       </ul>
+      <h2 id="works">Five works at a glance</h2>
+      <p>Each one opens with its background, my contribution, the skills it needed and the outcome.</p>
+      <ol class="works" role="list">
+        {works.map((p, i) => {
+          const pic = wl(`room-${p.slug}`);
+          return <li><a class="work" href={p.href}>
+            <img src={pic.src} width={pic.w} height={pic.h} alt="" loading="lazy" decoding="async" />
+            <span class="wt"><span class="n">{i + 1}.</span> {p.title}</span>
+            <span class="ws">{p.subtitle}</span>
+            <span class="wk">{p.kicker}</span>
+            <span class="wr"><b>My role:</b> {p.facts.find(([k]) => k === 'Role')?.[1]}</span>
+            <span class="wr"><b>Skills:</b> {p.brief.skills.map(([s], j) => (j && !/^[A-Z]{2}/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)).join('; ')}</span>
+          </a></li>;
+        })}
+      </ol>
       <p class="note enter" style="--i:7">This site is itself a small piece of sustainable interaction design. <a href={u('low-carbon/') + '#why'}>Why there is a light path</a></p>
     </div>
     <img class="meadow" src={meadow.src} srcset={meadow.srcset} sizes="100vw" width={meadow.w} height={meadow.h} alt="" aria-hidden="true" />
@@ -69,6 +85,17 @@ const meadow = wl('meadow'), sun = wl('sun');
   .card:hover .pic :global(.art img), .card:focus-visible .pic :global(.art img) { transform: translateX(calc(-100% / var(--n))); }
   .card .t { font-family: var(--font-hand); font-weight: 700; font-size: 1.7rem; color: var(--ink); line-height: 1.1; }
   .card .time { font-size: .9rem; font-weight: 800; color: var(--earth); }
+  #works { margin-top: 3rem; scroll-margin-top: 5rem; }
+  .works { list-style: none; margin: 1.5rem 0 2.5rem; padding: 0; display: grid; gap: 1rem; text-align: left; }
+  .work { display: grid; gap: .15rem 1.4rem; padding: 1rem 1.2rem 1.1rem; background: var(--paper); border-radius: 24px; box-shadow: 0 0 0 4px #efe8ff, 0 8px 20px rgba(62, 53, 82, .08); color: var(--ink); text-decoration: none; transition: transform .35s var(--spring), box-shadow .2s; }
+  .work:hover, .work:focus-visible { transform: translateY(-3px); box-shadow: 0 0 0 4px var(--lilac), 0 12px 24px rgba(62, 53, 82, .12); }
+  .work img { width: min(100%, 13rem); height: auto; justify-self: center; }
+  .wt { font-family: var(--font-hand); font-weight: 700; font-size: 1.5rem; line-height: 1.15; }
+  .wt .n { color: #6b5aa6; }
+  .ws { font-weight: 700; line-height: 1.35; }
+  .wk { font-size: .9rem; font-weight: 700; color: #5a4d9a; }
+  .wr { font-size: .97rem; line-height: 1.45; }
+  @media (min-width: 44rem) { .work { grid-template-columns: 13rem 1fr; } .work img { grid-row: 1 / span 6; align-self: center; } .work > span { grid-column: 2; } }
   .note { max-width: 36rem; margin-inline: auto; font-size: .95rem; }
   .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -1rem; }
 </style>

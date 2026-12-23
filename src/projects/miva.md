@@ -18,6 +18,20 @@ facts:
   - [Role, "Project Lead, team of three"]
   - [Team, "Ngoc-Thao Le, Phuong-Anh Tran (University of Science, VNU-HCM) and Vo-Kieu-Lam Doan (University of Economics Ho Chi Minh City; Western Sydney University)"]
   - [When, "September – December 2025 (conference: 29 November – 3 December)"]
+# the short version, in the order AISS asks for: background, contribution, skills needed (and what I did), outcome
+brief:
+  background: >-
+    Around Cát Tiên National Park in southern Vietnam, cashew farms can break the canopy paths that endangered langurs need, and cashew is also
+    an important income for local families. People who decide about this land usually have detailed data about human costs, but only
+    estimates about the forest. We asked how HCI and generative AI could give the non-human side a voice.
+  contribution: "Project lead in a team of three. We shared the desk research, the ideas, the poster and the slides."
+  skills:
+    - [Leading a team, "Combined our ideas into one concept, divided the work by each member's strengths and made the final decisions."]
+    - [Speculative design and storytelling, "Wrote the scenario: the story of Miva at the decision table."]
+    - [Character design, "Drew Miva by hand and digitised the drawing in Adobe Illustrator."]
+    - [Video editing, "Edited the video in CapCut. A few movements were made with an AI video tool, from my prompts."]
+    - [Presenting, "Pitched Miva in Sydney and answered the judges' questions, together with one teammate."]
+  outcome: "A finished concept with a poster, a video and a pitch at OzCHI 2025: one of four finalists and the only team from outside Australia. It is speculative design, made to start a discussion. It was not built as a working system."
 status:
   - { label: Concept and character, state: done, note: "The character, its four functions and the future it belongs to" }
   - { label: Scenario, state: done, note: "Miva at the decision table" }

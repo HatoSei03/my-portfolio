@@ -39,6 +39,7 @@ const modes = [
         if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) r.classList.add('no-sdt');
       })();
     </script>)}
+    <slot name="head" />
   </head>
   <body data-mode={mode}>
     <a class="skip" href="#main">Skip to content</a>
@@ -60,8 +61,6 @@ const modes = [
     )}
     <footer class="footer">
       <a href={u('low-carbon/') + '#credits'}>Credits</a>
-      <a href={u(profile.site.cv_href)}>CV (PDF)</a>
-      <a href={`mailto:${profile.person.email}`}>Contact</a>
     </footer>
     {mode !== 'low-carbon' && <script>import { initSound } from '../scripts/sound-control'; initSound();</script>}
     {!lowCarbon && (

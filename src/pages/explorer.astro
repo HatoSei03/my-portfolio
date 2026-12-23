@@ -55,8 +55,13 @@ const wall = { l: img('wall-l'), r: img('wall-r'), nl: img('nwall-l'), nr: img('
 const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/wl/cursor-seed.png')});--wall-l:url(${wall.l.src});--wall-r:url(${wall.r.src});--nwall-l:url(${wall.nl.src});--nwall-r:url(${wall.nr.src});--hall:url(${hall.src});--say:url(${say.src});--ticket:url(${ticket.src})`;
 ---
 <Base title="Thao in Wonderland: Le Ngoc Thao" mode="explorer" description={profile.site.intro}>
+  <Fragment slot="head">
+    {/* what the first screen needs, before anything further down the page */}
+    <link rel="preload" as="image" href={cover.src} fetchpriority="high" />
+    {['nunito', 'fraunces-soft', 'fraunces-soft-italic'].map((n) => <link rel="preload" as="font" type="font/woff2" href={u(`fonts/${n}.woff2`)} crossorigin />)}
+  </Fragment>
   <div class="wl" id="wl" style={css}>
-    <!-- 0. THE GATE: a pop-up book opens, Thao and Seed bot stand up from the page and wave; two doors -->
+    <!-- 0. THE GATE: a pop-up book opens, Thao and Seed bot stand up from the page and wave; one button starts the story -->
     <section class="gate" aria-labelledby="wl-title">
       <div class="sky" aria-hidden="true">
         <img class="sun" src={sun.src} width={sun.w} height={sun.h} alt="" decoding="async" />
@@ -75,12 +80,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             </h1>
             <p class="lede">Every project here began with “I wonder”.</p>
           </header>
-          <nav class="ways" aria-label="Choose a way in">
-            <a class="way big" href="#canopy" id="go-explore" data-sfx="open" data-hover="door:0">
-              <WlSprite name="door-big" class="door" />
-              <span class="ticket">Explore with me</span>
-              <span class="note">With art and motion</span>
-            </a>
+          <nav class="ways" aria-label="Start here">
+            {/* no door here: the reader is already inside the Explorer (its door is on the start page) */}
+            <a class="tk start" href="#canopy" id="go-explore" data-sfx="tap">Start the story <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
             {/* Reviewer hidden (2026-12-22). Delete this line and the closing marker to bring the clock door back.
             <a class="way clock" href={u('reviewer/')} data-sfx="tap" data-hover="tick">
               <ClockDoor class="door" />
@@ -90,29 +92,35 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             END OF HIDDEN DOOR */}
             <a class="way leaf" href={u('low-carbon/')} data-sfx="tap" data-hover="leaf">
               <WlSprite name="door-leaf" class="door" />
-              <span class="ticket">The light path</span>
-              <span class="note">Text only, under 40 KB</span>
+              <span class="wayt"><b>The light path</b><span class="note">Text only, about 40 KB</span></span>
             </a>
           </nav>
         </div>
         <div class="bookwrap" id="book">
           <div class="book">
-            <div class="half left" aria-hidden="true"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" /></div>
-            <div class="half right" aria-hidden="true"><img src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" fetchpriority="high" /></div>
+            <div class="half left" aria-hidden="true"><img fetchpriority="high" src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" /></div>
+            <div class="half right" aria-hidden="true"><img fetchpriority="high" src={book.src} srcset={`${bookS.src} ${bookS.w}w, ${book.src} ${book.w}w`} sizes="(min-width: 60rem) 56rem, 94vw" width={book.w} height={book.h} alt="" /></div>
             {/* two leaves turn on the spine, as in a real book: the cover (its back is the endpaper), then the first page (its back is the left page) */}
             <div class="turning" aria-hidden="true">
-              <div class="turn cov"><img class="face front" src={cover.src} width={cover.w} height={cover.h} alt="" /><img class="face back" src={bookIn.src} width={bookIn.w} height={bookIn.h} alt="" /></div>
-              <div class="turn leaf1"><img class="face front" src={pageR.src} width={pageR.w} height={pageR.h} alt="" /><img class="face front curl" src={curl.src} width={curl.w} height={curl.h} alt="" /><img class="face back" src={pageL.src} width={pageL.w} height={pageL.h} alt="" /></div>
+              <div class="turn cov"><img fetchpriority="high" class="face front" src={cover.src} width={cover.w} height={cover.h} alt="" /><img fetchpriority="high" class="face back" src={bookIn.src} width={bookIn.w} height={bookIn.h} alt="" /></div>
+              <div class="turn leaf1"><img fetchpriority="high" class="face front" src={pageR.src} width={pageR.w} height={pageR.h} alt="" /><img fetchpriority="high" class="face front curl" src={curl.src} width={curl.w} height={curl.h} alt="" /><img fetchpriority="high" class="face back" src={pageL.src} width={pageL.w} height={pageL.h} alt="" /></div>
             </div>
             <div class="pages">
-              <div class="pu tree"><img src={tree.src} width={tree.w} height={tree.h} alt="" /></div>
-              <div class="pu thao"><WlSprite name="thao-wave" class="wave" eager label="Thao, in a lilac jumper and round glasses, waving hello" /></div>
-              <div class="pu bot"><WlSprite name="bot-wave" class="wave" eager label="Seed bot, a little seed with lilac leaves, waving" /></div>
+              <div class="pu tree"><img fetchpriority="high" src={tree.src} width={tree.w} height={tree.h} alt="" /></div>
+              <div class="pu thao"><WlSprite name="thao-wave" class="wave" eager first label="Thao, in a lilac jumper and round glasses, waving hello" /></div>
+              <div class="pu bot"><WlSprite name="bot-wave" class="wave" eager first label="Seed bot, a little seed with lilac leaves, waving" /></div>
               <p class="hello">{W.hello.map((l: string) => <span>{l} </span>)}</p>
             </div>
           </div>
         </div>
       </div>
+      {/* shows the closed book the moment its cover is ready, before the page's main script has arrived */}
+      <script is:inline>
+        (function () {
+          var b = document.getElementById('book');
+          Promise.all([].map.call(b.querySelectorAll('.half.right img, .cov .front'), function (i) { return i.decode(); })).then(function () { b.classList.add('shown'); }).catch(function () {});
+        })();
+      </script>
       <img class="meadow" src={meadow.src} srcset={meadow.srcset} sizes="100vw" width={meadow.w} height={meadow.h} alt="" />
     </section>
 
@@ -283,7 +291,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         {[0, 1].map((i) => <span class={`fly f${i + 1}`} aria-hidden="true"><WlSprite name="butterfly" /></span>)}
       </div>
       {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> · */}
-      <p class="links"><a href={u('low-carbon/')}>The light path</a> · <a href={u('low-carbon/') + '#credits'}>Credits</a><small>Music: “Bring Me The Sky” by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a></small></p>
+      <p class="links"><a href={u('low-carbon/')}>The light path</a></p>
     </section>
 
     <!-- the dark of the hollow stump, between the little door and the hole -->
@@ -293,7 +301,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     <a class="pouch" id="pouch" href={u('low-carbon/')} aria-label="Seed pouch: this page has loaded some data so far. Open the light path.">
       {pouch.map((p, i) => <img data-i={i} src={p.src} width={p.w} height={p.h} alt="" decoding="async" hidden={i > 0} />)}
       <span class="kb" id="kb">0 KB</span>
-      <span class="tip" aria-hidden="true"><strong>Seed pouch</strong>This page has loaded <b id="kb-tip">0 KB</b> so far. More data usually means more carbon, so the plant shrinks as the page gets heavier. <small>Counted by your browser: the compressed size of the text, images, fonts and code loaded for this page. For comparison, the median home page on desktop is about 2.9&nbsp;MB (HTTP Archive, 2025).</small> <em>The light path needs under 40&nbsp;KB. Click to take it.</em></span>
+      <span class="tip" aria-hidden="true"><strong>Seed pouch</strong>This page has loaded <b id="kb-tip">0 KB</b> so far. More data usually means more carbon, so the plant shrinks as the page gets heavier. <small>Counted by your browser: the compressed size of the text, images, fonts and code loaded for this page. For comparison, the median home page on desktop is about 2.9&nbsp;MB (HTTP Archive, 2025).</small> <em>The light path needs about 40&nbsp;KB. Click to take it.</em></span>
     </a>
   </div>
 </Base>
@@ -309,21 +317,50 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   // Pause motion: the same control and stored choice as the rest of the site
   const pm = document.querySelector<HTMLButtonElement>('#pause-motion');
   const paint = () => { if (!pm) return; const off = !motion(); pm.setAttribute('aria-pressed', String(off)); const l = pm.querySelector('.lbl'); if (l) l.textContent = off ? 'Play motion' : 'Pause motion'; };
-  pm?.addEventListener('click', () => { const v = motion() ? 'off' : 'on'; html.dataset.motion = v; try { localStorage.setItem('motion', v); } catch (e) {} paint(); frame(); });
+  pm?.addEventListener('click', () => { const v = motion() ? 'off' : 'on'; html.dataset.motion = v; try { localStorage.setItem('motion', v); } catch (e) {} if (v === 'off') still(); paint(); frame(); });
   paint();
 
-  // 0. the book opens and the pop-ups stand up (at once when motion is off)
+  // 0. the book opens in steps, and each step waits for the one before it (not for a clock), so a slow first visit is only later, never
+  // out of order: the closed book appears when its cover is ready; it opens when every picture inside is ready; the pop-ups stand up
+  // when the last leaf has landed.
   const bookEl = $<HTMLElement>('#book');
-  if (motion()) {
-    // wait until every face of the book is ready (3 s at most), let the closed book be seen, then open it
-    const faces = $$<HTMLImageElement>('.half img, .turn img, .pu img', bookEl).map((i) => i.decode().catch(() => {}));
-    Promise.race([Promise.all(faces), wait(3000)]).then(() => wait(600)).then(() => bookEl.classList.add('open'));
-  } else bookEl.classList.add('open');
+  let told = false;
+  const still = () => { told = true; bookEl.classList.add('shown', 'open', 'up'); };
+  const ready = async (im: HTMLImageElement) => {
+    try { await im.decode(); } catch (e) { // one more try, for a dropped connection
+      const src = im.getAttribute('src')!; await wait(400); im.removeAttribute('src'); im.src = src; await im.decode().catch(() => { im.style.visibility = 'hidden'; }); // still missing: the story goes on without it
+    }
+  };
+  const inView = () => document.hidden ? new Promise<void>((ok) => document.addEventListener('visibilitychange', () => ok(), { once: true })) : Promise.resolve();
+  async function tell() {
+    try {
+      const inside = Promise.all($$<HTMLImageElement>('.half.right img, .turn img, .pu img', bookEl).map(ready));
+      inside.catch(() => {});
+      await Promise.all($$<HTMLImageElement>('.half.right img, .cov .front', bookEl).map(ready));
+      await inView();
+      bookEl.classList.add('shown');
+      await Promise.all([inside, wait(700), Promise.race([document.fonts.ready, wait(3000)])]);
+      await inView();
+      if (told) return;
+      bookEl.classList.add('open');
+      await Promise.all($('.leaf1', bookEl).getAnimations().map((a) => a.finished));
+      bookEl.classList.add('up');
+      told = true;
+    } catch (e) { still(); } // motion was paused halfway: the open page, at rest
+  }
+  const story = motion() ? tell() : Promise.resolve(still());
+  // once the book is told, pictures load two screens ahead of the reader, so nothing pops in while scrolling
+  story.then(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting) return; io.unobserve(e.target); (e.target.matches('img') ? [e.target as HTMLImageElement] : $$<HTMLImageElement>('img', e.target)).forEach((im) => { im.loading = 'eager'; }); }), { rootMargin: '0px 0px 200% 0px' });
+    $$<HTMLImageElement>('.wl img[loading="lazy"]').forEach((im) => io.observe(im.closest('.dawn') ?? im)); // the clouds start outside the page's edge, so their sky is watched instead
+  });
+  // loops rest while their part of the page is out of sight
+  const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('away', !e.isIntersecting)), { rootMargin: '20% 0px' });
+  $$('.wl > section').forEach((el) => rest.observe(el));
   $('#go-explore').addEventListener('click', (e) => {
     if (!motion()) return;
     e.preventDefault();
-    const a = e.currentTarget as HTMLElement; a.classList.add('opening');
-    setTimeout(() => { $('#canopy').scrollIntoView({ behavior: 'smooth' }); a.classList.remove('opening'); }, 450);
+    $('#canopy').scrollIntoView({ behavior: 'smooth' });
   });
 
   // 1. bubbles: pop one and Thao says the question inside, in a speech bubble of the same colour; the bubble forms again a moment later
@@ -391,7 +428,10 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   guide.addEventListener('click', goIn);
 
   // 2. the fall: one number (0 at the top, 1 at the bottom) drives the light, the walls and the floating things
-  const wl = $<HTMLElement>('#wl');
+  // written on the fall itself, not on the whole page, and only while it changes: this keeps scrolling smooth on slower computers
+  const fsky = $<HTMLElement>('.fsky', fall);
+  const last: Record<string, string> = {};
+  const put = (el: HTMLElement, k: string, v: string) => { if (last[k] !== v) { last[k] = v; el.style.setProperty(k, v); } };
   const sky = [[255, 246, 224], [255, 220, 200], [255, 196, 190], [201, 182, 242], [120, 98, 180], [42, 37, 64]];
   const mix = (p: number) => { const f = p * (sky.length - 1), i = Math.min(sky.length - 2, Math.floor(f)), t = f - i; return sky[i].map((c, k) => Math.round(c + (sky[i + 1][k] - c) * t)); };
   let queued = false, heard = -1;
@@ -399,11 +439,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     queued = false;
     const r = fall.getBoundingClientRect();
     const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-    wl.style.setProperty('--p', p.toFixed(4));
+    put(fall, '--p', p.toFixed(4));
     const near = Math.min(1, Math.max(0, (1 - r.top / innerHeight - 0.3) / 0.5));
-    wl.style.setProperty('--e', (near * near * (3 - 2 * near)).toFixed(3));
+    put(fall, '--e', (near * near * (3 - 2 * near)).toFixed(3));
     const [a, b, c] = mix(p), [d, e, f] = mix(Math.min(1, p + 0.2));
-    wl.style.setProperty('--sky', `linear-gradient(rgb(${a} ${b} ${c}), rgb(${d} ${e} ${f}))`);
+    put(fsky, '--sky', `linear-gradient(rgb(${a} ${b} ${c}), rgb(${d} ${e} ${f}))`);
     // Seed bot is heard once each time it falls in or lands, on the way down only
     if (heard >= 0 && heard <= 0.05 && p > 0.05 && p < 0.6) sfx('fall');
     if (heard >= 0 && heard <= 0.93 && p > 0.93 && p < 1) sfx('land');
@@ -411,7 +451,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     faller.classList.toggle('landed-now', p > 0.93);
     // the jump into the hole (S12): peek, leap, surprise, seen from above; then the falling frames take over
     faller.classList.toggle('diving', p < 0.1);
-    dive.style.setProperty('--f', String(p < 0.012 ? 0 : p < 0.032 ? 1 : p < 0.055 ? 2 : 3));
+    put(dive, '--f', String(p < 0.012 ? 0 : p < 0.032 ? 1 : p < 0.055 ? 2 : 3));
   }
   const faller = $<HTMLElement>('.faller'), dive = $<HTMLElement>('.dive');
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
@@ -514,7 +554,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
     const k = Math.round(bytes / 1024);
     kb.textContent = `${k} KB`;
     $<HTMLElement>('#kb-tip').textContent = `${k} KB`;
-    pouchEl.setAttribute('aria-label', `Seed pouch: this page has loaded ${k} KB so far. Open the light path, under 40 KB.`);
+    pouchEl.setAttribute('aria-label', `Seed pouch: this page has loaded ${k} KB so far. Open the light path, about 40 KB.`);
     const lvl = steps.filter((s) => k >= s).length;
     $$<HTMLImageElement>('img', pouchEl).forEach((im) => { im.hidden = Number(im.dataset.i) !== lvl; });
   }
@@ -552,6 +592,8 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .tk, .wl .ticket { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .3rem 1.6rem .45rem; background: var(--ticket) center / 100% 100% no-repeat; color: #3e3552; font-family: var(--disp); font-weight: 700; font-size: 1.12rem; text-decoration: none; border: 0; transform: rotate(-2deg); transition: transform .35s var(--spring); }
   .wl .tk:hover, .wl .tk:focus-visible, .wl .way:hover .ticket, .wl .way:focus-visible .ticket { transform: rotate(1deg) scale(1.06); }
 
+  .wl > section.away, .wl > section.away *, .wl > section.away *::before, .wl > section.away *::after { animation-play-state: paused !important; }
+
   /* 0. THE GATE: on wide screens the words and doors sit beside the book, so the choice is visible without scrolling */
   .wl .gate { position: relative; min-height: calc(100svh - 64px); padding: 1.2rem 0 0; display: flex; flex-direction: column; background: linear-gradient(#d9eeff 0%, #eaf4ff 35%, #fff6e6 75%, #e6f6dc 100%); }
   .wl .sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
@@ -582,7 +624,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   /* the pop-up book: closed at first (cover on the right half, the book shifted so it sits centred), then the cover turns over the spine */
   .wl .bookwrap { position: relative; width: min(94vw, 52rem, calc((100svh - 10rem) * 1.66)); }
   @media (min-width: 60rem) { .wl .bookwrap { width: min(100%, 52rem, calc((100svh - 8rem) * 1.66)); } }
-  .wl .book { position: relative; width: 100%; aspect-ratio: 1400 / 843; perspective: 2200px; transform: translateX(-25%); transition: transform 1.4s cubic-bezier(.45, 0, .2, 1); }
+  .wl .book { position: relative; width: 100%; aspect-ratio: 1400 / 843; perspective: 2200px; transform: translateX(-25%); }
+  /* transitions exist only once a step has begun (shown, open, up), so nothing can move while the page is still arriving */
+  .wl .shown .book { transition: transform 1.4s cubic-bezier(.45, 0, .2, 1), opacity .4s; }
+  html[data-motion="on"] .wl .bookwrap:not(.shown) .book { opacity: 0; animation: anyway 0s 15s forwards; } /* until the cover is ready; the page never stays empty, even if the script fails */
+  @keyframes anyway { to { opacity: 1; } }
   .wl .open .book { transform: none; }
   .wl .book::after { content: ""; position: absolute; left: 6%; right: 6%; bottom: -3%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(62, 53, 82, .25), transparent); z-index: -1; }
   .wl .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
@@ -592,9 +638,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .half.right img { left: -100%; }
   /* the leaves share one 3D space, so depth alone decides which lies on top: cover above the page when closed, under it when open */
   .wl .turning { position: absolute; inset: 0; transform-style: preserve-3d; z-index: 1; }
-  .wl .turn { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; transition: transform 1.25s cubic-bezier(.45, .05, .3, 1); }
+  .wl .turn { position: absolute; top: 0; bottom: 0; left: 50%; width: 50%; transform-origin: 0 50%; transform-style: preserve-3d; }
+  .wl .open .turn { transition: transform 1.25s cubic-bezier(.45, .05, .3, 1); }
   .wl .cov { transform: rotateY(0deg) translateZ(2px); }
-  .wl .leaf1 { transform: rotateY(0deg) translateZ(1px); transition-delay: .95s; }
+  .wl .leaf1 { transform: rotateY(0deg) translateZ(1px); }
+  .wl .open .leaf1 { transition-delay: .95s; }
   .wl .open .cov { transform: rotateY(-180deg) translateZ(2px); }
   .wl .open .leaf1 { transform: rotateY(-180deg) translateZ(1px); }
   .wl .face { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
@@ -608,33 +656,38 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .open .leaf1 .curl { transition: opacity 0s .75s, clip-path 0s .5s; }
   /* pop-ups: they lie flat on the page, then stand up after the cover has turned; a soft shadow and a paper tab hold them to the page */
   .wl .pages { container-type: inline-size; position: absolute; inset: 8% 6% 14%; perspective: 900px; z-index: 2; }
-  .wl .pu { position: absolute; bottom: 9%; transform-origin: 50% 100%; transform: rotateX(84deg); opacity: 0; transition: transform .8s var(--spring), opacity .3s; }
-  .wl .open .pu { transform: none; opacity: 1; }
+  .wl .pu { position: absolute; bottom: 9%; transform-origin: 50% 100%; transform: rotateX(84deg); opacity: 0; }
+  .wl .up .pu { transform: none; opacity: 1; transition: transform .8s var(--spring), opacity .3s; }
   .wl .pu::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -5%; height: 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(62, 53, 82, .28), transparent); z-index: -1; }
   .wl .pu::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: -3%; height: 5%; background: #f6ecd8; border: 2px solid #e4d3b6; border-top: 0; border-radius: 0 0 6px 6px; z-index: -1; }
   .wl .pu > img, .wl .pu > .spr { display: block; width: 100%; height: auto; }
-  .wl .tree { left: 50%; width: 26%; translate: -20% 0; transition-delay: 2.1s; }
-  .wl .thao { left: 22%; width: 17%; transition-delay: 2.25s; z-index: 1; }
-  .wl .bot { left: 70%; width: 11.5%; transition-delay: 2.4s; z-index: 1; }
-  .wl .open .thao .wave img { animation: wave-thao 1.2s steps(1) 3.1s 3; }
+  .wl .tree { left: 50%; width: 26%; translate: -20% 0;  }
+  .wl .thao { left: 22%; width: 17%; z-index: 1; }
+  .wl .up .thao { transition-delay: .15s; }
+  .wl .bot { left: 70%; width: 11.5%; z-index: 1; }
+  .wl .up .bot { transition-delay: .3s; }
+  .wl .up .thao .wave img { animation: wave-thao 1.2s steps(1) 1s 3; }
   @keyframes wave-thao { 0% { transform: translateX(-50%); } 50% { transform: translateX(-75%); } }
-  .wl .open .bot .wave img { animation: play .6s steps(4) 3.2s 4; }
+  .wl .up .bot .wave img { animation: play .6s steps(4) 1.1s 4; }
   /* the greeting is printed on the left page, line after line, sized with the book */
   .wl .hello { position: absolute; left: 5%; top: 8%; margin: 0; display: grid; font-family: var(--disp); font-weight: 600; font-size: max(.86rem, 3.7cqw); line-height: 1.28; color: #3e3552; transform: rotate(-2deg); }
-  .wl .hello span { opacity: 0; transform: translateY(.3em); transition: opacity .5s 3s, transform .5s 3s; }
-  .wl .hello span:nth-child(2) { transition-delay: 3.35s; }
-  .wl .hello span:last-child { font-style: italic; font-size: 1.22em; color: #6a52b3; transition-delay: 3.9s; }
-  .wl .open .hello span { opacity: 1; transform: none; }
-  /* the two doors and the hanging sign */
-  .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 3vw, 2rem); }
-  .wl .way { display: grid; justify-items: center; gap: .35rem; text-decoration: none; color: var(--ink); }
-  .wl .way .door { width: clamp(5.2rem, min(12vw, 16svh), 8rem); filter: drop-shadow(0 8px 10px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
-  .wl .way.leaf .door { width: clamp(3.8rem, 7vw, 5rem); }
-  .wl .way.clock .door { width: clamp(4.2rem, 7.6vw, 5.4rem); }
-  .wl .way:hover .door, .wl .way:focus-visible .door, .wl .way.opening .door { transform: translateY(-4px) scale(1.04); }
-  .wl .way:hover .door img, .wl .way:focus-visible .door img, .wl .way.opening .door img { transform: translateX(-50%); }
-  .wl .way .ticket { font-size: .92rem; padding: .3rem .95rem .45rem; white-space: nowrap; }
-  .wl .way .note { font-size: .8rem; line-height: 1.3; color: #5a4d78; max-width: 8.5rem; }
+  .wl .hello span { opacity: 0; transform: translateY(.3em); }
+  .wl .up .hello span { transition: opacity .5s .9s, transform .5s .9s; }
+  .wl .up .hello span:nth-child(2) { transition-delay: 1.25s; }
+  .wl .hello span:last-child { font-style: italic; font-size: 1.22em; color: #6a52b3; }
+  .wl .up .hello span:last-child { transition-delay: 1.8s; }
+  .wl .up .hello span { opacity: 1; transform: none; }
+  /* the start button, and the small leaf door to the light path */
+  .wl .ways { display: grid; justify-items: center; gap: 1.1rem; }
+  .wl .start { gap: .5rem; min-height: 60px; padding: .5rem 2.2rem .65rem; font-size: 1.3rem; }
+  .wl .start svg { flex: none; }
+  .wl .way { display: flex; align-items: center; gap: .8rem; min-height: 44px; text-decoration: none; color: var(--ink); }
+  .wl .way .door { width: 3.4rem; flex: none; filter: drop-shadow(0 5px 6px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
+  .wl .way:hover .door, .wl .way:focus-visible .door { transform: translateY(-3px) scale(1.04); }
+  .wl .way:hover .door img, .wl .way:focus-visible .door img { transform: translateX(-50%); }
+  .wl .way .wayt { display: grid; text-align: left; }
+  .wl .way b { font-family: var(--disp); font-size: 1.05rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .wl .way .note { font-size: .9rem; line-height: 1.3; color: #5a4d78; }
   .wl .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -.3rem; pointer-events: none; }
 
   /* 1. THE CANOPY */
@@ -724,7 +777,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .things { list-style: none; margin: 0; padding: 0; }
   .wl .things li { position: absolute; left: var(--x); top: 100%; width: var(--s); translate: -50% 0; transform: translateY(calc(max(0, var(--p) - var(--d)) * var(--k) * -150svh)); z-index: 2; } /* only the picture turns; its label stays level */
   .wl .thing { position: relative; display: block; color: var(--ink); text-decoration: none; }
-  .wl .thing img { display: block; width: 100%; height: auto; rotate: calc(var(--p) * var(--rot) * 5); filter: drop-shadow(0 .4rem .6rem rgba(42, 37, 64, .25)); transition: transform .3s var(--spring); }
+  .wl .thing img { display: block; width: 100%; height: auto; rotate: calc(var(--p) * var(--rot) * 5); will-change: rotate; filter: drop-shadow(0 .4rem .6rem rgba(42, 37, 64, .25)); transition: transform .3s var(--spring); }
   .wl .thing .label { position: absolute; left: 50%; top: 100%; translate: -50% 0; width: max-content; max-width: 14rem; margin-top: .5rem; padding: .35rem .9rem; border-radius: 1.2rem; background: #fffbf5; box-shadow: 0 0 0 2px #c9b6f2; font-size: 1rem; line-height: 1.3; font-weight: 800; text-align: center; opacity: 0; transform: translateY(-.3rem); transition: opacity .2s, transform .2s; }
   .wl .thing:hover img, .wl .thing:focus-visible img { transform: scale(1.12) rotate(-6deg); }
   .wl .thing:hover .label, .wl .thing:focus-visible .label { opacity: 1; transform: none; }
@@ -846,7 +899,6 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   @keyframes flit { 0% { transform: translate(0, 0); } 50% { transform: translate(3rem, -2rem); } 100% { transform: translate(-2rem, -.5rem); } }
   .wl .links { margin: 0; padding: 1rem; text-align: center; background: #ffe9dc; }
   .wl .links a { color: #4b3a8c; font-weight: 700; }
-  .wl .links small { display: block; margin-top: .6rem; font-size: .9rem; color: #3e3552; }
 
   /* the seed pouch */
   .wl .pouch { position: fixed; left: .6rem; bottom: .6rem; z-index: 44; display: grid; justify-items: center; min-width: 44px; padding: .3rem .4rem .2rem; border-radius: 18px; background: rgba(255, 251, 245, .92); box-shadow: 0 0 0 3px #c9b6f2; color: var(--ink); text-decoration: none; font-size: .75rem; font-weight: 800; }
@@ -882,15 +934,11 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   }
 
   @media (max-width: 30rem) {
-    .wl .ways { gap: 1rem; }
     .wl .kick { font-size: .74rem; letter-spacing: .1em; }
-    .wl .way .ticket { font-size: .74rem; padding: .3rem .6rem .4rem; }
-    .wl .way .note { font-size: .74rem; }
-    .wl .way .door { width: 4.6rem; }
   }
 
   /* Motion off (Pause motion or reduced motion): a still picture book, open, with nothing moving. The fall becomes a short band. */
-  html[data-motion="off"] .wl .book, html[data-motion="off"] .wl .pu, html[data-motion="off"] .wl .hello span { transition: none; }
+  html[data-motion="off"] .wl :is(.book, .turn, .pu, .hello span) { transition: none !important; }
   html[data-motion="off"] .wl .book { transform: none; }
   html[data-motion="off"] .wl .half.right { clip-path: none; }
   html[data-motion="off"] .wl .turning { display: none; }

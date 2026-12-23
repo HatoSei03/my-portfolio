@@ -12,9 +12,11 @@ type Photo = { use: string; w: number; h: number; bytes: number };
 const manifest = photos as unknown as Record<string, Photo>;
 
 export type Step = { label: string; state: 'done' | 'partial' | 'next' | 'none'; note?: string; word?: string };
+/** The short version at the top of every project, in the order the AISS portfolio criteria ask for. */
+export type Brief = { background: string; contribution: string; skills: [string, string][]; outcome: string };
 export type Project = {
   id: string; slug: string; kicker: string; title: string; subtitle: string; lede: string; tags: string[];
-  facts: [string, string][]; status: Step[]; hero: string; href: string;
+  facts: [string, string][]; status: Step[]; brief: Brief; hero: string; href: string;
   figures: Record<string, any>; sections: { id: string; title: string; html: string }[];
 };
 
@@ -190,4 +192,6 @@ function load(raw: string): Project {
 }
 
 export const projects: Project[] = Object.values(files).map(load);
+/** The five works in the order they are shown everywhere: newest first. */
+export const works: Project[] = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
 export const projectById = (id: string) => projects.find((p) => p.id === id);

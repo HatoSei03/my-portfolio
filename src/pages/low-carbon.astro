@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import Brief from '../components/Brief.astro';
 import ProjectArticle from '../components/ProjectArticle.astro';
 import { profile } from '../lib/data';
-import { projects } from '../lib/project';
+import { works } from '../lib/project';
 import { u } from '../lib/url';
-// the same five, in the same order, as the doors in the Explorer
-const five = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
 // Size of this page, measured with scripts/measure.mjs's method (2026-12-22). A fixed number, because the page has no script to count it.
 // Measure again when the text changes a lot.
-const KB = 39;
+const KB = 41;
 const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map((n: any) => [n.id, n]));
 ---
 <Base title="Light path: Le Ngoc Thao" mode="low-carbon" lowCarbon description={profile.site.goal}>
@@ -29,22 +28,23 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
         <path d="M11 35q3 3 6 1t7 1 7-1 6-1q0 7-4 8H15q-4-1-4-8z" fill="#a987c6" />
       </svg>
       <span class="n">{KB} KB</span>
-      <span class="tip"><strong>Seed pouch</strong> This page loads about {KB}&nbsp;KB, so the flower stays in bloom. The Explorer loads about 1.1 MB at first, and its plant shrinks as you read on. <span class="how">How the data is counted</span></span>
+      <span class="tip"><strong>Seed pouch</strong> This page loads about {KB}&nbsp;KB, so the flower stays in bloom. The Explorer loads about 1 MB at first, and its plant shrinks as you read on. <span class="how">How the data is counted</span></span>
     </a>
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> */}
 
     <h2>My research questions</h2>
     <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
 
-    <h2>Five projects, newest first</h2>
-    {five.map((p) => (
+    <h2 id="works">Five works, newest first</h2>
+    {works.map((p, i) => (
       <article>
-        <h3>{p.title}: {p.subtitle}</h3>
+        <h3>{i + 1}. {p.title}: {p.subtitle}</h3>
         <p><strong>{p.kicker}.</strong> {p.facts.filter(([k]) => k === 'Role').map(([, v]) => v)}.</p>
         <p>{p.lede}</p>
+        <Brief project={p} level={4} />
         <details>
           <summary><strong>Full project notes: {p.title}</strong></summary>
-          <ProjectArticle project={p} variant="text" level={3} />
+          <ProjectArticle project={p} variant="text" level={3} brief={false} />
         </details>
       </article>
     ))}
@@ -99,7 +99,7 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <h2 id="why">Why there is a light path</h2>
     <p>A portfolio about sustainability should also look at its own cost. Blevis (2007) argues that sustainability should be a central focus of interaction design. Preist, Schien and Blevis (2016) add that common design habits, such as always offering the richest version, push servers and networks to keep growing. So I leave the choice to you: the picture book when you want the story, or this page when you only need the content.</p>
     <ul>
-      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads about {KB}&nbsp;KB. The Explorer loads about 1.1 MB at first and 1.7 MB if you scroll to the end. On a laptop-sized screen, it loads about 1.2 MB and 1.9 MB (measured on 22 December 2026).</li>
+      <li><strong>Less data, same content.</strong> On a phone-sized screen, this page loads about {KB}&nbsp;KB. The Explorer loads about 1 MB at first and 1.6 MB if you scroll to the end. On a laptop-sized screen, it loads about 1.2 MB and 1.8 MB (measured on 23 December 2026).</li>
       <li><strong>Compared with other websites.</strong> In July 2025, the median home page was about 2.6 MB on mobile and 2.9 MB on desktop (HTTP Archive). The first load of the Explorer is less than half of that, and it stays below the median even after you scroll to the end.</li>
       <li><strong>Lighter, but still a picture book.</strong> I want the Explorer to be beautiful and enjoyable to read, so I looked for savings that do not spoil it: well-compressed image formats, smaller pictures for smaller screens, pictures that load only when you scroll near them, and very little code. Videos load only when you press play, motion can be paused, and music stays off until you turn it on. These choices were informed by the W3C Web Sustainability Guidelines, which are still a draft.</li>
       <li><strong>How the data is counted.</strong> The seed pouch in the corner of the Explorer adds up the size of the files that your browser has loaded for that page: text, images, fonts and code. They are counted at their compressed size, as they travel over the network. My figures above come from the same kind of count, on a first visit with nothing saved in the browser. The number in the pouch on this page is one of them: it is fixed, because this page has no script to count with.</li>
@@ -158,6 +158,12 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   details[open] > summary::before { content: "\2212"; }
 </style>
 <style is:global>
+  .brief { margin: 0 0 .6rem; }
+  .brief h4 { margin: 0 0 .3rem; }
+  .brief dl { margin: 0; }
+  .brief dt { margin-top: .7rem; font-weight: 700; color: #5a4d9a; }
+  .brief dd { margin: .1rem 0 0; }
+  .brief ul { margin: .2rem 0 0; }
   .project table { border-collapse: collapse; margin: 1rem 0; }
   .project th, .project td { border: 1px solid #c9b6f2; padding: .3rem .5rem; text-align: left; vertical-align: top; }
   .project blockquote { margin-left: 0; padding-left: 1rem; border-left: 4px solid #c9b6f2; }
