@@ -432,3 +432,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - Fixed: two elements shared one id on the Hai-Lin page.
 - Source of the criteria: aissprogram.eu/application-procedure and tlu.ee/en/dt/aiss, read 2026-12-23.
 - Checked in Chromium at 1280, 390 and 320 px: 7 pages, no broken internal links, no sideways scroll, no page errors. Not re-measured, as asked earlier.
+
+### 2026-12-23 · v0.6.27 · One start button in the Explorer; footer keeps only Credits
+- **Owner's words**: "trong tab explorer lại có cửa explorer nữa thì không logic"; "footer chỉ giữ credits thôi"; "Trong credits có ghi phần music rồi, không cần ghi ở ngoài nữa".
+- **Change**: the Explorer door on the gate is now a "Start the story" button; the leaf door to the Light path stays, smaller. The Explorer's door is only on the start page. The footer lost CV and Contact, which stay at the end of the Explorer and on the Light path. The music line and the second Credits link at the end of the Explorer are gone; the full music credit (title, artist, licence, changes) stays in Credits, one click away in the footer.
+- Cost: one picture less on the first screen of the Explorer. Not re-measured, as asked earlier.

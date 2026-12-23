@@ -56,7 +56,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
 ---
 <Base title="Thao in Wonderland: Le Ngoc Thao" mode="explorer" description={profile.site.intro}>
   <div class="wl" id="wl" style={css}>
-    <!-- 0. THE GATE: a pop-up book opens, Thao and Seed bot stand up from the page and wave; two doors -->
+    <!-- 0. THE GATE: a pop-up book opens, Thao and Seed bot stand up from the page and wave; one button starts the story -->
     <section class="gate" aria-labelledby="wl-title">
       <div class="sky" aria-hidden="true">
         <img class="sun" src={sun.src} width={sun.w} height={sun.h} alt="" decoding="async" />
@@ -75,12 +75,9 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             </h1>
             <p class="lede">Every project here began with “I wonder”.</p>
           </header>
-          <nav class="ways" aria-label="Choose a way in">
-            <a class="way big" href="#canopy" id="go-explore" data-sfx="open" data-hover="door:0">
-              <WlSprite name="door-big" class="door" />
-              <span class="ticket">Explore with me</span>
-              <span class="note">With art and motion</span>
-            </a>
+          <nav class="ways" aria-label="Start here">
+            {/* no door here: the reader is already inside the Explorer (its door is on the start page) */}
+            <a class="tk start" href="#canopy" id="go-explore" data-sfx="tap">Start the story <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v11M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
             {/* Reviewer hidden (2026-12-22). Delete this line and the closing marker to bring the clock door back.
             <a class="way clock" href={u('reviewer/')} data-sfx="tap" data-hover="tick">
               <ClockDoor class="door" />
@@ -90,8 +87,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
             END OF HIDDEN DOOR */}
             <a class="way leaf" href={u('low-carbon/')} data-sfx="tap" data-hover="leaf">
               <WlSprite name="door-leaf" class="door" />
-              <span class="ticket">The light path</span>
-              <span class="note">Text only, under 40 KB</span>
+              <span class="wayt"><b>The light path</b><span class="note">Text only, under 40 KB</span></span>
             </a>
           </nav>
         </div>
@@ -283,7 +279,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
         {[0, 1].map((i) => <span class={`fly f${i + 1}`} aria-hidden="true"><WlSprite name="butterfly" /></span>)}
       </div>
       {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>The 60-second version</a> · */}
-      <p class="links"><a href={u('low-carbon/')}>The light path</a> · <a href={u('low-carbon/') + '#credits'}>Credits</a><small>Music: “Bring Me The Sky” by Scott Buckley – released under <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>. <a href="https://www.scottbuckley.com.au">www.scottbuckley.com.au</a></small></p>
+      <p class="links"><a href={u('low-carbon/')}>The light path</a></p>
     </section>
 
     <!-- the dark of the hollow stump, between the little door and the hole -->
@@ -322,8 +318,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   $('#go-explore').addEventListener('click', (e) => {
     if (!motion()) return;
     e.preventDefault();
-    const a = e.currentTarget as HTMLElement; a.classList.add('opening');
-    setTimeout(() => { $('#canopy').scrollIntoView({ behavior: 'smooth' }); a.classList.remove('opening'); }, 450);
+    $('#canopy').scrollIntoView({ behavior: 'smooth' });
   });
 
   // 1. bubbles: pop one and Thao says the question inside, in a speech bubble of the same colour; the bubble forms again a moment later
@@ -625,16 +620,17 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   .wl .hello span:nth-child(2) { transition-delay: 3.35s; }
   .wl .hello span:last-child { font-style: italic; font-size: 1.22em; color: #6a52b3; transition-delay: 3.9s; }
   .wl .open .hello span { opacity: 1; transform: none; }
-  /* the two doors and the hanging sign */
-  .wl .ways { display: flex; justify-content: center; align-items: flex-end; gap: clamp(1rem, 3vw, 2rem); }
-  .wl .way { display: grid; justify-items: center; gap: .35rem; text-decoration: none; color: var(--ink); }
-  .wl .way .door { width: clamp(5.2rem, min(12vw, 16svh), 8rem); filter: drop-shadow(0 8px 10px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
-  .wl .way.leaf .door { width: clamp(3.8rem, 7vw, 5rem); }
-  .wl .way.clock .door { width: clamp(4.2rem, 7.6vw, 5.4rem); }
-  .wl .way:hover .door, .wl .way:focus-visible .door, .wl .way.opening .door { transform: translateY(-4px) scale(1.04); }
-  .wl .way:hover .door img, .wl .way:focus-visible .door img, .wl .way.opening .door img { transform: translateX(-50%); }
-  .wl .way .ticket { font-size: .92rem; padding: .3rem .95rem .45rem; white-space: nowrap; }
-  .wl .way .note { font-size: .8rem; line-height: 1.3; color: #5a4d78; max-width: 8.5rem; }
+  /* the start button, and the small leaf door to the light path */
+  .wl .ways { display: grid; justify-items: center; gap: 1.1rem; }
+  .wl .start { gap: .5rem; min-height: 60px; padding: .5rem 2.2rem .65rem; font-size: 1.3rem; }
+  .wl .start svg { flex: none; }
+  .wl .way { display: flex; align-items: center; gap: .8rem; min-height: 44px; text-decoration: none; color: var(--ink); }
+  .wl .way .door { width: 3.4rem; flex: none; filter: drop-shadow(0 5px 6px rgba(62, 53, 82, .2)); transition: transform .4s var(--spring); }
+  .wl .way:hover .door, .wl .way:focus-visible .door { transform: translateY(-3px) scale(1.04); }
+  .wl .way:hover .door img, .wl .way:focus-visible .door img { transform: translateX(-50%); }
+  .wl .way .wayt { display: grid; text-align: left; }
+  .wl .way b { font-family: var(--disp); font-size: 1.05rem; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .wl .way .note { font-size: .9rem; line-height: 1.3; color: #5a4d78; }
   .wl .meadow { position: relative; display: block; width: 100%; height: auto; margin-top: -.3rem; pointer-events: none; }
 
   /* 1. THE CANOPY */
@@ -846,7 +842,6 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   @keyframes flit { 0% { transform: translate(0, 0); } 50% { transform: translate(3rem, -2rem); } 100% { transform: translate(-2rem, -.5rem); } }
   .wl .links { margin: 0; padding: 1rem; text-align: center; background: #ffe9dc; }
   .wl .links a { color: #4b3a8c; font-weight: 700; }
-  .wl .links small { display: block; margin-top: .6rem; font-size: .9rem; color: #3e3552; }
 
   /* the seed pouch */
   .wl .pouch { position: fixed; left: .6rem; bottom: .6rem; z-index: 44; display: grid; justify-items: center; min-width: 44px; padding: .3rem .4rem .2rem; border-radius: 18px; background: rgba(255, 251, 245, .92); box-shadow: 0 0 0 3px #c9b6f2; color: var(--ink); text-decoration: none; font-size: .75rem; font-weight: 800; }
@@ -882,11 +877,7 @@ const css = `--cursor:url(${u('art/wl/cursor.png')});--cursor-seed:url(${u('art/
   }
 
   @media (max-width: 30rem) {
-    .wl .ways { gap: 1rem; }
     .wl .kick { font-size: .74rem; letter-spacing: .1em; }
-    .wl .way .ticket { font-size: .74rem; padding: .3rem .6rem .4rem; }
-    .wl .way .note { font-size: .74rem; }
-    .wl .way .door { width: 4.6rem; }
   }
 
   /* Motion off (Pause motion or reduced motion): a still picture book, open, with nothing moving. The fall becomes a short band. */

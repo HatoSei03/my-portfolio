@@ -60,8 +60,6 @@ const modes = [
     )}
     <footer class="footer">
       <a href={u('low-carbon/') + '#credits'}>Credits</a>
-      <a href={u(profile.site.cv_href)}>CV (PDF)</a>
-      <a href={`mailto:${profile.person.email}`}>Contact</a>
     </footer>
     {mode !== 'low-carbon' && <script>import { initSound } from '../scripts/sound-control'; initSound();</script>}
     {!lowCarbon && (
