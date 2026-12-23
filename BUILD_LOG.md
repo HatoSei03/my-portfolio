@@ -463,3 +463,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 ### 2026-12-23 · v0.6.31 · A shorter "Next" card
 - **Owner's words**: "nội dung Next đang bị dài, không được súc tích như các cột mốc trước đó". Cut from 52 to 30 words, from the owner's own draft.
 - Cost: text only.
+
+### 2026-12-23 · v0.6.32 · "What I want to study next" is a short bridge
+- **Owner's decision**: the study plan belongs in the motivation video, not in the portfolio. The section keeps the Taijiang paragraph and one closing line. The Cát Tiên plan moves to the video and interview; what is still to learn stays in "How my work fits AISS".
+- Owner's wording: "the key I have been looking for" replaces "the key I am missing".
+- Cost: text only, shorter.
