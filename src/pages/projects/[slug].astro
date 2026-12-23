@@ -1,20 +1,26 @@
 ---
 import Base from '../../layouts/Base.astro';
 import ProjectArticle from '../../components/ProjectArticle.astro';
-import { projects } from '../../lib/project';
+import { works } from '../../lib/project';
 import { u } from '../../lib/url';
 import '../../styles/project.css';
 
 export function getStaticPaths() {
-  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return works.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+const n = works.indexOf(works.find((w) => w.slug === project.slug)!);
+const prev = works[n - 1], next = works[n + 1];
 ---
 <Base title={`${project.title}: ${project.subtitle}`} mode="project" description={project.lede}>
   <div class="ppage">
     {/* Reviewer hidden (2026-12-22): <a href={u('reviewer/')}>← Reviewer view</a> · */}
-    <p class="pback"><a href={u(`explorer/#door-${project.slug}`)}>← See its door in Wonderland</a> · <a href={u('low-carbon/')}>Text only</a></p>
+    <p class="pback"><strong>Work {n + 1} of {works.length}</strong> · <a href={u('#works')}>All five works</a> · <a href={u(`explorer/#door-${project.slug}`)}>Its door in Wonderland</a> · <a href={u('low-carbon/')}>Text only</a></p>
     <ProjectArticle project={project} />
+    <nav class="pstep" aria-label="Other works">
+      {prev ? <a href={prev.href}>← {prev.title}</a> : <a href={u('#works')}>← All five works</a>}
+      {next ? <a href={next.href}>Next work: {next.title} →</a> : <a href={u('#works')}>All five works →</a>}
+    </nav>
   </div>
 </Base>
 

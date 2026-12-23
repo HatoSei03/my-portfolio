@@ -15,6 +15,22 @@
 .phead { display: grid; gap: 1.5rem 2rem; align-items: center; padding-top: .5rem; }
 @media (min-width: 40rem) { .phead { grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); } }
 
+/* at a glance: the whole work in one card, so nobody has to read the full study to follow it */
+.brief { margin: 1.75rem 0 0; padding: 1.2rem 1.3rem 1.3rem; border-radius: 24px; background: #f6f1ff; box-shadow: 0 0 0 3px var(--lilac); }
+.project .brief .slabel { margin: 0 0 .7rem; color: var(--ink); font-size: 1.5rem; }
+.brief dl { display: grid; gap: 1rem; margin: 0; }
+.brief dt { font-size: .85rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #5a4d9a; }
+.brief dd { margin: .15rem 0 0; line-height: 1.55; }
+.brief ul { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.brief li { padding: .6rem .9rem; border-radius: 14px; background: #fffdfa; line-height: 1.45; }
+.brief li strong { display: block; }
+.brief .sep { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+@media (min-width: 44rem) {
+  .brief dl > div:not(.need) { display: grid; grid-template-columns: 10rem 1fr; gap: 1rem; }
+  .brief dl > div:not(.need) dd { margin: 0; }
+  .brief li { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem; }
+}
+
 /* facts: a ruled strip, like the header of a lab notebook page */
 .facts { display: grid; gap: .1rem 1.5rem; margin: 1.75rem 0 0; padding: .9rem 0; border-block: 2px dashed var(--earth); }
 @media (min-width: 40rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -146,6 +162,8 @@ table.eq tbody tr:last-child > * { border-bottom: 0; }
 @media (min-width: 44rem) { .gallery { flex-wrap: nowrap; } .gallery .shot { flex: var(--ar) 1 0; min-width: 0; } }
 
 .pback { margin: 0 0 1rem; font-size: .95rem; }
+.pstep { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 1.5rem; margin: 3rem 0 0; padding-top: 1.25rem; border-top: 2px dashed var(--earth); }
+.pstep a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 800; }
 
 /* ---------- the standalone page ---------- */
 .ppage { width: min(100% - 2rem, 54rem); margin: 0 auto; padding: 1.25rem 0 2.5rem; }

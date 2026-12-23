@@ -19,6 +19,19 @@ facts:
   - [Supervisor, "Distinguished Prof. Cheng-Ta Yang"]
   - [Lab, "Visual Cognition and Modeling Lab, National Cheng Kung University (NCKU), Taiwan"]
   - [When, "May – June 2026"]
+# the short version, in the order AISS asks for: background, contribution, skills needed (and what I did), outcome
+brief:
+  background: >-
+    Taijiang is a wetland on the coast of Tainan, Taiwan, where people farm clams and wintering waterbirds feed. It is also a target for
+    new solar farms. Decisions like this often show nature only as maps, numbers and scores. My question: if the wetland took part as a voice,
+    would people look at it, relate to it and decide differently?
+  contribution: "My own project, from the proposal to the prototype. My supervisor and the lab gave feedback every week, and my lab mentor helped with the VR equipment."
+  skills:
+    - [Experimental design, "Wrote the proposal: hypotheses, two conditions, rules for equal information and a plan for 36 participants."]
+    - [Interviews and field observation, "Planned and ran the fieldwork in Taijiang: three interviews and an observation form."]
+    - [Character design with AI tools, "Drew Hai-Lin on paper, then refined her with AI tools for images, the 3D model and the skeleton."]
+    - [VR prototyping in Unity, "Built the scenario flow, dialogue, animation and data logging, and connected the eye tracker."]
+  outcome: "A complete study design and a Unity prototype whose scenario flow, dialogue and choice logging work. One person has tried the opening part. Eye tracking is not accurate yet, and there are no study results yet."
 status:
   - { label: Study designed, state: done, note: "Hypotheses, conditions, scenarios, equal-information rules" }
   - { label: Prototype built, state: done, note: "Scenario flow, dialogue, animation and choice logging work" }

@@ -1,11 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
+import Brief from '../components/Brief.astro';
 import ProjectArticle from '../components/ProjectArticle.astro';
 import { profile } from '../lib/data';
-import { projects } from '../lib/project';
+import { works } from '../lib/project';
 import { u } from '../lib/url';
-// the same five, in the same order, as the doors in the Explorer
-const five = ['hailin', 'miva', '3dgs', 'juju', 'logit'].map((s) => projects.find((p) => p.slug === s)!);
 // Size of this page, measured with scripts/measure.mjs's method (2026-12-22). A fixed number, because the page has no script to count it.
 // Measure again when the text changes a lot.
 const KB = 39;
@@ -36,15 +35,16 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
     <h2>My research questions</h2>
     <ul>{profile.questions.map((q: string) => <li>{q}</li>)}</ul>
 
-    <h2>Five projects, newest first</h2>
-    {five.map((p) => (
+    <h2 id="works">Five works, newest first</h2>
+    {works.map((p, i) => (
       <article>
-        <h3>{p.title}: {p.subtitle}</h3>
+        <h3>{i + 1}. {p.title}: {p.subtitle}</h3>
         <p><strong>{p.kicker}.</strong> {p.facts.filter(([k]) => k === 'Role').map(([, v]) => v)}.</p>
         <p>{p.lede}</p>
+        <Brief project={p} level={4} />
         <details>
           <summary><strong>Full project notes: {p.title}</strong></summary>
-          <ProjectArticle project={p} variant="text" level={3} />
+          <ProjectArticle project={p} variant="text" level={3} brief={false} />
         </details>
       </article>
     ))}
@@ -158,6 +158,12 @@ const nodes: Record<string, any> = Object.fromEntries(profile.network.nodes.map(
   details[open] > summary::before { content: "\2212"; }
 </style>
 <style is:global>
+  .brief { margin: 0 0 .6rem; }
+  .brief h4 { margin: 0 0 .3rem; }
+  .brief dl { margin: 0; }
+  .brief dt { margin-top: .7rem; font-weight: 700; color: #5a4d9a; }
+  .brief dd { margin: .1rem 0 0; }
+  .brief ul { margin: .2rem 0 0; }
   .project table { border-collapse: collapse; margin: 1rem 0; }
   .project th, .project td { border: 1px solid #c9b6f2; padding: .3rem .5rem; text-align: left; vertical-align: top; }
   .project blockquote { margin-left: 0; padding-left: 1rem; border-left: 4px solid #c9b6f2; }
