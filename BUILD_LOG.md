@@ -459,3 +459,7 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
 - **Owner's decision**: not "start in Vietnam", but learn and practise first, then return to Vietnam with that experience. The "Next" card has the wording the
   owner approved; the Hai-Lin page no longer says where the next study begins. The second paragraph of "What I want to study next" is still being discussed.
 - Cost: text only.
+
+### 2026-12-23 · v0.6.31 · A shorter "Next" card
+- **Owner's words**: "nội dung Next đang bị dài, không được súc tích như các cột mốc trước đó". Cut from 52 to 30 words, from the owner's own draft.
+- Cost: text only.
