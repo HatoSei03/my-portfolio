@@ -454,3 +454,8 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   to study next".
 - **Sizes corrected**: the "At a glance" cards (v0.6.26) took the Light path past 40 KB, so "under 40 KB" became "about 40 KB" and the pouch says 41 KB.
   Measured (gzip server, `encodedDataLength`, slow scroll): Light path 41 KB; Explorer 1,028 KB then 1,641 KB (390x844 @2x), 1,192 KB then 1,845 KB (1376x768).
+
+### 2026-12-23 · v0.6.30 · "Next": learn first, then bring it home
+- **Owner's decision**: not "start in Vietnam", but learn and practise first, then return to Vietnam with that experience. The "Next" card has the wording the
+  owner approved; the Hai-Lin page no longer says where the next study begins. The second paragraph of "What I want to study next" is still being discussed.
+- Cost: text only.

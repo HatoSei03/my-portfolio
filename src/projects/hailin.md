@@ -256,7 +256,7 @@ I was a student volunteer at the 2026 APPA Summit & Conference at NCKU, "Explori
 
 - **Sustainability:** a conflict between renewable energy, habitat and livelihoods, with the values written down and tested.
 - **Empathy:** presenting nature as a subject in a decision interface, and measuring how people feel in the moment.
-- **Participation:** a field observation form and interviews in Taijiang. Local people and experts have not reviewed the scenarios. I want to co-design my next study from the start, beginning with a place in Vietnam.
+- **Participation:** a field observation form and interviews in Taijiang. Local people and experts have not reviewed the scenarios. I want to co-design my next study from the start.
 - **XR and AI:** an embodied agent that follows design rules so that it informs people without pushing them.
 
 ## References and credits
