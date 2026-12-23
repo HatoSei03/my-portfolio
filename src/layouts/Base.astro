@@ -39,6 +39,7 @@ const modes = [
         if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()'))) r.classList.add('no-sdt');
       })();
     </script>)}
+    <slot name="head" />
   </head>
   <body data-mode={mode}>
     <a class="skip" href="#main">Skip to content</a>

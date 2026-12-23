@@ -1,10 +1,10 @@
 ---
 import { wl } from '../lib/wl';
 // A frame strip seen through a box one frame wide. --f picks the still frame; the page adds the animation (transform only).
-interface Props { name: string; class?: string; f?: number; eager?: boolean; label?: string }
-const { name, class: cls = '', f = 0, eager = false, label = '' } = Astro.props;
+interface Props { name: string; class?: string; f?: number; eager?: boolean; first?: boolean; label?: string }
+const { name, class: cls = '', f = 0, eager = false, first = false, label = '' } = Astro.props;
 const a = wl(name);
 ---
 <span class:list={['spr', cls]} style={`--n:${a.n};--f:${f};--ar:${(a.fw / a.fh).toFixed(4)};aspect-ratio:${a.fw}/${a.fh}`} role={label ? 'img' : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : 'true'}>
-  <img src={a.src} width={a.w} height={a.h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  <img src={a.src} width={a.w} height={a.h} alt="" loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={first ? 'high' : undefined} />
 </span>
