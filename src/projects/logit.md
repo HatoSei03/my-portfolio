@@ -19,6 +19,19 @@ facts:
   - [Role, "Product manager, UI design and business analysis, in a team of four (leader: Võ Minh Khôi)"]
   - [Team, "Võ Minh Khôi, Nhâm Đức Huy, Lê Ngọc Thảo, Trần Thiên Phúc"]
   - [When, "January – March 2024"]
+# the short version, in the order AISS asks for: background, contribution, skills needed (and what I did), outcome
+brief:
+  background: >-
+    Upper-level hospitals in Vietnam are overloaded, partly because many patients bypass local clinics. After they leave hospital, patients forget
+    symptoms and medicine, or travel far to ask whether a symptom is serious. LOGiT keeps patients and doctors in touch between appointments.
+  contribution: "Product manager in a team of four. Võ Minh Khôi led the team, and we worked out the solution together."
+  skills:
+    - [Product management, "Divided the tasks and kept track of the work."]
+    - [Problem research, "Researched hospital overcrowding, care after discharge and the difficulties of patients and doctors."]
+    - [Personas, "Wrote the personas. They were assumed, with one doctor's quick check of the problem."]
+    - [App interface design, "Designed the main feature screens for patients and doctors."]
+    - [Presenting, "Presented LOGiT with my team at the Demo Day."]
+  outcome: "A working app shown on the Android emulator, and Top 4 in the Southern region. No patients or doctors have tested it."
 status:
   - { label: Problem research, state: done, note: "Overcrowded hospitals and follow-up care after discharge" }
   - { label: Personas and solution, state: done, note: "Assumed personas, with one doctor's quick reality check" }

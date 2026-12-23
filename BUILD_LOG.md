@@ -381,3 +381,11 @@ A separate page; the current Explorer is untouched. Three parts: (1) a bright mo
   programming languages by proficiency ("Python, C++, Dart, C#"). Wording agreed before the edit. "Juries" became "judges".
 - **Web** row says "with AI agent support", because agents helped to write that code. Versions of Meta Quest are not named (not remembered).
 - CV updated to match. Cost: text only; page size not measured again.
+
+### 2026-12-23 · v0.6.20 · Structured by the AISS portfolio criteria
+- **Owner's request**: structure the information by the programme's criteria, so the committee can follow the portfolio. Alumni told the owner that a website link is accepted.
+- Every work now opens with the same card, "At a glance": background, my contribution, the skills the project needed with what I did for each, outcome (`brief:` in `src/projects/*.md`, `Brief.astro`). It is on the project pages and, as text, on Low-carbon. The words are shortened from the full studies; nothing new is claimed, and what was not tested is said.
+- Start page: "Five works at a glance", with role and skills per work. Project pages say "Work 1 of 5" and lead to the next work.
+- Fixed: two elements shared one id on the Hai-Lin page.
+- Source of the criteria: aissprogram.eu/application-procedure and tlu.ee/en/dt/aiss, read 2026-12-23.
+- Checked in Chromium at 1280, 390 and 320 px: 7 pages, no broken internal links, no sideways scroll, no page errors. Not re-measured, as asked earlier.

@@ -1,0 +1,22 @@
+---
+// The short version of one work, in the order the AISS portfolio criteria ask for: background, contribution, skills the project needed
+// (each with what the author did), outcome. The summary itself is the project's lede, shown just above. Used on project pages and Low-carbon.
+import { bind, type Project } from '../lib/project';
+interface Props { project: Project; level?: 2 | 3 | 4 }
+const { project: p, level = 2 } = Astro.props;
+const H = `h${level}`;
+const b = p.brief;
+const id = `${p.slug}-brief`;
+---
+<section class="brief" aria-labelledby={id}>
+  <Fragment set:html={`<${H} id="${id}" class="slabel">At a glance</${H}>`} />
+  <dl>
+    <div><dt>Background</dt><dd set:html={bind(b.background)} /></div>
+    <div><dt>My contribution</dt><dd set:html={bind(b.contribution)} /></div>
+    <div class="need">
+      <dt>Skills this project needed, and what I did</dt>
+      <dd><ul role="list">{b.skills.map(([skill, did]) => <li><strong>{skill}</strong><span class="sep">: </span><span>{did}</span></li>)}</ul></dd>
+    </div>
+    <div><dt>Outcome</dt><dd set:html={bind(b.outcome)} /></div>
+  </dl>
+</section>

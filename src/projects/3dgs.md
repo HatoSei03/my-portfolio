@@ -21,6 +21,18 @@ facts:
   - [Team, "Ngoc-Thao Le and Cat-Thanh Hoang-Le"]
   - [Paper, "Text-Driven 3D Interior Scene Generation Using 3D Gaussian Splatting. SOICT 2025, Springer, pp. 97–110. doi:10.1007/978-981-92-2597-2_8"]
   - [Thesis, "Graded 9.8/10, the highest score in the Computer Vision committee at the August 2025 thesis defence session"]
+# the short version, in the order AISS asks for: background, contribution, skills needed (and what I did), outcome
+brief:
+  background: >-
+    Making a 3D model of a room usually needs special software and many hours of work. Newer methods can create a 3D room from one sentence, but
+    objects are often broken or repeated, surfaces can look rough, and the process is slow. I set out to improve an existing pipeline.
+  contribution: "Main author. I designed and ran the experiments, changed the code and wrote the paper. My teammate reviewed related work and helped with the documentation."
+  skills:
+    - [Generative AI and 3D reconstruction, "Improved how the starting panorama is chosen and added depth guidance to 3D Gaussian Splatting."]
+    - [Programming and optimisation, "Rewrote parts of the inpainting code, which made that step 35% faster (122 to 80 seconds)."]
+    - [Quantitative evaluation, "Tested the changes on 50 prompts for 34 room types, and reported the score that became worse as well."]
+    - [Academic writing, "Wrote the paper as first and corresponding author."]
+  outcome: "A peer-reviewed paper at SOICT 2025 (Springer) and a thesis graded 9.8/10. The scores improved, except one (LPIPS). No people took part in the evaluation."
 status:
   - { label: Panorama selection (Best-of-N), state: done, note: "Better text match and far fewer broken edges, at a cost in time" }
   - { label: Depth-guided 3D Gaussian Splatting, state: done, note: "Closer to the training views; LPIPS slightly worse" }

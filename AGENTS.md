@@ -55,6 +55,10 @@ Language: site content English by default; code, file names, commit messages in 
 5. Credits: inspirations, libraries, fonts, artist(s), licences.
 All numbers come from BUILD_LOG.md and real measurements, never estimates filled in by hand.
 
+## Portfolio criteria (AISS)
+- Up to 5 works. Every file in `src/projects/` has a `brief:` with background, contribution, skills (each with what the author did) and outcome; it must be understandable on its own. Order of the works: `works` in `src/lib/project.ts`.
+- After the portfolio is submitted, do not change the published site until the committee has decided: the rules say an updated page leads to rejection.
+
 ## Logging
 Every design decision goes into `BUILD_LOG.md`: change, reason, measured cost (KB, CPU).
 

@@ -20,6 +20,19 @@ facts:
   - [Role, "Team leader, business analysis, prompt and retrieval design, UI design"]
   - [Team, "Team HKKT: Võ Minh Khôi, Văn Tuấn Kiệt and Lê Ngọc Thảo in the final; Bui Quoc Huy also took part in the qualifying rounds"]
   - [When, "Online rounds July – August 2024; final and demo day in Jeju, South Korea, 27 – 29 September 2024"]
+# the short version, in the order AISS asks for: background, contribution, skills needed (and what I did), outcome
+brief:
+  background: >-
+    More and more people plan their own trips. On Jeju Island, South Korea, they face Korean-only menus and signs, too many places to choose
+    from, and little contact with local culture beyond the famous sights. JUJU is an app that plans, translates and leads visitors to local shops.
+  contribution: "Team leader. We were three in the final, and we built the itinerary planner together."
+  skills:
+    - [Leading a team and business analysis, "Led the team and analysed what independent travellers need."]
+    - [Prompt design, "Designed the prompts for the AI itinerary planner, which the user can then edit."]
+    - [Retrieval (RAG) and building a dataset, "Built the Jeju dataset and connected it to the chatbot."]
+    - [App interface design, "Designed the interface of the app."]
+    - [Presenting, "Pitched JUJU to the judges at the final in Jeju."]
+  outcome: "A working mobile app, one of 15 finalists and the only team from Vietnam. We used it ourselves in Jeju. We did not test it with other travellers."
 status:
   - { label: Problem and concept, state: done, note: "Independent travellers on Jeju: too many choices, Korean-only signs, little local culture" }
   - { label: Working app, state: done, note: "Flutter and Firebase with Upstage Solar models, shown in a demo video" }

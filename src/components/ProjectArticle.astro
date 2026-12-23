@@ -1,9 +1,10 @@
 ---
 import { profile } from '../lib/data';
+import Brief from './Brief.astro';
 import { bind, photo, type Project } from '../lib/project';
 
-interface Props { project: Project; variant?: 'page' | 'text'; level?: 1 | 2 | 3 }
-const { project: p, variant = 'page', level = 1 } = Astro.props;
+interface Props { project: Project; variant?: 'page' | 'text'; level?: 1 | 2 | 3; brief?: boolean }
+const { project: p, variant = 'page', level = 1, brief = true } = Astro.props;
 const lens: Record<string, string> = Object.fromEntries(profile.lenses.map((l: any) => [l.id, l.label]));
 const H = (`h${level}`) as 'h1' | 'h2' | 'h3';
 const S = (`h${level + 1}`) as 'h2' | 'h3' | 'h4';
@@ -33,12 +34,14 @@ const id = (s: string) => `${p.slug}-${s}`;
     )}
   </header>
 
+  {brief && <Brief project={p} level={(level + 1) as 2 | 3 | 4} />}
+
   <dl class="facts">
     {p.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
   </dl>
 
-  <section class="pstatus" aria-labelledby={id('status')}>
-    <Fragment set:html={`<${S} id="${id('status')}" class="slabel">Where the project stands</${S}>`} />
+  <section class="pstatus" aria-labelledby={id('stands')}>
+    <Fragment set:html={`<${S} id="${id('stands')}" class="slabel">Where the project stands</${S}>`} />
     <ol class="status">
       {p.status.map((s, i) => (
         <li class={`st st-${s.state}`} style={`--i:${i}`}>
